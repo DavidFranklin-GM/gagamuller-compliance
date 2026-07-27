@@ -1,0 +1,21 @@
+{
+  "name": "gagamuller-compliance-portal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Compliance portal view, mounted at /compliance inside the gm-hub SPA",
+  "type": "module",
+  "scripts": {
+    "build-preview": "node preview/build-preview.cjs",
+    "smoke": "node preview/smoke.cjs",
+    "check": "esbuild src/Compliance.jsx --bundle --outfile=/dev/null --loader:.js=jsx --external:react --external:react-dom"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  }
+}

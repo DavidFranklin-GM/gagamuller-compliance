@@ -1,0 +1,18 @@
+node_modules/
+.DS_Store
+*.log
+local.settings.json
+.azure/
+
+# Azure Functions / build
+bin/
+obj/
+dist/
+.func/
+
+# Never commit real credentials or tenant data
+.env
+.env.*
+*.pfx
+*.pem
+*.key

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compliance portal preview</title>
+<!--
+  Reproduces the hub's theme tokens so the preview renders exactly as it will
+  inside my.gagamuller.com. Values copied from the hub's src/styles/theme.css —
+  in production these come from the hub itself and are NOT redeclared here.
+  Dark is the default; light is opt-in via data-theme, matching the hub.
+-->
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#0A0A0F; --bg2:#0D0D14; --card:#131319; --card2:#17171F; --surface:#1C1C26;
+    --p1:#7215F4; --p2:#530FB6; --p3:#B681FF;
+    --wh:#F5F4F8; --s1:#CFC9DD; --s2:#A9A1B8; --s3:#8A8399;
+    --ok:#0CF571; --bdr:rgba(255,255,255,0.11); --bdm:rgba(255,255,255,0.17);
+    --pink:#F692C2; --cyan:#5EC8F2; --blue:#4E9BD4; --green:#0CF571; --amber:#E7891C; --purple:#B681FF;
+    --sans:'Plus Jakarta Sans Variable','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  :root[data-theme="light"] {
+    --bg:#F6F6F9; --bg2:#F1F1F6; --card:#FFFFFF; --card2:#F4F3F8; --surface:#ECEBF2;
+    --p1:#7215F4; --p2:#530FB6; --p3:#6B10E8;
+    --wh:#17161D; --s1:#3B3946; --s2:#5D5A6A; --s3:#807D8E;
+    --ok:#0A9E4C; --bdr:rgba(20,16,40,0.10); --bdm:rgba(20,16,40,0.18);
+    --pink:#D2004D; --cyan:#0E7FA8; --blue:#3074A7; --green:#0A9E4C; --amber:#B96C0A; --purple:#6B10E8;
+  }
+  body { background: var(--bg); color: var(--wh); font-family: var(--sans); }
+  #themebar {
+    position: fixed; top: 12px; right: 16px; z-index: 99;
+    background: var(--card); border: 1px solid var(--bdm); color: var(--s1);
+    border-radius: 8px; padding: 7px 13px; font: inherit; font-size: 12.5px; cursor: pointer;
+  }
+</style>
+<!-- esbuild extracts the component CSS import into a sibling file -->
+<link rel="stylesheet" href="bundle.css">
+</head>
+<body>
+<button id="themebar">Switch theme</button>
+<div id="root"></div>
+<script>
+  document.getElementById('themebar').onclick = function () {
+    var r = document.documentElement;
+    if (r.dataset.theme === 'light') delete r.dataset.theme; else r.dataset.theme = 'light';
+  };
+</script>
+<script>window.__FIXTURES__ = null;</script>
+<script>
+  fetch('fixtures.json').then(r => r.json()).then(f => {
+    window.__FIXTURES__ = f;
+    var s = document.createElement('script');
+    s.src = 'bundle.js';
+    document.body.appendChild(s);
+  });
+</script>
+</body>
+</html>

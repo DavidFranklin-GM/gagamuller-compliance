@@ -1,0 +1,128 @@
+{
+  "completions": {
+    "userAccessReview": "2026-01-07T17:29:51.944Z",
+    "privilegedAccessReview": "2026-07-16T17:29:51.944Z",
+    "conditionalAccessExemptionReview": "2026-07-16T17:29:51.944Z",
+    "managementReview": "2026-07-16T17:29:51.944Z",
+    "internalAudit": "2026-07-16T17:29:51.944Z",
+    "riskAssessmentReview": "2026-07-16T17:29:51.944Z",
+    "backupRestoreTest": "2026-07-16T17:29:51.944Z",
+    "businessContinuityTest": "2026-07-16T17:29:51.944Z",
+    "securityAwarenessTraining": "2026-07-16T17:29:51.944Z",
+    "supplierReview": "2026-07-16T17:29:51.944Z",
+    "vulnerabilityAssessment": "2026-07-16T17:29:51.944Z",
+    "policyReview": "2026-07-16T17:29:51.944Z",
+    "incidentReview": "2026-07-16T17:29:51.944Z",
+    "assetInventoryReview": "2026-07-16T17:29:51.944Z",
+    "legalRegisterReview": "2026-07-16T17:29:51.944Z"
+  },
+  "approvals": {
+    "informationSecurityPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "ismsScope": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "rolesAndResponsibilities": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "riskMethodology": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "objectivesAndPlanning": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "accessControlPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "acceptableUsePolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "classificationPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "assetManagementPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "cryptographyPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "secureDevelopmentPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "vulnerabilityManagementPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "loggingMonitoringPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "networkSecurityPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "backupPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "supplierSecurityPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "hrSecurityPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "physicalSecurityPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "incidentResponsePlan": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "businessContinuityPlan": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "privacyPolicy": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "legalRegister": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "documentControlProcedure": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    },
+    "internalAuditProcedure": {
+      "approvedAt": "2026-06-26T17:29:51.944Z",
+      "approvedBy": "D. Franklin, IT Director"
+    }
+  },
+  "lastCollected": {
+    "entraUsers": "2026-07-24T17:29:51.944Z",
+    "entraMfa": "2026-07-24T17:29:51.944Z",
+    "entraPrivilegedRoles": "2026-07-24T17:29:51.944Z",
+    "conditionalAccess": "2026-07-24T17:29:51.944Z",
+    "intuneCompliance": "2026-07-24T17:29:51.944Z",
+    "signInRisk": "2026-07-24T17:29:51.944Z",
+    "azureResources": "2026-07-24T17:29:51.944Z",
+    "secretExpiry": "2026-07-24T17:29:51.944Z"
+  },
+  "collectionStarted": "2026-06-11T17:29:51.944Z"
+}
