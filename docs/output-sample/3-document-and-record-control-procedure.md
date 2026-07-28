@@ -7,11 +7,11 @@
 | **Version** | 1.0 |
 | **Classification** | Internal |
 | **Owner** | Information Security Manager |
-| **Approver** | IT Director |
+| **Approver** | IT Manager |
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 26 July 2026 |
+| **Generated** | 28 July 2026 |
 
 ## 1. Purpose
 
@@ -25,23 +25,23 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Protecting against physical and environmental threats**  <span style="opacity:.6">(ISO 27001 A.7.5)</span>
+**3.1 Protecting against physical and environmental threats** — ISO 27001 A.7.5
 
 Environmental protection is inherited from the office provider and Azure region design.
 
-**3.2 Documented operating procedures**  <span style="opacity:.6">(ISO 27001 A.5.37)</span>
+**3.2 Documented operating procedures** — ISO 27001 A.5.37
 
 Operating procedures are documented and available to those who need them.
 
-**3.3 Protection of information systems during audit testing**  <span style="opacity:.6">(ISO 27001 A.8.34)</span>
+**3.3 Protection of information systems during audit testing** — ISO 27001 A.8.34
 
 Audit and assessment activity against live systems is agreed, scoped and authorised in advance.
 
-**3.4 Communication and Information**  <span style="opacity:.6">(SOC 2 CC2.2)</span>
+**3.4 Communication and Information** — SOC 2 CC2.2
 
 Internal control information, including policies and responsibilities, is communicated to personnel.
 
-**3.5 Control Activities**  <span style="opacity:.6">(SOC 2 CC5.3)</span>
+**3.5 Control Activities** — SOC 2 CC5.3
 
 Control activities are deployed through documented policies and procedures.
 
@@ -50,7 +50,7 @@ Control activities are deployed through documented policies and procedures.
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Policies are reviewed at planned intervals and when significant changes occur, and are re-approved by management.
-  - Owner: Information Security Manager · Approver: IT Director · Cadence: annual
+  - Owner: Information Security Manager · Approver: IT Manager · Cadence: annual
 
 ## 6. Control mapping
 
@@ -65,7 +65,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the IT Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -73,4 +73,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | Information Security Manager | IT Director | Initial issue |
+| 1.0 | 28 July 2026 | Information Security Manager | IT Manager | Initial issue |

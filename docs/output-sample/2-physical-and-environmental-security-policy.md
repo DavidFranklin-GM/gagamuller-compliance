@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 26 July 2026 |
+| **Generated** | 28 July 2026 |
 
 ## 1. Purpose
 
@@ -25,43 +25,43 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Physical security perimeters**  <span style="opacity:.6">(ISO 27001 A.7.1)</span>
+**3.1 Physical security perimeters** — ISO 27001 A.7.1
 
 Physical perimeters are provided by the serviced office operator and by Microsoft for Azure regions. Reliance is evidenced through their certifications.
 
-**3.2 Physical entry**  <span style="opacity:.6">(ISO 27001 A.7.2)</span>
+**3.2 Physical entry** — ISO 27001 A.7.2
 
 Entry controls are operated by the office provider; access lists are reviewed.
 
-**3.3 Securing offices, rooms and facilities**  <span style="opacity:.6">(ISO 27001 A.7.3)</span>
+**3.3 Securing offices, rooms and facilities** — ISO 27001 A.7.3
 
 Offices are secured by the building operator. No production systems are hosted on premises.
 
-**3.4 Physical security monitoring**  <span style="opacity:.6">(ISO 27001 A.7.4)</span>
+**3.4 Physical security monitoring** — ISO 27001 A.7.4
 
 Monitoring is operated by the office provider and by Microsoft for data centres.
 
-**3.5 Protecting against physical and environmental threats**  <span style="opacity:.6">(ISO 27001 A.7.5)</span>
+**3.5 Protecting against physical and environmental threats** — ISO 27001 A.7.5
 
 Environmental protection is inherited from the office provider and Azure region design.
 
-**3.6 Working in secure areas**  <span style="opacity:.6">(ISO 27001 A.7.6)</span>
+**3.6 Working in secure areas** — ISO 27001 A.7.6
 
 No designated secure areas are operated by GagaMuller; the control is satisfied by the absence of on-premises production facilities and by provider controls.
 
-**3.7 Supporting utilities**  <span style="opacity:.6">(ISO 27001 A.7.11)</span>
+**3.7 Supporting utilities** — ISO 27001 A.7.11
 
 Power and cooling resilience is inherited from the office provider and Azure.
 
-**3.8 Cabling security**  <span style="opacity:.6">(ISO 27001 A.7.12)</span>
+**3.8 Cabling security** — ISO 27001 A.7.12
 
 Cabling is managed by the office provider. No GagaMuller-operated network infrastructure carries production data.
 
-**3.9 Equipment maintenance**  <span style="opacity:.6">(ISO 27001 A.7.13)</span>
+**3.9 Equipment maintenance** — ISO 27001 A.7.13
 
 End-user device maintenance follows vendor support; no owned production hardware exists.
 
-**3.10 Logical and Physical Access**  <span style="opacity:.6">(SOC 2 CC6.4)</span>
+**3.10 Logical and Physical Access** — SOC 2 CC6.4
 
 Physical access to facilities is restricted; inherited from the office provider and Microsoft data centres.
 
@@ -70,7 +70,7 @@ Physical access to facilities is restricted; inherited from the office provider 
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Suppliers with access to information or systems are assessed on onboarding and reviewed at least annually.
-  - Owner: IT Director · Approver: Information Security Manager · Cadence: annual
+  - Owner: IT Manager · Approver: Information Security Manager · Cadence: annual
 
 ## 6. Control mapping
 
@@ -98,4 +98,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Operations | Information Security Manager | Initial issue |
+| 1.0 | 28 July 2026 | IT Operations | Information Security Manager | Initial issue |

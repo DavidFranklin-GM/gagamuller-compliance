@@ -6,12 +6,12 @@
 | **Document type** | Procedure |
 | **Version** | 1.0 |
 | **Classification** | Internal |
-| **Owner** | IT Director |
-| **Approver** | IT Director |
+| **Owner** | IT Manager |
+| **Approver** | IT Manager |
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
-| **Generated** | 26 July 2026 |
+| **Generated** | 28 July 2026 |
 
 > **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
 
@@ -27,27 +27,27 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Information security during disruption**  <span style="opacity:.6">(ISO 27001 A.5.29)</span>
+**3.1 Information security during disruption** — ISO 27001 A.5.29
 
 Security is maintained during disruption, not suspended for expediency.
 
-**3.2 ICT readiness for business continuity**  <span style="opacity:.6">(ISO 27001 A.5.30)</span>
+**3.2 ICT readiness for business continuity** — ISO 27001 A.5.30
 
 ICT continuity requirements are defined and exercised at least annually.
 
-**3.3 Actions to address risks and opportunities**  <span style="opacity:.6">(ISO 9001 6.1)</span>
+**3.3 Actions to address risks and opportunities** — ISO 9001 6.1
 
 Risks and opportunities affecting conformity of services are determined and addressed.
 
-**3.4 Risk Mitigation**  <span style="opacity:.6">(SOC 2 CC9.1)</span>
+**3.4 Risk Mitigation** — SOC 2 CC9.1
 
 Risk mitigation activities, including business disruption planning, are identified and implemented.
 
-**3.5 Availability**  <span style="opacity:.6">(SOC 2 A1.2)</span>
+**3.5 Availability** — SOC 2 A1.2
 
 Backup, recovery and environmental protections are implemented and tested.
 
-**3.6 Availability**  <span style="opacity:.6">(SOC 2 A1.3)</span>
+**3.6 Availability** — SOC 2 A1.3
 
 Recovery procedures are tested to confirm they meet the availability commitment.
 
@@ -56,7 +56,7 @@ Recovery procedures are tested to confirm they meet the availability commitment.
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Business continuity arrangements are to be exercised at least annually and the plans updated with the lessons learned. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: IT Director · Approver: Senior Management Team · Cadence: annual
+  - Owner: IT Manager · Approver: Senior Management Team · Cadence: annual
 - Backups are to be tested by performing restorations at planned intervals to confirm they are usable. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
   - Owner: IT Operations · Approver: Information Security Manager · Cadence: quarterly
 
@@ -75,7 +75,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Director, justified by business need, approved by the IT Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -83,4 +83,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Director | IT Director | Initial issue |
+| 1.0 | 28 July 2026 | IT Manager | IT Manager | Initial issue |

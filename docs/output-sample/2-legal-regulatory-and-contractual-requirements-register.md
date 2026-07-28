@@ -6,12 +6,12 @@
 | **Document type** | Register |
 | **Version** | 1.0 |
 | **Classification** | Internal |
-| **Owner** | IT Director |
-| **Approver** | IT Director |
+| **Owner** | IT Manager |
+| **Approver** | IT Manager |
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 26 July 2026 |
+| **Generated** | 28 July 2026 |
 
 ## 1. Purpose
 
@@ -25,23 +25,23 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Legal, statutory, regulatory and contractual requirements**  <span style="opacity:.6">(ISO 27001 A.5.31)</span>
+**3.1 Legal, statutory, regulatory and contractual requirements** — ISO 27001 A.5.31
 
 Applicable requirements, including GDPR across our operating countries, are identified and kept current.
 
-**3.2 Intellectual property rights**  <span style="opacity:.6">(ISO 27001 A.5.32)</span>
+**3.2 Intellectual property rights** — ISO 27001 A.5.32
 
 IP and licensing obligations, including open-source licence obligations in our applications, are respected.
 
-**3.3 Protection of records**  <span style="opacity:.6">(ISO 27001 A.5.33)</span>
+**3.3 Protection of records** — ISO 27001 A.5.33
 
 Records are protected from loss, destruction and falsification through immutable, versioned storage.
 
-**3.4 Understanding the needs and expectations of interested parties**  <span style="opacity:.6">(ISO 9001 4.2)</span>
+**3.4 Understanding the needs and expectations of interested parties** — ISO 9001 4.2
 
 Customers, regulators and partners are identified with their quality requirements.
 
-**3.5 Communication and Information**  <span style="opacity:.6">(SOC 2 CC2.3)</span>
+**3.5 Communication and Information** — SOC 2 CC2.3
 
 Relevant information is communicated to external parties including customers and suppliers.
 
@@ -50,7 +50,7 @@ Relevant information is communicated to external parties including customers and
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Applicable legal, statutory, regulatory and contractual requirements are identified, documented and kept current.
-  - Owner: IT Director · Approver: Senior Management Team · Cadence: annual
+  - Owner: IT Manager · Approver: Senior Management Team · Cadence: annual
 
 ## 6. Control mapping
 
@@ -64,7 +64,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Director, justified by business need, approved by the IT Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -72,4 +72,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Director | IT Director | Initial issue |
+| 1.0 | 28 July 2026 | IT Manager | IT Manager | Initial issue |

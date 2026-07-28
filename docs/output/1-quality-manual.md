@@ -6,12 +6,12 @@
 | **Document type** | Policy |
 | **Version** | 1.0 |
 | **Classification** | Internal |
-| **Owner** | IT Director |
-| **Approver** | IT Director |
+| **Owner** | IT Manager |
+| **Approver** | IT Manager |
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
-| **Generated** | 26 July 2026 |
+| **Generated** | 28 July 2026 |
 
 > **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
 
@@ -27,55 +27,55 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Understanding the organisation and its context**  <span style="opacity:.6">(ISO 9001 4.1)</span>
+**3.1 Understanding the organisation and its context** — ISO 9001 4.1
 
 Internal and external issues relevant to quality objectives are identified and reviewed.
 
-**3.2 Determining the scope of the quality management system**  <span style="opacity:.6">(ISO 9001 4.3)</span>
+**3.2 Determining the scope of the quality management system** — ISO 9001 4.3
 
 The QMS scope covers delivery of the hosted application estate and associated services.
 
-**3.3 Quality management system and its processes**  <span style="opacity:.6">(ISO 9001 4.4)</span>
+**3.3 Quality management system and its processes** — ISO 9001 4.4
 
 Processes, their sequence, criteria and measures are determined and managed.
 
-**3.4 Leadership and commitment**  <span style="opacity:.6">(ISO 9001 5.1)</span>
+**3.4 Leadership and commitment** — ISO 9001 5.1
 
 Top management demonstrates commitment through the management review and resourcing decisions.
 
-**3.5 Policy**  <span style="opacity:.6">(ISO 9001 5.2)</span>
+**3.5 Policy** — ISO 9001 5.2
 
 A quality policy is established, approved and communicated.
 
-**3.6 Operational planning and control**  <span style="opacity:.6">(ISO 9001 8.1)</span>
+**3.6 Operational planning and control** — ISO 9001 8.1
 
 Processes needed to meet service requirements are planned and controlled.
 
-**3.7 Requirements for products and services**  <span style="opacity:.6">(ISO 9001 8.2)</span>
+**3.7 Requirements for products and services** — ISO 9001 8.2
 
 Customer requirements are determined, reviewed and communicated before commitment.
 
-**3.8 Production and service provision**  <span style="opacity:.6">(ISO 9001 8.5)</span>
+**3.8 Production and service provision** — ISO 9001 8.5
 
 Service delivery is controlled, with identification, traceability and change control.
 
-**3.9 Release of products and services**  <span style="opacity:.6">(ISO 9001 8.6)</span>
+**3.9 Release of products and services** — ISO 9001 8.6
 
 Services are released only after planned verification, evidenced by pipeline gates and approvals.
 
-**3.10 Control of nonconforming outputs**  <span style="opacity:.6">(ISO 9001 8.7)</span>
+**3.10 Control of nonconforming outputs** — ISO 9001 8.7
 
 Nonconforming outputs are identified, controlled and corrected, with records retained.
 
-**3.11 Monitoring, measurement, analysis and evaluation**  <span style="opacity:.6">(ISO 9001 9.1)</span>
+**3.11 Monitoring, measurement, analysis and evaluation** — ISO 9001 9.1
 
 Performance and customer satisfaction are monitored and analysed.
 
-**3.12 Improvement — general**  <span style="opacity:.6">(ISO 9001 10.1)</span>
+**3.12 Improvement — general** — ISO 9001 10.1
 
 Opportunities for improvement are determined and acted on.
 
-**3.13 Continual improvement**  <span style="opacity:.6">(ISO 9001 10.3)</span>
+**3.13 Continual improvement** — ISO 9001 10.3
 
 The suitability, adequacy and effectiveness of the QMS is continually improved.
 
@@ -84,9 +84,9 @@ The suitability, adequacy and effectiveness of the QMS is continually improved.
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Top management is to review the management system at planned intervals, at least annually. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: IT Director · Approver: Senior Management Team · Cadence: annual
+  - Owner: IT Manager · Approver: Senior Management Team · Cadence: annual
 - Internal audits are to be conducted at planned intervals by auditors independent of the area audited. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: Internal Auditor · Approver: IT Director · Cadence: annual
+  - Owner: Internal Auditor · Approver: IT Manager · Cadence: annual
 
 > **2 of 2 commitments above are not currently evidenced.** They are written as scheduled commitments rather than statements of fact, because asserting a review that has not happened would be a nonconformity in itself. Completing them through the compliance portal upgrades the wording automatically on the next generation.
 
@@ -110,7 +110,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Director, justified by business need, approved by the IT Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -118,4 +118,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Director | IT Director | Initial issue |
+| 1.0 | 28 July 2026 | IT Manager | IT Manager | Initial issue |

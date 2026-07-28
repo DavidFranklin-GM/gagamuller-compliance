@@ -1,6 +1,6 @@
 # Certification Readiness Summary
 
-**GagaMuller** · Generated 26 July 2026
+**GagaMuller** · Generated 28 July 2026
 
 ## Position by framework
 
@@ -13,7 +13,7 @@
 
 ## SOC 2 observation window
 
-A 3-month Type II window closes in 47 days. It cannot be shortened or backdated.
+A 3-month Type II window closes in 46 days. It cannot be shortened or backdated.
 
 A SOC 2 Type II opinion covers whether controls *operated* across a period. That evidence cannot be produced retrospectively, which makes the start date of automated collection the binding constraint on the earliest possible report date — not the state of the documentation. A Type I opinion, which assesses design at a point in time, is not subject to this and is the usual first step.
 

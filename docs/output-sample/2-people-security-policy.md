@@ -6,12 +6,12 @@
 | **Document type** | Policy |
 | **Version** | 1.0 |
 | **Classification** | Internal |
-| **Owner** | IT Director |
-| **Approver** | IT Director |
+| **Owner** | IT Manager |
+| **Approver** | IT Manager |
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 26 July 2026 |
+| **Generated** | 28 July 2026 |
 
 ## 1. Purpose
 
@@ -25,47 +25,47 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Screening**  <span style="opacity:.6">(ISO 27001 A.6.1)</span>
+**3.1 Screening** — ISO 27001 A.6.1
 
 Background verification is carried out before employment, proportionate to the role and lawful in each jurisdiction.
 
-**3.2 Terms and conditions of employment**  <span style="opacity:.6">(ISO 27001 A.6.2)</span>
+**3.2 Terms and conditions of employment** — ISO 27001 A.6.2
 
 Employment terms state information security responsibilities.
 
-**3.3 Information security awareness, education and training**  <span style="opacity:.6">(ISO 27001 A.6.3)</span>
+**3.3 Information security awareness, education and training** — ISO 27001 A.6.3
 
 Awareness training is delivered on induction and at least annually, with phishing simulation.
 
-**3.4 Disciplinary process**  <span style="opacity:.6">(ISO 27001 A.6.4)</span>
+**3.4 Disciplinary process** — ISO 27001 A.6.4
 
 A disciplinary process exists for security policy violations and is communicated.
 
-**3.5 Responsibilities after termination or change of employment**  <span style="opacity:.6">(ISO 27001 A.6.5)</span>
+**3.5 Responsibilities after termination or change of employment** — ISO 27001 A.6.5
 
 Ongoing obligations are defined and communicated on leaving or changing role.
 
-**3.6 Confidentiality or non-disclosure agreements**  <span style="opacity:.6">(ISO 27001 A.6.6)</span>
+**3.6 Confidentiality or non-disclosure agreements** — ISO 27001 A.6.6
 
 Confidentiality agreements are in place and reviewed.
 
-**3.7 Information security event reporting**  <span style="opacity:.6">(ISO 27001 A.6.8)</span>
+**3.7 Information security event reporting** — ISO 27001 A.6.8
 
 Personnel have a defined, low-friction channel to report security events.
 
-**3.8 Physical entry**  <span style="opacity:.6">(ISO 27001 A.7.2)</span>
+**3.8 Physical entry** — ISO 27001 A.7.2
 
 Entry controls are operated by the office provider; access lists are reviewed.
 
-**3.9 Securing offices, rooms and facilities**  <span style="opacity:.6">(ISO 27001 A.7.3)</span>
+**3.9 Securing offices, rooms and facilities** — ISO 27001 A.7.3
 
 Offices are secured by the building operator. No production systems are hosted on premises.
 
-**3.10 Control Environment**  <span style="opacity:.6">(SOC 2 CC1.4)</span>
+**3.10 Control Environment** — SOC 2 CC1.4
 
 Competent individuals are attracted, developed and retained; competence is evidenced by training records.
 
-**3.11 Control Environment**  <span style="opacity:.6">(SOC 2 CC1.1)</span>
+**3.11 Control Environment** — SOC 2 CC1.1
 
 Commitment to integrity and ethical values is demonstrated through the code of conduct and disciplinary process.
 
@@ -96,7 +96,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Director, justified by business need, approved by the IT Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -104,4 +104,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Director | IT Director | Initial issue |
+| 1.0 | 28 July 2026 | IT Manager | IT Manager | Initial issue |
