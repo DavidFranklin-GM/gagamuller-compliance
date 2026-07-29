@@ -60,14 +60,41 @@ if ($appId) {
 }
 
 Write-Host '2. Federated credentials...' -ForegroundColor Cyan
-# One per trust context. The branch credential covers pushes to main; the
-# environment credential is what the deploy job actually presents, because the
-# job declares `environment: production`. Both are needed - a missing
-# environment credential fails at deploy time with an opaque AADSTS70021.
-$subjects = @(
-  @{ name = 'main-branch'; subject = "repo:$($Repository):ref:refs/heads/$Branch" },
-  @{ name = 'production-env'; subject = "repo:$($Repository):environment:production" }
-)
+
+# GitHub does not always issue the documented `repo:owner/name:...` subject.
+# This repository presents an IMMUTABLE prefix carrying numeric owner and
+# repository ids:
+#
+#   repo:DavidFranklin-GM@306181736/gagamuller-compliance@1314046395:environment:production
+#
+# and does so even with use_immutable_subject reporting false. Credentials
+# written against the documented form therefore matched nothing, and the deploy
+# failed with AADSTS700213 - which names the presented subject, and is the only
+# reason this was diagnosable at all.
+#
+# So the prefix is read from GitHub rather than assumed. Both forms are then
+# registered: the immutable one because it is what is currently presented, and
+# the classic one because GitHub has been changing this and a credential that
+# matches nothing is harmless. Immutable subjects are also the better trust
+# anchor - they survive a repository or owner rename, where the name-based form
+# would silently transfer trust to whoever claimed the old name.
+$prefixes = @("repo:$Repository")
+try {
+  $oidc = gh api "repos/$Repository/actions/oidc/customization/sub" 2>$null | ConvertFrom-Json
+  if ($oidc.sub_claim_prefix -and $prefixes -notcontains $oidc.sub_claim_prefix) {
+    $prefixes += $oidc.sub_claim_prefix
+    Write-Host "   GitHub presents: $($oidc.sub_claim_prefix)" -ForegroundColor Yellow
+  }
+} catch {
+  Write-Warning "   Could not read the OIDC subject prefix from GitHub (is gh authenticated?). Registering the documented form only."
+}
+
+$subjects = @()
+foreach ($p in $prefixes) {
+  $tag = if ($p -like '*@*') { '-immutable' } else { '' }
+  $subjects += @{ name = "main-branch$tag";    subject = "$($p):ref:refs/heads/$Branch" }
+  $subjects += @{ name = "production-env$tag"; subject = "$($p):environment:production" }
+}
 
 foreach ($s in $subjects) {
   if ($WhatIfOnly) { Write-Host "   WOULD ADD $($s.name): $($s.subject)" -ForegroundColor Yellow; continue }
