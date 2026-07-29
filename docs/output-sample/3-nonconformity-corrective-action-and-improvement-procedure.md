@@ -7,7 +7,7 @@
 | **Version** | 1.0 |
 | **Classification** | Internal |
 | **Owner** | Information Security Manager |
-| **Approver** | IT Manager |
+| **Approver** | Managing Director |
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
@@ -44,9 +44,9 @@ Control deficiencies are evaluated and communicated to those responsible for cor
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Internal audits are conducted at planned intervals by auditors independent of the area audited.
-  - Owner: Internal Auditor · Approver: IT Manager · Cadence: semi-annual
+  - Owner: Internal Auditor · Approver: Managing Director · Cadence: semi-annual
 - Information security incidents are recorded, investigated, and the knowledge gained is used to strengthen controls.
-  - Owner: Information Security Manager · Approver: IT Manager · Cadence: quarterly
+  - Owner: Information Security Manager · Approver: Managing Director · Cadence: quarterly
 
 ## 6. Control mapping
 
@@ -62,7 +62,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the Managing Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -70,4 +70,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 29 July 2026 | Information Security Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | Information Security Manager | Managing Director | Initial issue |

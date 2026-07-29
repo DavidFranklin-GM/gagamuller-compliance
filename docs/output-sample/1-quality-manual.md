@@ -7,7 +7,7 @@
 | **Version** | 1.0 |
 | **Classification** | Internal |
 | **Owner** | IT Manager |
-| **Approver** | IT Manager |
+| **Approver** | Managing Director |
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
@@ -84,9 +84,9 @@ The suitability, adequacy and effectiveness of the QMS is continually improved.
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Top management reviews the management system at planned intervals, at least every six months.
-  - Owner: IT Manager · Approver: Senior Management Team · Cadence: semi-annual
+  - Owner: IT Manager · Approver: Managing Director · Cadence: semi-annual
 - Internal audits are conducted at planned intervals by auditors independent of the area audited.
-  - Owner: Internal Auditor · Approver: IT Manager · Cadence: semi-annual
+  - Owner: Internal Auditor · Approver: Managing Director · Cadence: semi-annual
 
 ## 6. Control mapping
 
@@ -108,7 +108,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Manager, justified by business need, approved by the Managing Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -116,4 +116,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 29 July 2026 | IT Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | IT Manager | Managing Director | Initial issue |

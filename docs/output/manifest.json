@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-29T08:48:25.002Z",
+  "generatedAt": "2026-07-29T11:04:40.605Z",
   "documents": [
     {
       "id": "informationSecurityPolicy",
@@ -11,7 +11,7 @@
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -24,7 +24,7 @@
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -37,7 +37,7 @@
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -50,7 +50,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -63,7 +63,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -76,7 +76,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -89,7 +89,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -102,7 +102,7 @@
       "claims": 3,
       "unsupportedClaims": 3,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -115,7 +115,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -128,7 +128,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -141,7 +141,7 @@
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -154,7 +154,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -167,7 +167,7 @@
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -180,7 +180,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -193,7 +193,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -206,7 +206,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -219,7 +219,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -232,7 +232,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -245,7 +245,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -258,7 +258,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -271,7 +271,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -284,7 +284,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -297,7 +297,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -310,7 +310,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -323,7 +323,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -336,7 +336,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Internal Auditor",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -349,7 +349,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -362,7 +362,7 @@
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "Information Security Manager",
-      "approver": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     }
   ]

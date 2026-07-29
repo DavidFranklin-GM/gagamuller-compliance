@@ -7,7 +7,7 @@
 | **Version** | 1.0 |
 | **Classification** | Internal |
 | **Owner** | Information Security Manager |
-| **Approver** | IT Manager |
+| **Approver** | Managing Director |
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
@@ -76,7 +76,7 @@ Recovery from identified incidents is performed and lessons applied.
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Information security incidents are to be recorded, investigated, and the knowledge gained is used to strengthen controls. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: Information Security Manager · Approver: IT Manager · Cadence: quarterly
+  - Owner: Information Security Manager · Approver: Managing Director · Cadence: quarterly
 
 > **1 of 1 commitments above are not currently evidenced.** They are written as scheduled commitments rather than statements of fact, because asserting a review that has not happened would be a nonconformity in itself. Completing them through the compliance portal upgrades the wording automatically on the next generation.
 
@@ -98,7 +98,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the Managing Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -106,4 +106,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 29 July 2026 | Information Security Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | Information Security Manager | Managing Director | Initial issue |

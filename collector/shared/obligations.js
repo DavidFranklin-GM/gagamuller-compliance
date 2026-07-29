@@ -54,7 +54,7 @@ const OBLIGATIONS = {
     leadDays: 14,
     escalateAfterDays: 7,
     owner: "Information Security Manager",
-    approver: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "Administrative and privileged access is reviewed quarterly and granted on a least-privilege basis.",
     whatIsRequired:
@@ -110,7 +110,7 @@ const OBLIGATIONS = {
     leadDays: 30,
     escalateAfterDays: 14,
     owner: "IT Manager",
-    approver: "Senior Management Team",
+    approver: "Managing Director",
     documentClaim:
       "Top management reviews the management system at planned intervals, at least every six months.",
     whatIsRequired:
@@ -138,7 +138,7 @@ const OBLIGATIONS = {
     leadDays: 45,
     escalateAfterDays: 14,
     owner: "Internal Auditor",
-    approver: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "Internal audits are conducted at planned intervals by auditors independent of the area audited.",
     whatIsRequired:
@@ -164,7 +164,7 @@ const OBLIGATIONS = {
     leadDays: 30,
     escalateAfterDays: 14,
     owner: "Information Security Manager",
-    approver: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "The risk assessment is reviewed at planned intervals and when significant changes occur.",
     whatIsRequired:
@@ -216,7 +216,7 @@ const OBLIGATIONS = {
     leadDays: 45,
     escalateAfterDays: 21,
     owner: "IT Manager",
-    approver: "Senior Management Team",
+    approver: "Managing Director",
     documentClaim:
       "Business continuity arrangements are exercised at least annually and the plans updated with the lessons learned.",
     whatIsRequired:
@@ -294,7 +294,7 @@ const OBLIGATIONS = {
     leadDays: 45,
     escalateAfterDays: 21,
     owner: "Information Security Manager",
-    approver: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "Technical vulnerabilities are identified through assessment at least annually, and findings are remediated on a risk basis.",
     whatIsRequired:
@@ -320,7 +320,7 @@ const OBLIGATIONS = {
     leadDays: 30,
     escalateAfterDays: 21,
     owner: "Information Security Manager",
-    approver: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "Policies are reviewed at planned intervals and when significant changes occur, and are re-approved by management.",
     whatIsRequired:
@@ -346,7 +346,7 @@ const OBLIGATIONS = {
     leadDays: 7,
     escalateAfterDays: 14,
     owner: "Information Security Manager",
-    approver: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "Information security incidents are recorded, investigated, and the knowledge gained is used to strengthen controls.",
     whatIsRequired:
@@ -397,7 +397,7 @@ const OBLIGATIONS = {
     leadDays: 30,
     escalateAfterDays: 21,
     owner: "IT Manager",
-    approver: "Senior Management Team",
+    approver: "Managing Director",
     documentClaim:
       "Applicable legal, statutory, regulatory and contractual requirements are identified, documented and kept current.",
     whatIsRequired:

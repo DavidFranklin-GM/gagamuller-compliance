@@ -7,7 +7,7 @@
 | **Version** | 1.0 |
 | **Classification** | Internal |
 | **Owner** | Information Security Manager |
-| **Approver** | IT Manager |
+| **Approver** | Managing Director |
 | **Review cadence** | annual |
 | **Status** | UNSUPPORTED |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
@@ -82,7 +82,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 - User access rights are to be formally reviewed on a quarterly basis. The most recent review is 111 days overdue; see the obligations register.  *(not currently evidenced)*
   - Owner: IT Operations · Approver: Information Security Manager · Cadence: quarterly
 - Administrative and privileged access is reviewed quarterly and granted on a least-privilege basis.
-  - Owner: Information Security Manager · Approver: IT Manager · Cadence: quarterly
+  - Owner: Information Security Manager · Approver: Managing Director · Cadence: quarterly
 - Exemptions from Conditional Access policies are individually justified, owned, and reviewed quarterly with a defined expiry.
   - Owner: Identity Administrator · Approver: Information Security Manager · Cadence: quarterly
 
@@ -117,7 +117,7 @@ The following evidence is collected automatically on a schedule and retained as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the IT Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the Information Security Manager, justified by business need, approved by the Managing Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -125,4 +125,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 29 July 2026 | Information Security Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | Information Security Manager | Managing Director | Initial issue |
