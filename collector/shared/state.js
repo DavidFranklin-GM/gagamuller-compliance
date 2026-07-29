@@ -121,16 +121,71 @@ function safeParse(s, fallback) {
   try { return JSON.parse(s); } catch { return fallback; }
 }
 
+
+/**
+ * "framework:controlId" -> the current control attestation.
+ *
+ * Shares the Attestations table with obligation completions but is selected by
+ * status, never by partition shape - see AttestControl for why that is
+ * explicit rather than incidental.
+ */
+async function controlAttestations() {
+  const c = await ensure(ATTEST_TABLE);
+  const out = {};
+  for await (const e of c.listEntities()) {
+    if (e.status !== 'ControlAttestation') continue;
+    out[e.rowKey] = {
+      framework: e.framework,
+      controlId: e.controlId,
+      attestedAt: e.attestedAt,
+      attestedBy: e.attestedBy,
+      note: e.note || '',
+      evidence: safeParse(e.evidence, [])
+    };
+  }
+  return out;
+}
+
+/**
+ * The controlled document register, keyed by library path.
+ *
+ * Read from the most recent CollectDocumentRegister snapshot rather than from
+ * SharePoint directly. Two reasons: the portal should not need Graph to be
+ * reachable in order to render a page, and the snapshot is what the evidence
+ * position is actually based on - so what the portal shows and what the
+ * register holds cannot disagree.
+ *
+ * Returns {} when no snapshot exists, which documentStatus reports as UNKNOWN
+ * rather than as "not approved".
+ */
+async function documentRegister() {
+  const { readLatestEvidence } = require('./store');
+  const latest = await readLatestEvidence('documentRegister').catch(() => null);
+  if (!latest || !latest.payload) return {};
+
+  const byPath = {};
+  for (const d of latest.payload.documents || []) {
+    if (!d.isFolder && d.path) byPath[d.path] = d;
+  }
+  return byPath;
+}
+
 /** Everything at once, in parallel. */
 async function full() {
-  const [comp, last, appr, started] = await Promise.all([
-    completions(), lastCollected(), approvals(), collectionStarted()
+  const [comp, last, appr, started, register, controlAtt] = await Promise.all([
+    completions(), lastCollected(), approvals(), collectionStarted(),
+    documentRegister(), controlAttestations()
   ]);
-  return { completions: comp, lastCollected: last, approvals: appr, collectionStarted: started };
+  return {
+    completions: comp, lastCollected: last, approvals: appr,
+    collectionStarted: started, documentRegister: register,
+    controlAttestations: controlAtt
+  };
 }
 
 module.exports = {
   table, ensure, full,
   completions, attestationDetail, lastCollected, approvals, collectionStarted,
+  documentRegister, controlAttestations,
   EVIDENCE_TABLE, ATTEST_TABLE, APPROVAL_TABLE
 };

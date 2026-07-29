@@ -273,6 +273,22 @@ resource queueRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
    Alerting - a silent gap in the register is the failure mode that matters
    --------------------------------------------------------------------------- */
 
+/*
+  Two distinct failures, deliberately two alerts.
+
+  A collector that ERRORS logs something, and the first rule matches it.
+  A collector that simply STOPS logs nothing at all, so no query over the
+  trace stream can find it - and that is the failure this system exists to
+  prevent, because a register with a silent gap looks healthy right up until
+  an auditor asks for the missing months.
+
+  The obvious fix - a rule saying "no successful run in 8 days" - is not
+  available: Azure caps scheduledQueryRules windowSize at 2 days and the
+  identity collector runs weekly, so the window cannot span the cadence.
+  Instead CheckCollectionFreshness evaluates staleness daily against each
+  collector's own cadence and logs COLLECTION STALE, which the second rule
+  matches inside a window the platform does allow.
+*/
 resource collectionFailureAlert 'Microsoft.Insights/scheduledQueryRules@2023-03-15-preview' = {
   name: 'alert-compliance-collection-failure'
   location: location
@@ -296,6 +312,40 @@ resource collectionFailureAlert 'Microsoft.Insights/scheduledQueryRules@2023-03-
       ]
     }
     autoMitigate: true
+  }
+}
+
+resource collectionStaleAlert 'Microsoft.Insights/scheduledQueryRules@2023-03-15-preview' = {
+  name: 'alert-compliance-collection-stale'
+  location: location
+  properties: {
+    displayName: 'Compliance evidence collection has stopped'
+    description: 'A collector has not run within its cadence. Unlike a failure this produces no error of its own, so it would otherwise go unnoticed until someone looked - which for evidence that cannot be backfilled is too late.'
+    severity: 1
+    enabled: true
+    /* CheckCollectionFreshness runs daily at 07:00; a 26-hour window means one
+       missed evaluation cycle still catches the next day's finding rather than
+       falling between two windows. */
+    evaluationFrequency: 'PT1H'
+    windowSize: 'PT26H'
+    scopes: [ insights.id ]
+    criteria: {
+      allOf: [
+        {
+          /* The literal token is produced by shared/freshness.js describe().
+             The two are a pair: changing that string means changing this rule. */
+          query: 'traces | where severityLevel >= 3 | where message has "COLLECTION STALE"'
+          timeAggregation: 'Count'
+          operator: 'GreaterThan'
+          threshold: 0
+          failingPeriods: { numberOfEvaluationPeriods: 1, minFailingPeriodsToAlert: 1 }
+        }
+      ]
+    }
+    /* Deliberately NOT auto-mitigated. A staleness alert that closes itself
+       because the next daily check happened to pass leaves no trace that
+       collection stopped - and the gap it left is permanent. */
+    autoMitigate: false
   }
 }
 

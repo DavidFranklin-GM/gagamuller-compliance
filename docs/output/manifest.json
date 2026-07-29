@@ -1,5 +1,4 @@
 {
-  "generatedAt": "2026-07-26T17:28:59.133Z",
   "documents": [
     {
       "id": "informationSecurityPolicy",
@@ -7,11 +6,11 @@
       "tier": 1,
       "type": "policy",
       "file": "1-information-security-policy.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -20,11 +19,11 @@
       "tier": 1,
       "type": "record",
       "file": "1-isms-scope-and-context.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -36,8 +35,8 @@
       "status": "DRAFT",
       "claims": 2,
       "unsupportedClaims": 2,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -46,11 +45,11 @@
       "tier": 1,
       "type": "procedure",
       "file": "1-risk-assessment-and-treatment-methodology.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -59,11 +58,11 @@
       "tier": 1,
       "type": "record",
       "file": "1-security-and-quality-objectives.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -72,11 +71,24 @@
       "tier": 1,
       "type": "record",
       "file": "1-security-roles-responsibilities-and-authorities.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "socSystemDescription",
+      "title": "SOC 2 System Description",
+      "tier": 1,
+      "type": "record",
+      "file": "1-soc-2-system-description.md",
+      "status": "DRAFT",
+      "claims": 2,
+      "unsupportedClaims": 2,
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -89,7 +101,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -98,11 +110,11 @@
       "tier": 2,
       "type": "policy",
       "file": "2-access-control-policy.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 3,
       "unsupportedClaims": 3,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -115,7 +127,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -124,11 +136,11 @@
       "tier": 2,
       "type": "policy",
       "file": "2-backup-and-availability-policy.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -137,11 +149,11 @@
       "tier": 2,
       "type": "procedure",
       "file": "2-business-continuity-and-disaster-recovery-plan.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 2,
       "unsupportedClaims": 2,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -154,7 +166,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -163,11 +175,11 @@
       "tier": 2,
       "type": "policy",
       "file": "2-data-protection-and-privacy-policy.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 2,
       "unsupportedClaims": 2,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -176,11 +188,11 @@
       "tier": 2,
       "type": "policy",
       "file": "2-information-classification-and-handling-policy.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -189,11 +201,11 @@
       "tier": 2,
       "type": "procedure",
       "file": "2-information-security-incident-response-plan.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -202,11 +214,11 @@
       "tier": 2,
       "type": "register",
       "file": "2-legal-regulatory-and-contractual-requirements-register.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -219,7 +231,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -228,11 +240,11 @@
       "tier": 2,
       "type": "policy",
       "file": "2-network-and-cloud-security-policy.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -244,8 +256,8 @@
       "status": "DRAFT",
       "claims": 1,
       "unsupportedClaims": 1,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -258,7 +270,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -270,8 +282,8 @@
       "status": "DRAFT",
       "claims": 1,
       "unsupportedClaims": 1,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -280,11 +292,11 @@
       "tier": 2,
       "type": "policy",
       "file": "2-supplier-and-third-party-security-policy.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -297,7 +309,7 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "IT Operations",
-      "approver": "Information Security Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -310,7 +322,46 @@
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "customerRequirementsProcedure",
+      "title": "Customer Requirements and Service Review Procedure",
+      "tier": 3,
+      "type": "procedure",
+      "file": "3-customer-requirements-and-service-review-procedure.md",
+      "status": "DRAFT",
+      "claims": 1,
+      "unsupportedClaims": 1,
+      "owner": "IT Manager",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "customerSatisfactionProcedure",
+      "title": "Customer Satisfaction and Feedback Procedure",
+      "tier": 3,
+      "type": "procedure",
+      "file": "3-customer-satisfaction-and-feedback-procedure.md",
+      "status": "DRAFT",
+      "claims": 1,
+      "unsupportedClaims": 1,
+      "owner": "IT Manager",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "designControlProcedure",
+      "title": "Design and Development Control (Internal Applications)",
+      "tier": 3,
+      "type": "procedure",
+      "file": "3-design-and-development-control-internal-applications.md",
+      "status": "DRAFT",
+      "claims": 1,
+      "unsupportedClaims": 1,
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -319,11 +370,11 @@
       "tier": 3,
       "type": "procedure",
       "file": "3-document-and-record-control-procedure.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -332,11 +383,11 @@
       "tier": 3,
       "type": "procedure",
       "file": "3-internal-audit-procedure-and-programme.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
       "owner": "Internal Auditor",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -345,11 +396,11 @@
       "tier": 3,
       "type": "procedure",
       "file": "3-management-review-procedure.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 1,
       "unsupportedClaims": 1,
-      "owner": "IT Director",
-      "approver": "IT Director",
+      "owner": "IT Manager",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     },
     {
@@ -358,11 +409,11 @@
       "tier": 3,
       "type": "procedure",
       "file": "3-nonconformity-corrective-action-and-improvement-procedure.md",
-      "status": "DRAFT",
+      "status": "UNKNOWN",
       "claims": 2,
       "unsupportedClaims": 2,
       "owner": "Information Security Manager",
-      "approver": "IT Director",
+      "approver": "Managing Director",
       "reviewCadence": "annual"
     }
   ]

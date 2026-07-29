@@ -7,11 +7,11 @@
 | **Version** | 1.0 |
 | **Classification** | Internal |
 | **Owner** | IT Operations |
-| **Approver** | Information Security Manager |
+| **Approver** | Managing Director |
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 26 July 2026 |
+| **Generated** | 29 July 2026 |
 
 ## 1. Purpose
 
@@ -25,19 +25,19 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Information backup**  <span style="opacity:.6">(ISO 27001 A.8.13)</span>
+**3.1 Information backup** — ISO 27001 A.8.13
 
 Backups are taken per the backup policy and restoration is tested quarterly.
 
-**3.2 Redundancy of information processing facilities**  <span style="opacity:.6">(ISO 27001 A.8.14)</span>
+**3.2 Redundancy of information processing facilities** — ISO 27001 A.8.14
 
 Redundancy is provided by zone-redundant Azure services in line with availability requirements.
 
-**3.3 Availability**  <span style="opacity:.6">(SOC 2 A1.2)</span>
+**3.3 Availability** — SOC 2 A1.2
 
 Backup, recovery and environmental protections are implemented and tested.
 
-**3.4 Availability**  <span style="opacity:.6">(SOC 2 A1.3)</span>
+**3.4 Availability** — SOC 2 A1.3
 
 Recovery procedures are tested to confirm they meet the availability commitment.
 
@@ -59,7 +59,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Operations, justified by business need, approved by the Information Security Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Operations, justified by business need, approved by the Managing Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -67,4 +67,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Operations | Information Security Manager | Initial issue |
+| 1.0 | 29 July 2026 | IT Operations | Managing Director | Initial issue |

@@ -27,11 +27,12 @@ const DOCUMENTS = {
   /* ---------- Tier 1: management system core ---------- */
   informationSecurityPolicy: {
     id: 'informationSecurityPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/07 - Information Security Policy.docx' },
     title: 'Information Security Policy',
     type: 'policy',
     tier: 1,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'The top-level statement of intent, approved by management, from which every other security document derives.',
     claims: ['policyReview', 'managementReview'],
@@ -41,11 +42,12 @@ const DOCUMENTS = {
 
   ismsScope: {
     id: 'ismsScope',
+    source: { library: 'ISMS Library', path: '05-Section 4-Context of the Organisation/ISMS Scope-4.3.docx' },
     title: 'ISMS Scope and Context',
     type: 'record',
     tier: 1,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Defines what the management system covers, the internal and external issues affecting it, and the interested parties whose requirements it must meet.',
     claims: ['managementReview', 'riskAssessmentReview'],
@@ -55,11 +57,12 @@ const DOCUMENTS = {
 
   rolesAndResponsibilities: {
     id: 'rolesAndResponsibilities',
+    source: { library: 'ISMS Library', path: '06-Section 5- Leadership/ISMS_REC_5.3.xlsx' },
     title: 'Security Roles, Responsibilities and Authorities',
     type: 'record',
     tier: 1,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Names who is accountable for what, including segregation of conflicting duties. Auditors test this by interview, so it must reflect reality.',
     claims: ['managementReview'],
@@ -69,11 +72,12 @@ const DOCUMENTS = {
 
   riskMethodology: {
     id: 'riskMethodology',
+    source: { library: 'ISMS Library', path: '07-Section 6-Planning/MSS_DOC_6.1-Methodology.docx' },
     title: 'Risk Assessment and Treatment Methodology',
     type: 'procedure',
     tier: 1,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How risks are identified, analysed, evaluated and treated, including the criteria for accepting risk. Without documented criteria, risk acceptance decisions are unauditable.',
     claims: ['riskAssessmentReview'],
@@ -83,11 +87,12 @@ const DOCUMENTS = {
 
   objectivesAndPlanning: {
     id: 'objectivesAndPlanning',
+    source: { library: 'ISMS Library', path: '07-Section 6-Planning/ISMS_REC_6.2-Objectives.docx' },
     title: 'Security and Quality Objectives',
     type: 'record',
     tier: 1,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Measurable objectives with owners and target dates. "Improve security" is not an objective; a measurable target with a date is.',
     claims: ['managementReview'],
@@ -98,11 +103,12 @@ const DOCUMENTS = {
   /* ---------- Tier 2: operational policies ---------- */
   accessControlPolicy: {
     id: 'accessControlPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/01 - Access Control Policy.docx' },
     title: 'Access Control Policy',
     type: 'policy',
     tier: 2,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Rules for granting, reviewing and revoking access, including privileged access and source code.',
     claims: ['userAccessReview', 'privilegedAccessReview', 'conditionalAccessExemptionReview'],
@@ -116,7 +122,7 @@ const DOCUMENTS = {
     type: 'policy',
     tier: 2,
     owner: 'IT Operations',
-    approver: 'Information Security Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'What people may and may not do with company information and equipment, including working away from the office.',
     claims: ['securityAwarenessTraining'],
@@ -126,11 +132,12 @@ const DOCUMENTS = {
 
   classificationPolicy: {
     id: 'classificationPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/06 - Information Classification and Handling Policy.docx' },
     title: 'Information Classification and Handling Policy',
     type: 'policy',
     tier: 2,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'The classification scheme and the handling rules that follow from it, including labelling, transfer, masking and deletion.',
     claims: ['assetInventoryReview'],
@@ -144,7 +151,7 @@ const DOCUMENTS = {
     type: 'policy',
     tier: 2,
     owner: 'IT Operations',
-    approver: 'Information Security Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How information assets, applications and cloud resources are inventoried, owned and dispositioned.',
     claims: ['assetInventoryReview'],
@@ -158,7 +165,7 @@ const DOCUMENTS = {
     type: 'policy',
     tier: 2,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Approved algorithms, minimum TLS versions, and how keys and secrets are managed.',
     claims: ['policyReview'],
@@ -171,8 +178,8 @@ const DOCUMENTS = {
     title: 'Secure Development and Change Management Policy',
     type: 'policy',
     tier: 2,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How software is designed, written, reviewed, tested and released — and how changes are authorised.',
     claims: ['vulnerabilityAssessment'],
@@ -186,7 +193,7 @@ const DOCUMENTS = {
     type: 'policy',
     tier: 2,
     owner: 'IT Operations',
-    approver: 'Information Security Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How vulnerabilities are found, prioritised by risk, and fixed within defined timescales.',
     claims: ['vulnerabilityAssessment'],
@@ -200,7 +207,7 @@ const DOCUMENTS = {
     type: 'policy',
     tier: 2,
     owner: 'IT Operations',
-    approver: 'Information Security Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'What is logged, for how long, who reviews it, and how anomalies are escalated.',
     claims: ['incidentReview'],
@@ -210,11 +217,12 @@ const DOCUMENTS = {
 
   networkSecurityPolicy: {
     id: 'networkSecurityPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/12 - Cloud Security Policy.docx' },
     title: 'Network and Cloud Security Policy',
     type: 'policy',
     tier: 2,
     owner: 'IT Operations',
-    approver: 'Information Security Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How the cloud estate is secured. Segregation is by identity and tenancy rather than network zones, and this states that explicitly so an auditor is not left to assume otherwise.',
     claims: ['policyReview'],
@@ -224,11 +232,12 @@ const DOCUMENTS = {
 
   backupPolicy: {
     id: 'backupPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/04 - Back Up Policy.docx' },
     title: 'Backup and Availability Policy',
     type: 'policy',
     tier: 2,
     owner: 'IT Operations',
-    approver: 'Information Security Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'What is backed up, how often, how long it is kept, and how restoration is proven to work.',
     claims: ['backupRestoreTest'],
@@ -238,11 +247,12 @@ const DOCUMENTS = {
 
   supplierSecurityPolicy: {
     id: 'supplierSecurityPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/14 - Supplier Security Policy.docx' },
     title: 'Supplier and Third-Party Security Policy',
     type: 'policy',
     tier: 2,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How suppliers are assessed before use and monitored afterwards, including the ICT supply chain.',
     claims: ['supplierReview'],
@@ -255,8 +265,8 @@ const DOCUMENTS = {
     title: 'People Security Policy',
     type: 'policy',
     tier: 2,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Security through the employment lifecycle: screening, terms, training, discipline and departure.',
     claims: ['securityAwarenessTraining'],
@@ -270,7 +280,7 @@ const DOCUMENTS = {
     type: 'policy',
     tier: 2,
     owner: 'IT Operations',
-    approver: 'Information Security Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Physical security for a distributed workforce with no on-premises production systems. States clearly which controls are inherited from providers and how that reliance is evidenced.',
     claims: ['supplierReview'],
@@ -280,11 +290,12 @@ const DOCUMENTS = {
 
   incidentResponsePlan: {
     id: 'incidentResponsePlan',
+    source: { library: 'ISMS Library', path: '02-Procedures/15 - Incident Management Procedure.docx' },
     title: 'Information Security Incident Response Plan',
     type: 'procedure',
     tier: 2,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Who does what when something goes wrong, including regulatory notification deadlines.',
     claims: ['incidentReview'],
@@ -294,11 +305,12 @@ const DOCUMENTS = {
 
   businessContinuityPlan: {
     id: 'businessContinuityPlan',
+    source: { library: 'ISMS Library', path: '02-Procedures/BCMC Testing and plan/Business Continuity Plan.docx' },
     title: 'Business Continuity and Disaster Recovery Plan',
     type: 'procedure',
     tier: 2,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How the business keeps operating through disruption, with tested recovery procedures.',
     claims: ['businessContinuityTest', 'backupRestoreTest'],
@@ -308,11 +320,12 @@ const DOCUMENTS = {
 
   privacyPolicy: {
     id: 'privacyPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/13 - Privacy Policy.docx' },
     title: 'Data Protection and Privacy Policy',
     type: 'policy',
     tier: 2,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How personal data is handled across all operating countries, including data subject rights and breach notification.',
     claims: ['legalRegisterReview', 'incidentReview'],
@@ -322,11 +335,12 @@ const DOCUMENTS = {
 
   legalRegister: {
     id: 'legalRegister',
+    source: { library: 'ISMS Library', path: '02-Procedures/05 - Legal Requirements Identification and  Compliance.docx' },
     title: 'Legal, Regulatory and Contractual Requirements Register',
     type: 'register',
     tier: 2,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'Every legal, regulatory and contractual obligation that applies, with the control that satisfies it.',
     claims: ['legalRegisterReview'],
@@ -337,11 +351,12 @@ const DOCUMENTS = {
   /* ---------- Tier 3: management system procedures ---------- */
   documentControlProcedure: {
     id: 'documentControlProcedure',
+    source: { library: 'ISMS Library', path: '02-Procedures/01 - Control of Documented Information.docx' },
     title: 'Document and Record Control Procedure',
     type: 'procedure',
     tier: 3,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How documented information is created, approved, versioned, distributed and retained. This platform is the system of record.',
     claims: ['policyReview'],
@@ -351,11 +366,12 @@ const DOCUMENTS = {
 
   internalAuditProcedure: {
     id: 'internalAuditProcedure',
+    source: { library: 'ISMS Library', path: '02-Procedures/02 - Internal Audit.docx' },
     title: 'Internal Audit Procedure and Programme',
     type: 'procedure',
     tier: 3,
     owner: 'Internal Auditor',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How internal audits are planned, conducted independently, and reported.',
     claims: ['internalAudit'],
@@ -365,11 +381,12 @@ const DOCUMENTS = {
 
   managementReviewProcedure: {
     id: 'managementReviewProcedure',
+    source: { library: 'ISMS Library', path: '02-Procedures/04 - Management Review.docx' },
     title: 'Management Review Procedure',
     type: 'procedure',
     tier: 3,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'The agenda, inputs and outputs of the management review. Auditors check the required inputs were actually considered, so the agenda is prescriptive.',
     claims: ['managementReview'],
@@ -379,11 +396,12 @@ const DOCUMENTS = {
 
   improvementProcedure: {
     id: 'improvementProcedure',
+    source: { library: 'ISMS Library', path: '02-Procedures/03 - NC and CA Procedure.docx' },
     title: 'Nonconformity, Corrective Action and Improvement Procedure',
     type: 'procedure',
     tier: 3,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'How nonconformities are recorded, root-caused and corrected, and how improvements are captured.',
     claims: ['internalAudit', 'incidentReview'],
@@ -397,7 +415,7 @@ const DOCUMENTS = {
     type: 'record',
     tier: 3,
     owner: 'Information Security Manager',
-    approver: 'IT Director',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'What is communicated about security and quality, to whom, when and by whom — internally and externally.',
     claims: ['securityAwarenessTraining'],
@@ -410,13 +428,86 @@ const DOCUMENTS = {
     title: 'Quality Manual',
     type: 'policy',
     tier: 1,
-    owner: 'IT Director',
-    approver: 'IT Director',
+    owner: 'IT Manager',
+    approver: 'Managing Director',
     reviewCadence: 'annual',
     purpose: 'The ISO 9001 counterpart to the Information Security Policy, sharing the same clause 4-10 processes rather than duplicating them.',
     claims: ['managementReview', 'internalAudit'],
     sections: ['Quality policy', 'Scope of the QMS', 'Process map and interactions', 'Customer requirements', 'Service delivery and release', 'Control of nonconforming outputs', 'Performance evaluation', 'Improvement'],
-    controls: { iso27001: [], iso9001: ['4.1', '4.3', '4.4', '5.1', '5.2', '8.1', '8.2', '8.5', '8.6', '8.7', '9.1', '10.1', '10.3'], soc2: [] }
+    controls: { iso27001: [], iso9001: ['4.1', '4.3', '4.4', '5.1', '5.2', '8.1', '8.5', '8.6', '8.7', '9.1', '10.1', '10.3'], soc2: [] }
+  },
+  /* ---------- SOC 2: no ISO counterpart, and absent from the library ---------- */
+  socSystemDescription: {
+    id: 'socSystemDescription',
+    title: 'SOC 2 System Description',
+    type: 'record',
+    tier: 1,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'The description of the system that a Type II report attaches its opinion to. ISO 27001 has no equivalent - certification asserts that a management system works, whereas a SOC 2 report describes a specific system and the auditor opines on whether that description is fairly stated. Without it there is nothing for the opinion to be about.',
+    claims: ['managementReview', 'riskAssessmentReview'],
+    sections: [
+      'Services provided',
+      'Principal service commitments and system requirements',
+      'Components: infrastructure, software, people, procedures, data',
+      'Relevant aspects of the control environment',
+      'Complementary user entity controls',
+      'Subservice organisations and carve-out treatment',
+      'Changes to the system during the period',
+      'Incidents during the period'
+    ],
+    /* CUECs and the subservice treatment are sections here rather than separate
+       documents: an assessor reads them as part of the description, and
+       splitting them out would create three artefacts to keep in step. */
+    controls: { iso27001: [], iso9001: [], soc2: ['CC2.1', 'CC2.2', 'CC2.3', 'CC3.1', 'CC9.2'] }
+  },
+
+  /* ---------- ISO 9001: quality-management processes the ISMS does not cover ----------
+     Only what the controlled library genuinely lacks. Service delivery,
+     internal development, release, change, problem and configuration
+     management are all already covered by procedures 09-15, so nothing is
+     generated for them. */
+  customerRequirementsProcedure: {
+    id: 'customerRequirementsProcedure',
+    title: 'Customer Requirements and Service Review Procedure',
+    type: 'procedure',
+    tier: 3,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'How customer and interested-party requirements are captured, reviewed for deliverability before commitment, and re-reviewed when they change. Clause 8.2 asks whether requirements were agreed and whether the organisation confirmed it could meet them before saying yes.',
+    claims: ['managementReview'],
+    sections: ['Capturing requirements', 'Review before commitment', 'Confirming capability to deliver', 'Recording agreed requirements', 'Handling changes to requirements'],
+    controls: { iso27001: [], iso9001: ['8.2', '8.2.1', '8.2.2', '8.2.3'], soc2: [] }
+  },
+
+  customerSatisfactionProcedure: {
+    id: 'customerSatisfactionProcedure',
+    title: 'Customer Satisfaction and Feedback Procedure',
+    type: 'procedure',
+    tier: 3,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'How perception of whether requirements have been met is obtained, analysed and fed into management review. This is the ISO 9001 obligation with no ISO 27001 analogue at all, and the most common gap when a security-led management system is extended to quality.',
+    claims: ['managementReview'],
+    sections: ['Sources of feedback', 'Measurement and frequency', 'Analysis and trends', 'Escalation of dissatisfaction', 'Input to management review'],
+    controls: { iso27001: [], iso9001: ['9.1.2', '9.1.3'], soc2: [] }
+  },
+
+  designControlProcedure: {
+    id: 'designControlProcedure',
+    title: 'Design and Development Control (Internal Applications)',
+    type: 'procedure',
+    tier: 3,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'Clause 8.3 scoped explicitly to internally built applications - the hub, the portals and the compliance platform itself - and not to products designed for customers, which GagaMuller does not do. Stating the scope in the document is what makes the limit auditable rather than an unexplained gap.',
+    claims: ['managementReview'],
+    sections: ['Scope and applicability of clause 8.3', 'Design planning', 'Inputs', 'Controls and review points', 'Outputs and acceptance', 'Design changes', 'Relationship to the change and release procedures'],
+    controls: { iso27001: ['8.25', '8.27', '8.31'], iso9001: ['8.3', '8.3.1', '8.3.2', '8.3.3', '8.3.4', '8.3.5', '8.3.6'], soc2: [] }
   }
 };
 
@@ -425,10 +516,67 @@ for (const [id, d] of Object.entries(DOCUMENTS)) d.id = id;
 const CADENCE_DAYS = { quarterly: 92, 'semi-annual': 183, annual: 366, biennial: 731 };
 
 /**
+ * Where a document's approval record comes from.
+ *
+ * A document with `source` lives in the controlled SharePoint library, and that
+ * library IS the approval record. Approving it again here would create a second
+ * one and put us back at the problem this whole change exists to remove.
+ * Documents without `source` are generated by this app and approved through
+ * DocumentApprovals as before.
+ *
+ * CAVEAT ON THE DATE
+ * SharePoint records THAT a document is approved but not WHEN - there is no
+ * approval date column, only Modified. Modified is therefore the proxy for the
+ * review clock, which is imperfect: fixing a typo restarts it. Adding an
+ * "Approved Date" column to the library is the real fix and is on the
+ * remediation list; inventing a date here would be worse than using an honest
+ * approximation and flagging it, which is what dateIsProxy does.
+ */
+function approvalFromRegister(entry) {
+  if (!entry) return null;
+  if (!/^approved$/i.test(entry.documentStatus || '')) return null;
+  return {
+    approvedAt: entry.lastModified || null,
+    approvedBy: entry.lastModifiedBy || '',
+    version: entry.versionLabel || '',
+    fromRegister: true,
+    dateIsProxy: true
+  };
+}
+
+/**
  * Is a document currently valid as evidence? Approved, in date, and not making
  * claims that have lapsed.
+ *
+ * @param {object} doc              entry from DOCUMENTS
+ * @param {object} approval         DocumentApprovals row - generated documents
+ * @param {object} completionsById  obligation completions
+ * @param {object} registerEntry    document register row - referenced documents
  */
-function documentStatus(doc, approval, completionsById = {}) {
+function documentStatus(doc, approval, completionsById = {}, registerEntry = null) {
+  if (doc.source) {
+    /* Referenced, but no register snapshot has been collected yet. Deliberately
+       not DRAFT: the document may well be approved in SharePoint and we simply
+       have not looked. Reporting "not approved" would be a claim about the
+       document; UNKNOWN is a claim about our own state of knowledge, which is
+       the only one we can support. */
+    if (!registerEntry) {
+      return {
+        status: 'UNKNOWN',
+        reason: `Held in the ISMS Library at ${doc.source.path}, but no document register snapshot has been collected yet.`,
+        source: doc.source
+      };
+    }
+    approval = approvalFromRegister(registerEntry);
+    if (!approval) {
+      return {
+        status: 'DRAFT',
+        reason: `The ISMS Library records this as "${registerEntry.documentStatus || 'no status'}" rather than Approved. A draft evidences nothing.`,
+        source: doc.source
+      };
+    }
+  }
+
   if (!approval || !approval.approvedAt) {
     return { status: 'DRAFT', reason: 'Not yet approved. A draft evidences nothing.' };
   }
@@ -462,4 +610,4 @@ function documentStatus(doc, approval, completionsById = {}) {
   return { status: 'CURRENT', approvedAt: approval.approvedAt, approvedBy: approval.approvedBy };
 }
 
-module.exports = { DOCUMENTS, CADENCE_DAYS, documentStatus, total: Object.keys(DOCUMENTS).length };
+module.exports = { DOCUMENTS, CADENCE_DAYS, documentStatus, approvalFromRegister, total: Object.keys(DOCUMENTS).length };

@@ -16,3 +16,6 @@ dist/
 *.pfx
 *.pem
 *.key
+
+# Derived from the SharePoint ISMS library; regenerate with tools/import-isms.js
+tools/imported/

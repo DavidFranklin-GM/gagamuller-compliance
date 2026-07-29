@@ -7,11 +7,11 @@
 | **Version** | 1.0 |
 | **Classification** | Internal |
 | **Owner** | IT Operations |
-| **Approver** | Information Security Manager |
+| **Approver** | Managing Director |
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 26 July 2026 |
+| **Generated** | 29 July 2026 |
 
 ## 1. Purpose
 
@@ -25,47 +25,47 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Acceptable use of information and other associated assets**  <span style="opacity:.6">(ISO 27001 A.5.10)</span>
+**3.1 Acceptable use of information and other associated assets** — ISO 27001 A.5.10
 
 Acceptable use rules are documented and accepted by personnel.
 
-**3.2 Return of assets**  <span style="opacity:.6">(ISO 27001 A.5.11)</span>
+**3.2 Return of assets** — ISO 27001 A.5.11
 
 Assets are returned on termination or change of employment.
 
-**3.3 Remote working**  <span style="opacity:.6">(ISO 27001 A.6.7)</span>
+**3.3 Remote working** — ISO 27001 A.6.7
 
 Remote working security is addressed through device compliance and Conditional Access rather than network location.
 
-**3.4 Clear desk and clear screen**  <span style="opacity:.6">(ISO 27001 A.7.7)</span>
+**3.4 Clear desk and clear screen** — ISO 27001 A.7.7
 
 Clear desk and screen requirements apply to all locations including home working; screen lock is enforced by Intune policy.
 
-**3.5 Equipment siting and protection**  <span style="opacity:.6">(ISO 27001 A.7.8)</span>
+**3.5 Equipment siting and protection** — ISO 27001 A.7.8
 
 End-user equipment protection is addressed through the acceptable use and remote working policies.
 
-**3.6 Security of assets off-premises**  <span style="opacity:.6">(ISO 27001 A.7.9)</span>
+**3.6 Security of assets off-premises** — ISO 27001 A.7.9
 
 Laptops off-premises are protected by disk encryption, compliance policy and remote wipe.
 
-**3.7 Storage media**  <span style="opacity:.6">(ISO 27001 A.7.10)</span>
+**3.7 Storage media** — ISO 27001 A.7.10
 
 Removable media use is restricted by endpoint policy; storage is cloud-based by default.
 
-**3.8 User endpoint devices**  <span style="opacity:.6">(ISO 27001 A.8.1)</span>
+**3.8 User endpoint devices** — ISO 27001 A.8.1
 
 Endpoints are enrolled in Intune with compliance policy; state is collected automatically.
 
-**3.9 Installation of software on operational systems**  <span style="opacity:.6">(ISO 27001 A.8.19)</span>
+**3.9 Installation of software on operational systems** — ISO 27001 A.8.19
 
 Software installation is controlled through Intune; production deployment is via pipeline only.
 
-**3.10 Logical and Physical Access**  <span style="opacity:.6">(SOC 2 CC6.7)</span>
+**3.10 Logical and Physical Access** — SOC 2 CC6.7
 
 Information transmission and removal is restricted to authorised users and protected in transit.
 
-**3.11 Logical and Physical Access**  <span style="opacity:.6">(SOC 2 CC6.8)</span>
+**3.11 Logical and Physical Access** — SOC 2 CC6.8
 
 Controls prevent or detect unauthorised or malicious software.
 
@@ -101,7 +101,7 @@ The following evidence is collected automatically on a schedule and retained as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Operations, justified by business need, approved by the Information Security Manager, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Operations, justified by business need, approved by the Managing Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -109,4 +109,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Operations | Information Security Manager | Initial issue |
+| 1.0 | 29 July 2026 | IT Operations | Managing Director | Initial issue |

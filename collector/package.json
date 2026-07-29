@@ -2,10 +2,15 @@
   "name": "gagamuller-compliance-collector",
   "version": "1.0.0",
   "description": "Scheduled, read-only compliance evidence collection via managed identity",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "@azure/identity": "^4.5.0",
     "@azure/storage-blob": "^12.26.0",
     "@azure/data-tables": "^13.3.0"
+  },
+  "scripts": {
+    "test": "node test/document-register-diff.js && node test/freshness.js && node test/attestation.js"
   }
 }

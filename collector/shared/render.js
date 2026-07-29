@@ -142,9 +142,11 @@ function controlTable(doc) {
 /* ------------------------------------------------------------- one document */
 
 function renderDocument(doc, state) {
-  const { completions = {}, approvals = {}, version = '1.0' } = state;
+  const { completions = {}, approvals = {}, documentRegister = {}, version = '1.0' } = state;
   const approval = approvals[doc.id];
-  const st = documentStatus(doc, approval, completions);
+  /* Referenced documents take their approval from the controlled library. */
+  const registerEntry = doc.source ? documentRegister[doc.source.path] : null;
+  const st = documentStatus(doc, approval, completions, registerEntry);
   const today = new Date().toISOString();
 
   const claims = (doc.claims || []).map(c => claimSentence(c, completions)).filter(Boolean);
@@ -264,8 +266,8 @@ function renderDocument(doc, state) {
 /* ------------------------------------------- Statement of Applicability */
 
 function renderSoA(state) {
-  const { completions = {}, approvals = {}, lastCollected = {} } = state;
-  const cov = coverage(completions, lastCollected, approvals);
+  const { completions = {}, approvals = {}, lastCollected = {}, documentRegister = {} } = state;
+  const cov = coverage(completions, lastCollected, approvals, { documentRegister });
   const rows = cov.iso27001.annexA.rows;
   const s = cov.iso27001.annexA.summary;
 
@@ -316,8 +318,8 @@ function renderSoA(state) {
 /* ------------------------------------------------------ readiness summary */
 
 function renderReadiness(state) {
-  const { completions = {}, approvals = {}, lastCollected = {}, collectionStarted = null } = state;
-  const cov = coverage(completions, lastCollected, approvals);
+  const { completions = {}, approvals = {}, lastCollected = {}, documentRegister = {}, collectionStarted = null } = state;
+  const cov = coverage(completions, lastCollected, approvals, { documentRegister });
   const plan = soc2.windowPlan(collectionStarted, 3);
 
   const L = [];

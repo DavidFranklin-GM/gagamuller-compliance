@@ -54,7 +54,7 @@ const OBLIGATIONS = {
     leadDays: 14,
     escalateAfterDays: 7,
     owner: "Information Security Manager",
-    approver: "IT Director",
+    approver: "Managing Director",
     documentClaim:
       "Administrative and privileged access is reviewed quarterly and granted on a least-privilege basis.",
     whatIsRequired:
@@ -101,13 +101,18 @@ const OBLIGATIONS = {
   managementReview: {
     id: "managementReview",
     title: "Management review of the ISMS",
-    cadence: "annual",
+    /* Six-monthly, not annual. "04 - Management Review.docx" in the controlled
+       library states the review "shall be performed every six months". The
+       approved procedure is the commitment an auditor tests against, so the
+       tracker follows it - chasing annually would have let the organisation
+       silently miss its own documented interval. */
+    cadence: "semi-annual",
     leadDays: 30,
     escalateAfterDays: 14,
-    owner: "IT Director",
-    approver: "Senior Management Team",
+    owner: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
-      "Top management reviews the management system at planned intervals, at least annually.",
+      "Top management reviews the management system at planned intervals, at least every six months.",
     whatIsRequired:
       "Convene the review covering the full Clause 9.3 input list: audit results, nonconformities, performance against objectives, risk treatment status, interested-party feedback, and opportunities for improvement. Record decisions and actions with owners.",
     evidenceRequired: [
@@ -126,11 +131,14 @@ const OBLIGATIONS = {
   internalAudit: {
     id: "internalAudit",
     title: "Internal audit programme",
-    cadence: "annual",
+    /* Six-monthly, per "02 - Internal Audit.docx": "The frequency of internal
+       audit shall be once every six months." See managementReview above for why
+       the controlled procedure wins over the app's original assumption. */
+    cadence: "semi-annual",
     leadDays: 45,
     escalateAfterDays: 14,
     owner: "Internal Auditor",
-    approver: "IT Director",
+    approver: "Managing Director",
     documentClaim:
       "Internal audits are conducted at planned intervals by auditors independent of the area audited.",
     whatIsRequired:
@@ -156,7 +164,7 @@ const OBLIGATIONS = {
     leadDays: 30,
     escalateAfterDays: 14,
     owner: "Information Security Manager",
-    approver: "IT Director",
+    approver: "Managing Director",
     documentClaim:
       "The risk assessment is reviewed at planned intervals and when significant changes occur.",
     whatIsRequired:
@@ -207,8 +215,8 @@ const OBLIGATIONS = {
     cadence: "annual",
     leadDays: 45,
     escalateAfterDays: 21,
-    owner: "IT Director",
-    approver: "Senior Management Team",
+    owner: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "Business continuity arrangements are exercised at least annually and the plans updated with the lessons learned.",
     whatIsRequired:
@@ -259,7 +267,7 @@ const OBLIGATIONS = {
     cadence: "annual",
     leadDays: 30,
     escalateAfterDays: 21,
-    owner: "IT Director",
+    owner: "IT Manager",
     approver: "Information Security Manager",
     documentClaim:
       "Suppliers with access to information or systems are assessed on onboarding and reviewed at least annually.",
@@ -286,7 +294,7 @@ const OBLIGATIONS = {
     leadDays: 45,
     escalateAfterDays: 21,
     owner: "Information Security Manager",
-    approver: "IT Director",
+    approver: "Managing Director",
     documentClaim:
       "Technical vulnerabilities are identified through assessment at least annually, and findings are remediated on a risk basis.",
     whatIsRequired:
@@ -312,7 +320,7 @@ const OBLIGATIONS = {
     leadDays: 30,
     escalateAfterDays: 21,
     owner: "Information Security Manager",
-    approver: "IT Director",
+    approver: "Managing Director",
     documentClaim:
       "Policies are reviewed at planned intervals and when significant changes occur, and are re-approved by management.",
     whatIsRequired:
@@ -338,7 +346,7 @@ const OBLIGATIONS = {
     leadDays: 7,
     escalateAfterDays: 14,
     owner: "Information Security Manager",
-    approver: "IT Director",
+    approver: "Managing Director",
     documentClaim:
       "Information security incidents are recorded, investigated, and the knowledge gained is used to strengthen controls.",
     whatIsRequired:
@@ -388,8 +396,8 @@ const OBLIGATIONS = {
     cadence: "annual",
     leadDays: 30,
     escalateAfterDays: 21,
-    owner: "IT Director",
-    approver: "Senior Management Team",
+    owner: "IT Manager",
+    approver: "Managing Director",
     documentClaim:
       "Applicable legal, statutory, regulatory and contractual requirements are identified, documented and kept current.",
     whatIsRequired:

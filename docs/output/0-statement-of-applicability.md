@@ -1,6 +1,6 @@
 # Statement of Applicability
 
-**GagaMuller** · ISO/IEC 27001:2022 Annex A · Generated 26 July 2026
+**GagaMuller** · ISO/IEC 27001:2022 Annex A · Generated 29 July 2026
 
 ## Purpose
 

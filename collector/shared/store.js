@@ -135,4 +135,79 @@ async function verifyArtefact(blobPath, expectedSha256) {
   return { match: actual === expectedSha256, actual, expected: expectedSha256 };
 }
 
-module.exports = { writeEvidence, writeFailure, verifyArtefact };
+/**
+ * The payload of the most recent successful run of a collector, or null.
+ *
+ * Exists so a collector can diff against its own previous snapshot. The register
+ * row key is a reverse timestamp, so the first row returned for the partition is
+ * the newest and no sorting or full scan is needed.
+ *
+ * Returns null rather than throwing when there is no prior run, because "first
+ * run" is a normal state and a collector should not fail on it.
+ */
+async function readLatestEvidence(collectorId) {
+  const rows = tableClient().listEntities({
+    queryOptions: { filter: `PartitionKey eq '${collectorId}' and status eq 'Collected'` }
+  });
+
+  let newest = null;
+  for await (const row of rows) { newest = row; break; }   /* reverse key: first is newest */
+  if (!newest || !newest.artefactPath) return null;
+
+  try {
+    const blob = blobService().getContainerClient(CONTAINER).getBlockBlobClient(newest.artefactPath);
+    const buf = await blob.downloadToBuffer();
+    return { record: newest, payload: JSON.parse(buf.toString("utf8")) };
+  } catch {
+    /* A missing or unreadable prior artefact must not stop today's collection -
+       the run still has value as a snapshot even if it cannot report a diff. */
+    return null;
+  }
+}
+
+
+/**
+ * Read one artefact by path, with its recorded hash re-checked.
+ *
+ * The re-check is the point. Serving the bytes alone would make this a file
+ * download; returning them alongside a fresh hash comparison is what lets a
+ * reviewer say "I read this exact artefact and it is intact" - which is the
+ * claim an attestation rests on. A mismatch is returned rather than thrown, so
+ * the caller can show the artefact AND the fact that it no longer matches.
+ */
+async function readArtefact(blobPath, expectedSha256 = null) {
+  const container = blobService().getContainerClient(CONTAINER);
+  const blob = container.getBlockBlobClient(blobPath);
+
+  const props = await blob.getProperties();
+  const buf = await blob.downloadToBuffer();
+  const actual = crypto.createHash("sha256").update(buf).digest("hex");
+  const recorded = expectedSha256 || (props.metadata && props.metadata.sha256) || null;
+
+  return {
+    path: blobPath,
+    sizeBytes: buf.length,
+    collectedAt: (props.metadata && props.metadata.collectedAt) || null,
+    collector: (props.metadata && props.metadata.collector) || null,
+    sha256: actual,
+    recordedSha256: recorded,
+    intact: recorded ? actual === recorded : null,
+    body: buf.toString("utf8")
+  };
+}
+
+/** Register rows within a date range, newest first. Used to build an export. */
+async function listEvidence({ from = null, to = null, collectorId = null } = {}) {
+  const filters = ["status eq 'Collected'"];
+  if (collectorId) filters.push(`PartitionKey eq '${collectorId}'`);
+
+  const out = [];
+  for await (const row of tableClient().listEntities({ queryOptions: { filter: filters.join(' and ') } })) {
+    if (from && row.collectedAt < from) continue;
+    if (to && row.collectedAt > to) continue;
+    out.push(row);
+  }
+  return out.sort((a, b) => String(b.collectedAt).localeCompare(String(a.collectedAt)));
+}
+
+module.exports = { writeEvidence, writeFailure, verifyArtefact, readLatestEvidence, readArtefact, listEvidence };

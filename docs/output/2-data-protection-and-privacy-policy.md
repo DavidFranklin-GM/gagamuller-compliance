@@ -6,14 +6,14 @@
 | **Document type** | Policy |
 | **Version** | 1.0 |
 | **Classification** | Internal |
-| **Owner** | IT Director |
-| **Approver** | IT Director |
+| **Owner** | IT Manager |
+| **Approver** | Managing Director |
 | **Review cadence** | annual |
-| **Status** | DRAFT |
+| **Status** | UNKNOWN |
 | **Approved** | Not yet approved |
-| **Generated** | 26 July 2026 |
+| **Generated** | 29 July 2026 |
 
-> **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
+> **This document is not currently valid as audit evidence.** Held in the ISMS Library at 01-Policies/13 - Privacy Policy.docx, but no document register snapshot has been collected yet.
 
 ## 1. Purpose
 
@@ -27,15 +27,15 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Privacy and protection of PII**  <span style="opacity:.6">(ISO 27001 A.5.34)</span>
+**3.1 Privacy and protection of PII** — ISO 27001 A.5.34
 
 PII is identified and protected; data minimisation is applied to what applications publish.
 
-**3.2 Data masking**  <span style="opacity:.6">(ISO 27001 A.8.11)</span>
+**3.2 Data masking** — ISO 27001 A.8.11
 
 Personal data exposure is minimised in application interfaces and evidence artefacts.
 
-**3.3 Confidentiality**  <span style="opacity:.6">(SOC 2 C1.1)</span>
+**3.3 Confidentiality** — SOC 2 C1.1
 
 Information designated confidential is identified and protected through classification and access control.
 
@@ -44,9 +44,9 @@ Information designated confidential is identified and protected through classifi
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Applicable legal, statutory, regulatory and contractual requirements are to be identified, documented and kept current. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: IT Director · Approver: Senior Management Team · Cadence: annual
+  - Owner: IT Manager · Approver: Managing Director · Cadence: annual
 - Information security incidents are to be recorded, investigated, and the knowledge gained is used to strengthen controls. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: Information Security Manager · Approver: IT Director · Cadence: quarterly
+  - Owner: Information Security Manager · Approver: Managing Director · Cadence: quarterly
 
 > **2 of 2 commitments above are not currently evidenced.** They are written as scheduled commitments rather than statements of fact, because asserting a review that has not happened would be a nonconformity in itself. Completing them through the compliance portal upgrades the wording automatically on the next generation.
 
@@ -60,7 +60,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 ## 7. Compliance and exceptions
 
-Compliance with this document is mandatory. Exceptions must be requested from the IT Director, justified by business need, approved by the IT Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
+Compliance with this document is mandatory. Exceptions must be requested from the IT Manager, justified by business need, approved by the Managing Director, given an expiry date, and recorded in the exceptions register. An exception without an expiry date is not an exception; it is an undocumented change of policy.
 
 ## 8. Review and document control
 
@@ -68,4 +68,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 26 July 2026 | IT Director | IT Director | Initial issue |
+| 1.0 | 29 July 2026 | IT Manager | Managing Director | Initial issue |
