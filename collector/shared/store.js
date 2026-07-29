@@ -165,4 +165,49 @@ async function readLatestEvidence(collectorId) {
   }
 }
 
-module.exports = { writeEvidence, writeFailure, verifyArtefact, readLatestEvidence };
+
+/**
+ * Read one artefact by path, with its recorded hash re-checked.
+ *
+ * The re-check is the point. Serving the bytes alone would make this a file
+ * download; returning them alongside a fresh hash comparison is what lets a
+ * reviewer say "I read this exact artefact and it is intact" - which is the
+ * claim an attestation rests on. A mismatch is returned rather than thrown, so
+ * the caller can show the artefact AND the fact that it no longer matches.
+ */
+async function readArtefact(blobPath, expectedSha256 = null) {
+  const container = blobService().getContainerClient(CONTAINER);
+  const blob = container.getBlockBlobClient(blobPath);
+
+  const props = await blob.getProperties();
+  const buf = await blob.downloadToBuffer();
+  const actual = crypto.createHash("sha256").update(buf).digest("hex");
+  const recorded = expectedSha256 || (props.metadata && props.metadata.sha256) || null;
+
+  return {
+    path: blobPath,
+    sizeBytes: buf.length,
+    collectedAt: (props.metadata && props.metadata.collectedAt) || null,
+    collector: (props.metadata && props.metadata.collector) || null,
+    sha256: actual,
+    recordedSha256: recorded,
+    intact: recorded ? actual === recorded : null,
+    body: buf.toString("utf8")
+  };
+}
+
+/** Register rows within a date range, newest first. Used to build an export. */
+async function listEvidence({ from = null, to = null, collectorId = null } = {}) {
+  const filters = ["status eq 'Collected'"];
+  if (collectorId) filters.push(`PartitionKey eq '${collectorId}'`);
+
+  const out = [];
+  for await (const row of tableClient().listEntities({ queryOptions: { filter: filters.join(' and ') } })) {
+    if (from && row.collectedAt < from) continue;
+    if (to && row.collectedAt > to) continue;
+    out.push(row);
+  }
+  return out.sort((a, b) => String(b.collectedAt).localeCompare(String(a.collectedAt)));
+}
+
+module.exports = { writeEvidence, writeFailure, verifyArtefact, readLatestEvidence, readArtefact, listEvidence };

@@ -121,6 +121,31 @@ function safeParse(s, fallback) {
   try { return JSON.parse(s); } catch { return fallback; }
 }
 
+
+/**
+ * "framework:controlId" -> the current control attestation.
+ *
+ * Shares the Attestations table with obligation completions but is selected by
+ * status, never by partition shape - see AttestControl for why that is
+ * explicit rather than incidental.
+ */
+async function controlAttestations() {
+  const c = await ensure(ATTEST_TABLE);
+  const out = {};
+  for await (const e of c.listEntities()) {
+    if (e.status !== 'ControlAttestation') continue;
+    out[e.rowKey] = {
+      framework: e.framework,
+      controlId: e.controlId,
+      attestedAt: e.attestedAt,
+      attestedBy: e.attestedBy,
+      note: e.note || '',
+      evidence: safeParse(e.evidence, [])
+    };
+  }
+  return out;
+}
+
 /**
  * The controlled document register, keyed by library path.
  *
@@ -147,18 +172,20 @@ async function documentRegister() {
 
 /** Everything at once, in parallel. */
 async function full() {
-  const [comp, last, appr, started, register] = await Promise.all([
-    completions(), lastCollected(), approvals(), collectionStarted(), documentRegister()
+  const [comp, last, appr, started, register, controlAtt] = await Promise.all([
+    completions(), lastCollected(), approvals(), collectionStarted(),
+    documentRegister(), controlAttestations()
   ]);
   return {
     completions: comp, lastCollected: last, approvals: appr,
-    collectionStarted: started, documentRegister: register
+    collectionStarted: started, documentRegister: register,
+    controlAttestations: controlAtt
   };
 }
 
 module.exports = {
   table, ensure, full,
   completions, attestationDetail, lastCollected, approvals, collectionStarted,
-  documentRegister,
+  documentRegister, controlAttestations,
   EVIDENCE_TABLE, ATTEST_TABLE, APPROVAL_TABLE
 };
