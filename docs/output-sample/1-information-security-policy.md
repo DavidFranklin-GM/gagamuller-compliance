@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 28 July 2026 |
+| **Generated** | 29 July 2026 |
 
 ## 1. Purpose
 
@@ -59,8 +59,8 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 - Policies are reviewed at planned intervals and when significant changes occur, and are re-approved by management.
   - Owner: Information Security Manager · Approver: IT Manager · Cadence: annual
-- Top management reviews the management system at planned intervals, at least annually.
-  - Owner: IT Manager · Approver: Senior Management Team · Cadence: annual
+- Top management reviews the management system at planned intervals, at least every six months.
+  - Owner: IT Manager · Approver: Senior Management Team · Cadence: semi-annual
 
 ## 6. Control mapping
 
@@ -85,4 +85,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 28 July 2026 | Information Security Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | Information Security Manager | IT Manager | Initial issue |

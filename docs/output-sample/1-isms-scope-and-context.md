@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 28 July 2026 |
+| **Generated** | 29 July 2026 |
 
 ## 1. Purpose
 
@@ -49,8 +49,8 @@ Objectives are specified with sufficient clarity to identify risks against them.
 
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
-- Top management reviews the management system at planned intervals, at least annually.
-  - Owner: IT Manager · Approver: Senior Management Team · Cadence: annual
+- Top management reviews the management system at planned intervals, at least every six months.
+  - Owner: IT Manager · Approver: Senior Management Team · Cadence: semi-annual
 - The risk assessment is reviewed at planned intervals and when significant changes occur.
   - Owner: Information Security Manager · Approver: IT Manager · Cadence: annual
 
@@ -78,4 +78,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 28 July 2026 | Information Security Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | Information Security Manager | IT Manager | Initial issue |

@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
-| **Generated** | 28 July 2026 |
+| **Generated** | 29 July 2026 |
 
 > **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
 
@@ -83,10 +83,10 @@ The suitability, adequacy and effectiveness of the QMS is continually improved.
 
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
-- Top management is to review the management system at planned intervals, at least annually. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: IT Manager · Approver: Senior Management Team · Cadence: annual
+- Top management is to review the management system at planned intervals, at least every six months. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
+  - Owner: IT Manager · Approver: Senior Management Team · Cadence: semi-annual
 - Internal audits are to be conducted at planned intervals by auditors independent of the area audited. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: Internal Auditor · Approver: IT Manager · Cadence: annual
+  - Owner: Internal Auditor · Approver: IT Manager · Cadence: semi-annual
 
 > **2 of 2 commitments above are not currently evidenced.** They are written as scheduled commitments rather than statements of fact, because asserting a review that has not happened would be a nonconformity in itself. Completing them through the compliance portal upgrades the wording automatically on the next generation.
 
@@ -118,4 +118,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 28 July 2026 | IT Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | IT Manager | IT Manager | Initial issue |

@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
-| **Generated** | 28 July 2026 |
+| **Generated** | 29 July 2026 |
 
 > **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
 
@@ -44,7 +44,7 @@ Control deficiencies are evaluated and communicated to those responsible for cor
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Internal audits are to be conducted at planned intervals by auditors independent of the area audited. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
-  - Owner: Internal Auditor · Approver: IT Manager · Cadence: annual
+  - Owner: Internal Auditor · Approver: IT Manager · Cadence: semi-annual
 - Information security incidents are to be recorded, investigated, and the knowledge gained is used to strengthen controls. This review has not yet been performed; the first is scheduled and tracked in the obligations register.  *(not currently evidenced)*
   - Owner: Information Security Manager · Approver: IT Manager · Cadence: quarterly
 
@@ -72,4 +72,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 28 July 2026 | Information Security Manager | IT Manager | Initial issue |
+| 1.0 | 29 July 2026 | Information Security Manager | IT Manager | Initial issue |

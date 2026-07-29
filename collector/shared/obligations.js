@@ -101,13 +101,18 @@ const OBLIGATIONS = {
   managementReview: {
     id: "managementReview",
     title: "Management review of the ISMS",
-    cadence: "annual",
+    /* Six-monthly, not annual. "04 - Management Review.docx" in the controlled
+       library states the review "shall be performed every six months". The
+       approved procedure is the commitment an auditor tests against, so the
+       tracker follows it - chasing annually would have let the organisation
+       silently miss its own documented interval. */
+    cadence: "semi-annual",
     leadDays: 30,
     escalateAfterDays: 14,
     owner: "IT Manager",
     approver: "Senior Management Team",
     documentClaim:
-      "Top management reviews the management system at planned intervals, at least annually.",
+      "Top management reviews the management system at planned intervals, at least every six months.",
     whatIsRequired:
       "Convene the review covering the full Clause 9.3 input list: audit results, nonconformities, performance against objectives, risk treatment status, interested-party feedback, and opportunities for improvement. Record decisions and actions with owners.",
     evidenceRequired: [
@@ -126,7 +131,10 @@ const OBLIGATIONS = {
   internalAudit: {
     id: "internalAudit",
     title: "Internal audit programme",
-    cadence: "annual",
+    /* Six-monthly, per "02 - Internal Audit.docx": "The frequency of internal
+       audit shall be once every six months." See managementReview above for why
+       the controlled procedure wins over the app's original assumption. */
+    cadence: "semi-annual",
     leadDays: 45,
     escalateAfterDays: 14,
     owner: "Internal Auditor",

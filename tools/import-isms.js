@@ -28,7 +28,14 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
-const ORG_FROM = /Nalitec Complete Consultancy Ltd\.?/g;
+/* Longest form first so "Nalitec Complete Consultancy Ltd" is not left as
+   "GagaMuller Complete Consultancy Ltd". The bare form matters too: several
+   documents say "Nalitec's" with a curly apostrophe, which an exact
+   company-name match misses entirely. */
+const ORG_PATTERNS = [
+  [/Nalitec\s+Complete\s+Consultancy\s+(?:Ltd|Limited)\.?/gi, 'GagaMuller'],
+  [/\bNalitec\b/gi, 'GagaMuller']
+];
 const ORG_TO = 'GagaMuller';
 
 /* ── docx reading ─────────────────────────────────────────────────────────
@@ -267,8 +274,9 @@ function importOne(file) {
   };
 
   /* Rebrand on the way in, everywhere. */
+  const rebrand = s => ORG_PATTERNS.reduce((acc, [re, to]) => acc.replace(re, to), s);
   const walk = v =>
-    typeof v === 'string' ? v.replace(ORG_FROM, ORG_TO)
+    typeof v === 'string' ? rebrand(v)
     : Array.isArray(v) ? v.map(walk)
     : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]))
     : v;

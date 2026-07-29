@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 28 July 2026 |
+| **Generated** | 29 July 2026 |
 
 ## 1. Purpose
 
@@ -88,4 +88,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 28 July 2026 | IT Operations | Information Security Manager | Initial issue |
+| 1.0 | 29 July 2026 | IT Operations | Information Security Manager | Initial issue |
