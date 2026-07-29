@@ -1,0 +1,10 @@
+{
+  "bindings": [
+    {
+      "name": "documentRegisterTimer",
+      "type": "timerTrigger",
+      "direction": "in",
+      "schedule": "0 30 3 * * *"
+    }
+  ]
+}

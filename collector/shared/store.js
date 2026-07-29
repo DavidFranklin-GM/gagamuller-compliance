@@ -135,4 +135,34 @@ async function verifyArtefact(blobPath, expectedSha256) {
   return { match: actual === expectedSha256, actual, expected: expectedSha256 };
 }
 
-module.exports = { writeEvidence, writeFailure, verifyArtefact };
+/**
+ * The payload of the most recent successful run of a collector, or null.
+ *
+ * Exists so a collector can diff against its own previous snapshot. The register
+ * row key is a reverse timestamp, so the first row returned for the partition is
+ * the newest and no sorting or full scan is needed.
+ *
+ * Returns null rather than throwing when there is no prior run, because "first
+ * run" is a normal state and a collector should not fail on it.
+ */
+async function readLatestEvidence(collectorId) {
+  const rows = tableClient().listEntities({
+    queryOptions: { filter: `PartitionKey eq '${collectorId}' and status eq 'Collected'` }
+  });
+
+  let newest = null;
+  for await (const row of rows) { newest = row; break; }   /* reverse key: first is newest */
+  if (!newest || !newest.artefactPath) return null;
+
+  try {
+    const blob = blobService().getContainerClient(CONTAINER).getBlockBlobClient(newest.artefactPath);
+    const buf = await blob.downloadToBuffer();
+    return { record: newest, payload: JSON.parse(buf.toString("utf8")) };
+  } catch {
+    /* A missing or unreadable prior artefact must not stop today's collection -
+       the run still has value as a snapshot even if it cannot report a diff. */
+    return null;
+  }
+}
+
+module.exports = { writeEvidence, writeFailure, verifyArtefact, readLatestEvidence };

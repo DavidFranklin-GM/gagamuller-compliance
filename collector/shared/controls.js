@@ -126,11 +126,28 @@ const COLLECTORS = {
       iso9001: [],
       soc2: ["CC6.1"]
     }
+  },
+
+  documentRegister: {
+    id: "documentRegister",
+    title: "Controlled document register",
+    description:
+      "Every item in the ISMS Library with its version label, approval status, control level and clause mapping, as recorded at the time of collection. Evidences that documented information is identified, versioned, approved and current - the Clause 7.5 controls whose evidence is the register itself rather than any one document.",
+    /* Daily. The library changes rarely, but the value is in being able to
+       answer "what was approved on this date" for any date an auditor picks,
+       and a weekly snapshot leaves six days of that question unanswerable. */
+    cadence: "daily",
+    retentionDays: 2555,
+    controls: {
+      iso27001: ["5.37", "7.5.1", "7.5.2", "7.5.3"],
+      iso9001: ["7.5.1", "7.5.2", "7.5.3"],
+      soc2: ["CC2.2", "CC5.3"]
+    }
   }
 };
 
 /** Cadence in days, used to decide whether a control's evidence is overdue. */
-const CADENCE_DAYS = { weekly: 7, monthly: 31, quarterly: 92, annual: 366 };
+const CADENCE_DAYS = { daily: 1, weekly: 7, monthly: 31, quarterly: 92, annual: 366 };
 
 /** Every control referenced by any collector, per framework. */
 function coveredControls(framework) {
