@@ -66,7 +66,32 @@ function principal(req) {
   }
 }
 
-/** Transitive check, so membership via a nested group still counts. */
+/**
+ * Raised when membership could not be determined - no token, Graph unreachable,
+ * Graph error. Distinct from a determined `false`, because the two must not be
+ * reported to a caller the same way.
+ *
+ * A cold start on this consumption plan has been observed at 15 seconds, long
+ * enough for the browser to abort. Collapsing that into "not a member" told a
+ * genuine ISMS member they were unauthorised. Access is still refused either
+ * way - this only changes what the caller is told, and whether retrying is
+ * worth their time.
+ */
+class MembershipCheckError extends Error {
+  constructor(reason) {
+    super(reason);
+    this.name = 'MembershipCheckError';
+  }
+}
+
+/**
+ * Transitive check, so membership via a nested group still counts.
+ *
+ * Returns true/false when the answer is known. Throws MembershipCheckError when
+ * it could not be established - never returns false to mean "could not check".
+ * Failures are deliberately not cached, so an outage cannot pin a denial for
+ * the cache lifetime.
+ */
 async function isMember(userKey, context) {
   const cached = decisions.get(userKey);
   if (cached && Date.now() < cached.expiresAt) return cached.allowed;
@@ -76,7 +101,7 @@ async function isMember(userKey, context) {
     const token = await graphToken();
     if (!token) {
       context && context.log.error('authorise: no Graph token');
-      return false;          /* fail closed, and do not cache a failure */
+      throw new MembershipCheckError('no Graph token');
     }
     const r = await fetch(
       `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(userKey)}/checkMemberGroups`,
@@ -89,13 +114,14 @@ async function isMember(userKey, context) {
     if (!r.ok) {
       const body = await r.text().catch(() => '');
       context && context.log.error(`authorise: Graph ${r.status} - ${body.slice(0, 200)}`);
-      return false;          /* fail closed, do not cache */
+      throw new MembershipCheckError(`Graph returned ${r.status}`);
     }
     const j = await r.json();
     allowed = Array.isArray(j.value) && j.value.includes(GROUP_ID);
   } catch (e) {
+    if (e instanceof MembershipCheckError) throw e;
     context && context.log.error(`authorise: ${e && e.message}`);
-    return false;
+    throw new MembershipCheckError(e && e.message);
   }
 
   decisions.set(userKey, { allowed, expiresAt: Date.now() + CACHE_TTL_MS });
@@ -121,14 +147,34 @@ async function requireCompliance(context, req) {
   }
 
   const key = who.userId || who.userDetails;
-  if (!(await isMember(key, context))) {
+
+  let allowed;
+  try {
+    allowed = await isMember(key, context);
+  } catch (e) {
+    /* Access is still refused - but 503 says "ask again", where 403 says "you
+       are not allowed". Only the second is a claim about the person. */
+    context.res = {
+      status: 503,
+      headers: { 'Content-Type': 'application/json', 'Retry-After': '5' },
+      body: {
+        error: 'Could not verify your access just now.',
+        detail: 'This is a temporary problem checking group membership, not a decision about your permissions. Try again in a moment.',
+        retryable: true
+      }
+    };
+    return null;
+  }
+
+  if (!allowed) {
     context.log(`authorise: denied ${who.userDetails || key}`);
     context.res = {
       status: 403,
       headers: { 'Content-Type': 'application/json' },
       body: {
         error: 'You are not a member of the compliance group.',
-        detail: 'Access to compliance evidence is restricted to members of the ISMS group. Contact IT if you need access.'
+        detail: 'Access to compliance evidence is restricted to members of the ISMS group. Contact IT if you need access.',
+        retryable: false
       }
     };
     return null;
@@ -136,4 +182,4 @@ async function requireCompliance(context, req) {
   return who;
 }
 
-module.exports = { requireCompliance, principal, isMember, GROUP_ID };
+module.exports = { requireCompliance, principal, isMember, MembershipCheckError, GROUP_ID };

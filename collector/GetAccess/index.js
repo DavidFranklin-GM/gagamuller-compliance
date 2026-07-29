@@ -30,7 +30,25 @@ module.exports = async function (context, req) {
     return;
   }
 
-  const allowed = await isMember(who.userId || who.userDetails, context);
+  let allowed;
+  try {
+    allowed = await isMember(who.userId || who.userDetails, context);
+  } catch (e) {
+    /* 503, not 200 with compliance:false. The hub uses this to decide whether to
+       show the tile, and the portal to decide whether to tell someone they lack
+       access. Answering "false" when the truth is "unknown" produces a confident
+       lie - which is what a 15-second cold start was doing. */
+    context.res = {
+      status: 503,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '5' },
+      body: {
+        error: 'Could not determine access.',
+        detail: 'Temporary problem checking group membership. This is not a decision about your permissions.',
+        retryable: true
+      }
+    };
+    return;
+  }
 
   context.res = {
     status: 200,
