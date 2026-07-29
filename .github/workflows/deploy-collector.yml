@@ -131,9 +131,15 @@ jobs:
       #
       # syncfunctiontriggers tells the host to re-read the package rather than
       # waiting for it to notice, and the poll covers the remaining lag.
+      #
+      # NOT `az functionapp deployment source sync` - that syncs a configured
+      # source-control repository, and this app is deployed from a package, so
+      # it only ever answers "Repository does not exist for site". The ARM
+      # syncfunctiontriggers action is the equivalent for package deploys.
       - name: Confirm the deployed function set
         run: |
-          az functionapp deployment source sync -g rg-compliance -n "$FUNCTION_APP" >/dev/null 2>&1 || true
+          SUB=$(az account show --query id -o tsv)
+          az rest --method POST --uri             "https://management.azure.com/subscriptions/$SUB/resourceGroups/rg-compliance/providers/Microsoft.Web/sites/$FUNCTION_APP/syncfunctiontriggers?api-version=2022-03-01"             >/dev/null 2>&1 || true
 
           find collector -name function.json -not -path '*/node_modules/*'             | sed 's|collector/||; s|/function.json||' | sort > /tmp/expected.txt
 
