@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-29T13:12:10.832Z",
+  "generatedAt": "2026-07-29T14:02:33.363Z",
   "documents": [
     {
       "id": "informationSecurityPolicy",
@@ -74,6 +74,19 @@
       "file": "1-security-roles-responsibilities-and-authorities.md",
       "status": "CURRENT",
       "claims": 1,
+      "unsupportedClaims": 0,
+      "owner": "IT Manager",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "socSystemDescription",
+      "title": "SOC 2 System Description",
+      "tier": 1,
+      "type": "record",
+      "file": "1-soc-2-system-description.md",
+      "status": "DRAFT",
+      "claims": 2,
       "unsupportedClaims": 0,
       "owner": "IT Manager",
       "approver": "Managing Director",
@@ -310,6 +323,45 @@
       "claims": 1,
       "unsupportedClaims": 0,
       "owner": "Information Security Manager",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "customerRequirementsProcedure",
+      "title": "Customer Requirements and Service Review Procedure",
+      "tier": 3,
+      "type": "procedure",
+      "file": "3-customer-requirements-and-service-review-procedure.md",
+      "status": "DRAFT",
+      "claims": 1,
+      "unsupportedClaims": 0,
+      "owner": "IT Manager",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "customerSatisfactionProcedure",
+      "title": "Customer Satisfaction and Feedback Procedure",
+      "tier": 3,
+      "type": "procedure",
+      "file": "3-customer-satisfaction-and-feedback-procedure.md",
+      "status": "DRAFT",
+      "claims": 1,
+      "unsupportedClaims": 0,
+      "owner": "IT Manager",
+      "approver": "Managing Director",
+      "reviewCadence": "annual"
+    },
+    {
+      "id": "designControlProcedure",
+      "title": "Design and Development Control (Internal Applications)",
+      "tier": 3,
+      "type": "procedure",
+      "file": "3-design-and-development-control-internal-applications.md",
+      "status": "DRAFT",
+      "claims": 1,
+      "unsupportedClaims": 0,
+      "owner": "IT Manager",
       "approver": "Managing Director",
       "reviewCadence": "annual"
     },

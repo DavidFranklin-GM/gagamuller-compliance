@@ -434,7 +434,80 @@ const DOCUMENTS = {
     purpose: 'The ISO 9001 counterpart to the Information Security Policy, sharing the same clause 4-10 processes rather than duplicating them.',
     claims: ['managementReview', 'internalAudit'],
     sections: ['Quality policy', 'Scope of the QMS', 'Process map and interactions', 'Customer requirements', 'Service delivery and release', 'Control of nonconforming outputs', 'Performance evaluation', 'Improvement'],
-    controls: { iso27001: [], iso9001: ['4.1', '4.3', '4.4', '5.1', '5.2', '8.1', '8.2', '8.5', '8.6', '8.7', '9.1', '10.1', '10.3'], soc2: [] }
+    controls: { iso27001: [], iso9001: ['4.1', '4.3', '4.4', '5.1', '5.2', '8.1', '8.5', '8.6', '8.7', '9.1', '10.1', '10.3'], soc2: [] }
+  },
+  /* ---------- SOC 2: no ISO counterpart, and absent from the library ---------- */
+  socSystemDescription: {
+    id: 'socSystemDescription',
+    title: 'SOC 2 System Description',
+    type: 'record',
+    tier: 1,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'The description of the system that a Type II report attaches its opinion to. ISO 27001 has no equivalent - certification asserts that a management system works, whereas a SOC 2 report describes a specific system and the auditor opines on whether that description is fairly stated. Without it there is nothing for the opinion to be about.',
+    claims: ['managementReview', 'riskAssessmentReview'],
+    sections: [
+      'Services provided',
+      'Principal service commitments and system requirements',
+      'Components: infrastructure, software, people, procedures, data',
+      'Relevant aspects of the control environment',
+      'Complementary user entity controls',
+      'Subservice organisations and carve-out treatment',
+      'Changes to the system during the period',
+      'Incidents during the period'
+    ],
+    /* CUECs and the subservice treatment are sections here rather than separate
+       documents: an assessor reads them as part of the description, and
+       splitting them out would create three artefacts to keep in step. */
+    controls: { iso27001: [], iso9001: [], soc2: ['CC2.1', 'CC2.2', 'CC2.3', 'CC3.1', 'CC9.2'] }
+  },
+
+  /* ---------- ISO 9001: quality-management processes the ISMS does not cover ----------
+     Only what the controlled library genuinely lacks. Service delivery,
+     internal development, release, change, problem and configuration
+     management are all already covered by procedures 09-15, so nothing is
+     generated for them. */
+  customerRequirementsProcedure: {
+    id: 'customerRequirementsProcedure',
+    title: 'Customer Requirements and Service Review Procedure',
+    type: 'procedure',
+    tier: 3,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'How customer and interested-party requirements are captured, reviewed for deliverability before commitment, and re-reviewed when they change. Clause 8.2 asks whether requirements were agreed and whether the organisation confirmed it could meet them before saying yes.',
+    claims: ['managementReview'],
+    sections: ['Capturing requirements', 'Review before commitment', 'Confirming capability to deliver', 'Recording agreed requirements', 'Handling changes to requirements'],
+    controls: { iso27001: [], iso9001: ['8.2', '8.2.1', '8.2.2', '8.2.3'], soc2: [] }
+  },
+
+  customerSatisfactionProcedure: {
+    id: 'customerSatisfactionProcedure',
+    title: 'Customer Satisfaction and Feedback Procedure',
+    type: 'procedure',
+    tier: 3,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'How perception of whether requirements have been met is obtained, analysed and fed into management review. This is the ISO 9001 obligation with no ISO 27001 analogue at all, and the most common gap when a security-led management system is extended to quality.',
+    claims: ['managementReview'],
+    sections: ['Sources of feedback', 'Measurement and frequency', 'Analysis and trends', 'Escalation of dissatisfaction', 'Input to management review'],
+    controls: { iso27001: [], iso9001: ['9.1.2', '9.1.3'], soc2: [] }
+  },
+
+  designControlProcedure: {
+    id: 'designControlProcedure',
+    title: 'Design and Development Control (Internal Applications)',
+    type: 'procedure',
+    tier: 3,
+    owner: 'IT Manager',
+    approver: 'Managing Director',
+    reviewCadence: 'annual',
+    purpose: 'Clause 8.3 scoped explicitly to internally built applications - the hub, the portals and the compliance platform itself - and not to products designed for customers, which GagaMuller does not do. Stating the scope in the document is what makes the limit auditable rather than an unexplained gap.',
+    claims: ['managementReview'],
+    sections: ['Scope and applicability of clause 8.3', 'Design planning', 'Inputs', 'Controls and review points', 'Outputs and acceptance', 'Design changes', 'Relationship to the change and release procedures'],
+    controls: { iso27001: ['8.25', '8.27', '8.31'], iso9001: ['8.3', '8.3.1', '8.3.2', '8.3.3', '8.3.4', '8.3.5', '8.3.6'], soc2: [] }
   }
 };
 

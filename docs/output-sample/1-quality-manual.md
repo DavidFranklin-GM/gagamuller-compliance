@@ -51,31 +51,27 @@ A quality policy is established, approved and communicated.
 
 Processes needed to meet service requirements are planned and controlled.
 
-**3.7 Requirements for products and services** — ISO 9001 8.2
-
-Customer requirements are determined, reviewed and communicated before commitment.
-
-**3.8 Production and service provision** — ISO 9001 8.5
+**3.7 Production and service provision** — ISO 9001 8.5
 
 Service delivery is controlled, with identification, traceability and change control.
 
-**3.9 Release of products and services** — ISO 9001 8.6
+**3.8 Release of products and services** — ISO 9001 8.6
 
 Services are released only after planned verification, evidenced by pipeline gates and approvals.
 
-**3.10 Control of nonconforming outputs** — ISO 9001 8.7
+**3.9 Control of nonconforming outputs** — ISO 9001 8.7
 
 Nonconforming outputs are identified, controlled and corrected, with records retained.
 
-**3.11 Monitoring, measurement, analysis and evaluation** — ISO 9001 9.1
+**3.10 Monitoring, measurement, analysis and evaluation** — ISO 9001 9.1
 
 Performance and customer satisfaction are monitored and analysed.
 
-**3.12 Improvement — general** — ISO 9001 10.1
+**3.11 Improvement — general** — ISO 9001 10.1
 
 Opportunities for improvement are determined and acted on.
 
-**3.13 Continual improvement** — ISO 9001 10.3
+**3.12 Continual improvement** — ISO 9001 10.3
 
 The suitability, adequacy and effectiveness of the QMS is continually improved.
 
@@ -98,7 +94,6 @@ These are the recurring activities this document depends on. Each is tracked as 
 | ISO 9001:2015 | Clause 5.1 | Leadership and commitment |
 | ISO 9001:2015 | Clause 5.2 | Policy |
 | ISO 9001:2015 | Clause 8.1 | Operational planning and control |
-| ISO 9001:2015 | Clause 8.2 | Requirements for products and services |
 | ISO 9001:2015 | Clause 8.5 | Production and service provision |
 | ISO 9001:2015 | Clause 8.6 | Release of products and services |
 | ISO 9001:2015 | Clause 8.7 | Control of nonconforming outputs |
