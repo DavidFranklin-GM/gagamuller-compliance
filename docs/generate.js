@@ -54,7 +54,17 @@ function main() {
   fs.writeFileSync(path.join(outDir, '0-readiness-summary.md'), renderReadiness(state), 'utf8');
   fs.writeFileSync(
     path.join(outDir, 'manifest.json'),
-    JSON.stringify({ generatedAt: new Date().toISOString(), documents: manifest }, null, 2),
+    /* Deliberately no generatedAt.
+     *
+     * docs/output is a committed build artefact, and a committed artefact
+     * should be a pure function of its inputs - otherwise it differs on every
+     * run and 'is this stale?' becomes unanswerable. The CI check that compares
+     * regenerated output against what is committed could never have passed with
+     * a timestamp in here; it would have been red on every build, which is the
+     * quickest way to teach people to ignore a check.
+     *
+     * Git already records when this was regenerated, and by whom. */
+    JSON.stringify({ documents: manifest }, null, 2),
     'utf8'
   );
 
