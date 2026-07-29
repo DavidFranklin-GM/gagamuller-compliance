@@ -245,7 +245,7 @@ function sections(bs) {
   return out.filter(s => s.paragraphs.length);
 }
 
-function importOne(file) {
+function importOne(file, srcRoot) {
   const bs = blocks(documentXml(file));
   const { meta, approvals, changes } = controlBlock(bs);
 
@@ -259,7 +259,13 @@ function importOne(file) {
 
   const doc = {
     sourceFile: path.basename(file),
+    /* Immediate parent only, kept for display. */
     sourceFolder: path.basename(path.dirname(file)),
+    /* Full path relative to the library root. Needed because the recert
+       submission pack nests copies under its own subfolders - filtering on the
+       immediate parent alone let those through and made the pack's legitimate
+       copies look like duplicate controlled documents. */
+    sourcePath: path.relative(srcRoot, file).split(path.sep).join('/'),
     title: path.basename(file, '.docx').replace(/^\d+\s*[-–]\s*/, '').trim(),
     headingInDocument: (firstPara && firstPara.text) || '',
     referenceNumber: meta.referenceNumber || '',
@@ -304,15 +310,14 @@ function main() {
 
   for (const f of files) {
     try {
-      const doc = importOne(f);
-      const slug = doc.sourceFolder.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '__' +
-                   path.basename(f, '.docx').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const doc = importOne(f, src);
+      const slug = doc.sourcePath.toLowerCase().replace(/\.docx$/, '').replace(/[^a-z0-9]+/g, '-');
       fs.writeFileSync(path.join(out, slug + '.json'), JSON.stringify(doc, null, 2));
       const paragraphs = doc.sections.reduce((n, s) => n + s.paragraphs.length, 0);
       const words = doc.sections.reduce(
         (n, s) => n + s.paragraphs.reduce((w, p) => w + p.split(/\s+/).length, 0), 0);
       index.push({
-        slug, file: doc.sourceFile, folder: doc.sourceFolder, title: doc.title,
+        slug, file: doc.sourceFile, folder: doc.sourceFolder, path: doc.sourcePath, title: doc.title,
         version: doc.version, versionDate: doc.versionDate,
         approvedBy: (doc.approvals.find(a => a.stage === 'approved') || {}).responsibility || '',
         sections: doc.sections.length, paragraphs, words,
