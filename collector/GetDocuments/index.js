@@ -53,7 +53,8 @@ module.exports = async function (context, req) {
   /* Index view */
   const items = Object.values(DOCUMENTS)
     .map(d => {
-      const st = documentStatus(d, s.approvals[d.id], s.completions);
+      const registerEntry = d.source ? (s.documentRegister || {})[d.source.path] : null;
+      const st = documentStatus(d, s.approvals[d.id], s.completions, registerEntry);
       return {
         id: d.id,
         title: d.title,

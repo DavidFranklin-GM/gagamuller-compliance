@@ -86,7 +86,9 @@ function assess(control, sources, completions, lastCollected, approvals, opts = 
   const currentDocuments = sources.documents.filter(id => {
     const d = DOCUMENTS[id];
     if (!d) return false;
-    return documentStatus(d, approvals[id], completions).status === 'CURRENT';
+    /* Referenced documents are approved in the controlled library, not here. */
+    const registerEntry = d.source ? (opts.documentRegister || {})[d.source.path] : null;
+    return documentStatus(d, approvals[id], completions, registerEntry).status === 'CURRENT';
   });
 
   const evidenced = freshCollectors.length > 0 || currentObligations.length > 0 || currentDocuments.length > 0;

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-29T11:04:40.769Z",
+  "generatedAt": "2026-07-29T13:12:10.832Z",
   "documents": [
     {
       "id": "informationSecurityPolicy",
@@ -345,7 +345,7 @@
       "tier": 3,
       "type": "procedure",
       "file": "3-management-review-procedure.md",
-      "status": "DRAFT",
+      "status": "CURRENT",
       "claims": 1,
       "unsupportedClaims": 0,
       "owner": "IT Manager",
@@ -358,7 +358,7 @@
       "tier": 3,
       "type": "procedure",
       "file": "3-nonconformity-corrective-action-and-improvement-procedure.md",
-      "status": "DRAFT",
+      "status": "CURRENT",
       "claims": 2,
       "unsupportedClaims": 0,
       "owner": "Information Security Manager",

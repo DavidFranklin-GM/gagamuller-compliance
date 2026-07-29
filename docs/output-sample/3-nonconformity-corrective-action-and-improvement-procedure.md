@@ -9,11 +9,9 @@
 | **Owner** | Information Security Manager |
 | **Approver** | Managing Director |
 | **Review cadence** | annual |
-| **Status** | DRAFT |
+| **Status** | CURRENT |
 | **Approved** | Not yet approved |
 | **Generated** | 29 July 2026 |
-
-> **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
 
 ## 1. Purpose
 

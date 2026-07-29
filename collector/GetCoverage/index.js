@@ -15,7 +15,7 @@ module.exports = async function (context, req) {
   if (!(await requireCompliance(context, req))) return;
 
   const s = await state.full();
-  const cov = coverage(s.completions, s.lastCollected, s.approvals);
+  const cov = coverage(s.completions, s.lastCollected, s.approvals, { documentRegister: s.documentRegister });
 
   const framework = (req.query && req.query.framework) || null;
   const months = Number((req.query && req.query.windowMonths) || 3);

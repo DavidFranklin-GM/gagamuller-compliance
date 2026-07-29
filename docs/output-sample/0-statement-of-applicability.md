@@ -24,10 +24,10 @@ This figure counts only controls with evidence that is current: a collector that
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.5.1 | Policies for information security | Yes | EVIDENCED | A policy set is defined, approved by management, published and reviewed at planned intervals. | Review: policyReview; Document: Information Security Policy |
+| A.5.1 | Policies for information security | Yes | EVIDENCED | A policy set is defined, approved by management, published and reviewed at planned intervals. | Review: policyReview; Document: Information Security Policy, Management Review Procedure |
 | A.5.2 | Information security roles and responsibilities | Yes | EVIDENCED | Security responsibilities are allocated to named roles and recorded against every obligation in this platform. | Document: Information Security Policy, Security Roles, Responsibilities and Authorities |
 | A.5.3 | Segregation of duties | Yes | EVIDENCED | Conflicting duties are separated; attestations require an approver distinct from the person performing the review. | Document: Security Roles, Responsibilities and Authorities |
-| A.5.4 | Management responsibilities | Yes | EVIDENCED | Management requires all personnel to apply security in line with the policy set. | Document: Information Security Policy |
+| A.5.4 | Management responsibilities | Yes | EVIDENCED | Management requires all personnel to apply security in line with the policy set. | Document: Information Security Policy, Management Review Procedure |
 | A.5.5 | Contact with authorities | Yes | EVIDENCED | Contacts with relevant authorities, including data protection supervisory authorities, are maintained. | Document: Security Roles, Responsibilities and Authorities |
 | A.5.6 | Contact with special interest groups | Yes | EVIDENCED | Contact is maintained with security forums and vendor advisory channels. | Document: Security Roles, Responsibilities and Authorities |
 | A.5.7 | Threat intelligence | Yes | EVIDENCED | Threat information is collected and analysed, including Microsoft Defender and Entra risk signals. | Automated: signInRisk; Document: Vulnerability and Patch Management Policy |

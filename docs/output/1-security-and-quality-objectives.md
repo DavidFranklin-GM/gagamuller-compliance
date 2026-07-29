@@ -9,11 +9,11 @@
 | **Owner** | IT Manager |
 | **Approver** | Managing Director |
 | **Review cadence** | annual |
-| **Status** | DRAFT |
+| **Status** | UNKNOWN |
 | **Approved** | Not yet approved |
 | **Generated** | 29 July 2026 |
 
-> **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
+> **This document is not currently valid as audit evidence.** Held in the ISMS Library at 07-Section 6-Planning/ISMS_REC_6.2-Objectives.docx, but no document register snapshot has been collected yet.
 
 ## 1. Purpose
 

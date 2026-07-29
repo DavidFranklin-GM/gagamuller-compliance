@@ -124,5 +124,187 @@
     "azureResources": "2026-07-24T17:29:51.944Z",
     "secretExpiry": "2026-07-24T17:29:51.944Z"
   },
-  "collectionStarted": "2026-06-11T17:29:51.944Z"
+  "collectionStarted": "2026-06-11T17:29:51.944Z",
+  "documentRegister": {
+    "01-Policies/07 - Information Security Policy.docx": {
+      "path": "01-Policies/07 - Information Security Policy.docx",
+      "name": "07 - Information Security Policy.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "05-Section 4-Context of the Organisation/ISMS Scope-4.3.docx": {
+      "path": "05-Section 4-Context of the Organisation/ISMS Scope-4.3.docx",
+      "name": "ISMS Scope-4.3.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "06-Section 5- Leadership/ISMS_REC_5.3.xlsx": {
+      "path": "06-Section 5- Leadership/ISMS_REC_5.3.xlsx",
+      "name": "ISMS_REC_5.3.xlsx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "07-Section 6-Planning/MSS_DOC_6.1-Methodology.docx": {
+      "path": "07-Section 6-Planning/MSS_DOC_6.1-Methodology.docx",
+      "name": "MSS_DOC_6.1-Methodology.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "07-Section 6-Planning/ISMS_REC_6.2-Objectives.docx": {
+      "path": "07-Section 6-Planning/ISMS_REC_6.2-Objectives.docx",
+      "name": "ISMS_REC_6.2-Objectives.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "01-Policies/01 - Access Control Policy.docx": {
+      "path": "01-Policies/01 - Access Control Policy.docx",
+      "name": "01 - Access Control Policy.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "01-Policies/06 - Information Classification and Handling Policy.docx": {
+      "path": "01-Policies/06 - Information Classification and Handling Policy.docx",
+      "name": "06 - Information Classification and Handling Policy.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "01-Policies/12 - Cloud Security Policy.docx": {
+      "path": "01-Policies/12 - Cloud Security Policy.docx",
+      "name": "12 - Cloud Security Policy.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "01-Policies/04 - Back Up Policy.docx": {
+      "path": "01-Policies/04 - Back Up Policy.docx",
+      "name": "04 - Back Up Policy.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "01-Policies/14 - Supplier Security Policy.docx": {
+      "path": "01-Policies/14 - Supplier Security Policy.docx",
+      "name": "14 - Supplier Security Policy.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "02-Procedures/15 - Incident Management Procedure.docx": {
+      "path": "02-Procedures/15 - Incident Management Procedure.docx",
+      "name": "15 - Incident Management Procedure.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "02-Procedures/BCMC Testing and plan/Business Continuity Plan.docx": {
+      "path": "02-Procedures/BCMC Testing and plan/Business Continuity Plan.docx",
+      "name": "Business Continuity Plan.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "01-Policies/13 - Privacy Policy.docx": {
+      "path": "01-Policies/13 - Privacy Policy.docx",
+      "name": "13 - Privacy Policy.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "02-Procedures/05 - Legal Requirements Identification and  Compliance.docx": {
+      "path": "02-Procedures/05 - Legal Requirements Identification and  Compliance.docx",
+      "name": "05 - Legal Requirements Identification and  Compliance.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "02-Procedures/01 - Control of Documented Information.docx": {
+      "path": "02-Procedures/01 - Control of Documented Information.docx",
+      "name": "01 - Control of Documented Information.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "02-Procedures/02 - Internal Audit.docx": {
+      "path": "02-Procedures/02 - Internal Audit.docx",
+      "name": "02 - Internal Audit.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "02-Procedures/04 - Management Review.docx": {
+      "path": "02-Procedures/04 - Management Review.docx",
+      "name": "04 - Management Review.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    },
+    "02-Procedures/03 - NC and CA Procedure.docx": {
+      "path": "02-Procedures/03 - NC and CA Procedure.docx",
+      "name": "03 - NC and CA Procedure.docx",
+      "isFolder": false,
+      "documentStatus": "Approved",
+      "controlLevel": "Controlled",
+      "versionLabel": "V1.0",
+      "lastModified": "2026-06-29T13:12:10.691Z",
+      "lastModifiedBy": "David Franklin"
+    }
+  }
 }
