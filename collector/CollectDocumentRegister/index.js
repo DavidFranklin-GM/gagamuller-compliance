@@ -47,7 +47,7 @@ const { extract } = require("../shared/docx");
  * normal day downloads nothing. The first run, and any run after an edit, pays
  * for what actually moved.
  */
-async function collectContent(site, documents, previousDocs, context) {
+async function collectContent(site, list, documents, previousDocs, context) {
   const wanted = new Map();
   for (const d of Object.values(DOCUMENTS)) {
     if (d.source && d.source.path) wanted.set(d.source.path, d.id);
@@ -70,10 +70,10 @@ async function collectContent(site, documents, previousDocs, context) {
       continue;
     }
 
-    if (!doc.driveItemId || !/\.docx$/i.test(doc.name)) continue;
+    if (!doc.itemId || !/\.docx$/i.test(doc.name)) continue;
 
     try {
-      const bytes = await downloadContent(site, doc.driveItemId);
+      const bytes = await downloadContent(site, list, doc.itemId);
       const { blocks, words, images } = extract(bytes);
       /* Blocks only, not the tables/paragraphs views as well - they are derived
          from the same content, and storing both would double every snapshot. */
@@ -95,7 +95,7 @@ const run = async function (context) {
   const collector = COLLECTORS.documentRegister;
 
   try {
-    const { site, documents, missingColumns } = await readLibrary();
+    const { site, list, documents, missingColumns } = await readLibrary();
 
     const files = documents.filter(d => !d.isFolder);
     const approved = files.filter(d => /^approved$/i.test(d.documentStatus)).length;
@@ -106,11 +106,26 @@ const run = async function (context) {
     const previousDocs = previous && previous.payload && previous.payload.documents;
     const changes = diff(previousDocs, documents);
 
-    const content = await collectContent(site, documents, previousDocs, context);
+    const content = await collectContent(site, list, documents, previousDocs, context);
     context.log(
       `documentRegister: content for ${content.tracked} referenced document(s) - ` +
       `${content.fetched} fetched, ${content.reused} unchanged, ${content.failed} unreadable`
     );
+
+    /* One unreadable document is a problem with that document, and is tolerated
+       above. Every one of them failing is a fault in this collector or its
+       access - a different thing, and otherwise visible only to someone reading
+       the logs, because the run writes a valid register snapshot either way.
+       Deliberately not the "FAILED" token: the register itself was collected,
+       and firing the collection-failure alert over a partial degradation is how
+       an alert stops being believed. */
+    if (content.failed && !(content.fetched + content.reused)) {
+      context.log.error(
+        `documentRegister: no document content could be read at all ` +
+        `(${content.failed} of ${content.tracked}). The register is intact; documents ` +
+        `will render without their text until this is fixed.`
+      );
+    }
 
     const summary = {
       items: files.length,
