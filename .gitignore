@@ -19,4 +19,6 @@ dist/
 
 # Derived from the SharePoint ISMS library; regenerate with tools/import-isms.js
 tools/imported/
+tools/findings.md
+tools/soa-mapping.json
 tools/renamed/
