@@ -77,7 +77,10 @@ async function readLibrary() {
   const { byInternal, missing } = await resolveFields(site, list);
 
   const items = await graph.getAll(
-    `/sites/${site}/lists/${list}/items?expand=fields,driveItem($select=name,size,webUrl,parentReference,file,folder,lastModifiedDateTime,lastModifiedBy)&$top=500`
+    /* `id` is selected explicitly. Without it the expansion returns no driveItem
+       id, downloadContent has nothing to address, and content collection fails
+       silently for every document rather than loudly for one. */
+    `/sites/${site}/lists/${list}/items?expand=fields,driveItem($select=id,name,size,webUrl,parentReference,file,folder,lastModifiedDateTime,lastModifiedBy)&$top=500`
   );
 
   const docs = items.map(it => {
@@ -89,6 +92,7 @@ async function readLibrary() {
 
     const rec = {
       itemId: it.id,
+      driveItemId: d.id || "",
       name: d.name || f.FileLeafRef || "",
       path: path ? `${path}/${d.name || ""}` : (d.name || ""),
       isFolder: Boolean(d.folder),
@@ -116,4 +120,25 @@ async function readLibrary() {
   return { site, list, missingColumns: missing, documents: docs };
 }
 
-module.exports = { readLibrary, WANTED };
+/**
+ * The bytes of one document.
+ *
+ * A separate raw fetch rather than graph.getAll, which parses JSON - this
+ * endpoint returns the file itself, via a redirect to a storage URL. The
+ * redirect is followed WITHOUT the Authorization header, because that URL
+ * carries its own signed token and forwarding a bearer token to another host
+ * is how credentials leak.
+ */
+async function downloadContent(siteId, driveItemId) {
+  const t = await graph.token();
+  const url = `https://graph.microsoft.com/v1.0/sites/${siteId}/drive/items/${driveItemId}/content`;
+
+  const r = await fetch(url, {
+    headers: { Authorization: "Bearer " + t },
+    redirect: "follow"
+  });
+  if (!r.ok) throw new Error(`Graph ${r.status} downloading ${driveItemId}`);
+  return Buffer.from(await r.arrayBuffer());
+}
+
+module.exports = { readLibrary, downloadContent, WANTED };

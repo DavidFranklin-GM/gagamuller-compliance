@@ -187,6 +187,19 @@ function renderDocument(doc, state) {
     L.push('');
   }
 
+  /* A referenced document shows the controlled library's OWN text, in this
+     format, rather than a generated substitute.
+
+     Generating prose alongside an approved policy that says something different
+     is the duplicate document set this platform exists to remove. What the app
+     adds is the live status header above and the control traceability below,
+     both computed from evidence rather than typed. The words in between stay
+     the organisation's. */
+  if (doc.source && registerEntry && registerEntry.content) {
+    appendReferencedBody(L, doc, registerEntry);
+    return { markdown: L.join('\n'), status: st, unsupported: unsupported.length, claims: claims.length };
+  }
+
   L.push('## 1. Purpose');
   L.push('');
   L.push(doc.purpose);
@@ -273,6 +286,181 @@ function renderDocument(doc, state) {
   L.push('');
 
   return { markdown: L.join('\n'), status: st, unsupported: unsupported.length, claims: claims.length };
+}
+
+
+/**
+ * The body of a document held in the controlled library, rendered in this
+ * format.
+ *
+ * The text is reproduced, not rewritten. Headings are inferred from the two
+ * house templates - numbered capitals in procedures, short unpunctuated lines
+ * in policies - and anything not recognised is emitted as a paragraph rather
+ * than dropped. Losing a clause would be worse than an untidy heading.
+ */
+function appendReferencedBody(L, doc, entry) {
+  const content = entry.content || {};
+  const blocks = content.blocks || [];
+
+  L.push('## Source');
+  L.push('');
+  L.push(`This is the controlled document held at \`${doc.source.path}\` in the ${doc.source.library}`
+    + (entry.versionLabel ? `, version ${entry.versionLabel}` : '')
+    + `. Its text is reproduced below as collected`
+    + (content.capturedAt ? ` on ${fmtDate(content.capturedAt)}` : '')
+    + `; the library remains the record of issue. The status above, and the control mapping below, are `
+    + `computed from the evidence this platform holds rather than stated in the document.`);
+  L.push('');
+
+  if (content.images) {
+    L.push(`> The source contains ${content.images} diagram${content.images === 1 ? '' : 's'}, `
+      + `which ${content.images === 1 ? 'is' : 'are'} not reproduced here. `
+      + `Refer to the controlled document for ${content.images === 1 ? 'it' : 'them'}.`);
+    L.push('');
+  }
+
+  if (!blocks.length) {
+    L.push('_No content has been captured for this document yet. It is collected on the next run of the document register collector._');
+    L.push('');
+  }
+
+  let lastHeading = '';
+  let inContents = false;
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    const next = blocks[i + 1];
+
+    /* The one thing dropped rather than reproduced: the table of contents. Its
+       entries are headings with page numbers attached, and there are no pages
+       here - so they would render as a second, subtly different copy of every
+       heading in the document ("8.1 Incident Reporting 7" above "8.1 Incident
+       Reporting"). The headings themselves are all still below. */
+    if (b.type === 'p' && /^(table of )?contents$/i.test(b.text)) { inContents = true; continue; }
+    if (inContents) {
+      if (b.type === 'p' && (/^\d+(\.\d+)*\.?\s+\S.*\s\d{1,3}$/.test(b.text) || /\.{3,}\s*\d{1,3}$/.test(b.text))) continue;
+      inContents = false;
+    }
+
+    if (b.type === 'table') {
+      const kind = classifyTable(b.rows);
+      /* The control block states a version, date and classification of its own.
+         Reproducing it here would put a hand-typed version next to the live one
+         from the register, and when they disagree - which they do - the reader
+         has no way to tell which is current. The header above is the answer. */
+      if (kind === 'control') continue;
+      /* The caption is dropped where the document already headed the table
+         itself, which both templates do for the change register. */
+      const captioned = kind === 'approval' ? !/approv|sign/i.test(lastHeading)
+        : kind === 'changes' ? !/change|revision|version/i.test(lastHeading)
+        : false;
+      if (captioned) {
+        L.push(kind === 'approval'
+          ? '_Approval as signed in the source document:_'
+          : "_The document's own change register:_");
+        L.push('');
+      }
+      appendTable(L, b.rows);
+      lastHeading = '';
+      continue;
+    }
+
+    /* The document repeats its own title as the first line; the heading above
+       already carries it. Anything else stays, even if it looks redundant. */
+    if (i === 0 && sameTitle(b.text, doc.title)) continue;
+
+    if (isHeading(b.text, next)) {
+      L.push(`### ${b.text.replace(/^(\d+(?:\.\d+)*)\.?\s+/, '$1 ')}`);
+      L.push('');
+      lastHeading = b.text;
+    } else if (/^[•▪◦‣·-]\s*/.test(b.text)) {
+      L.push(`- ${b.text.replace(/^[•▪◦‣·-]\s*/, '')}`);
+      /* No blank line: consecutive bullets must stay one list. */
+      if (!next || next.type !== 'p' || !/^[•▪◦‣·-]\s*/.test(next.text)) L.push('');
+    } else {
+      L.push(b.text);
+      L.push('');
+    }
+  }
+
+  const rows = controlTable(doc);
+  if (rows.length) {
+    L.push('## Controls satisfied');
+    L.push('');
+    L.push('Mapped by this platform rather than stated in the document above, so that an assessor can move between the document and the control framework without interpretation.');
+    L.push('');
+    L.push('| Framework | Reference | Control |');
+    L.push('|---|---|---|');
+    L.push(...rows);
+    L.push('');
+  }
+}
+
+const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const sameTitle = (a, b) => norm(a) === norm(b);
+
+/**
+ * What a table in the source is for.
+ *
+ * The library uses two house templates whose front matter differs, so this
+ * matches on the header row rather than on position. An unrecognised table is
+ * `content` and is reproduced - the procedure template carries RACI matrices,
+ * KPI targets and severity definitions as tables, and dropping one because it
+ * did not match a pattern would silently remove a requirement.
+ */
+function classifyTable(rows) {
+  const head = (rows[0] || []).map(c => String(c).toLowerCase().trim());
+  const joined = head.join(' | ');
+
+  /* The policy template heads this table "Approval"; the procedure template
+     heads it "Activity | Role | Date | Signature". Both are the sign-off. */
+  if (head[0] === 'approval' || head[0] === 'prepared by' || head.includes('signature')) return 'approval';
+  if (head.includes('description of change') || head.includes('change reason') ||
+      (head[0] === 'version' && head.includes('issue date'))) return 'changes';
+
+  const CONTROL_KEY = /^(reference number|version|version date|issue date|classification|document (ref(erence)?|code|number|title|owner)|owner|author)$/;
+  if (rows.every(r => r.length <= 2) &&
+      rows.filter(r => CONTROL_KEY.test(String(r[0] || '').toLowerCase().trim())).length >= 2) {
+    return 'control';
+  }
+  return 'content';
+}
+
+/** A source table as markdown, ragged rows padded and cell content escaped. */
+function appendTable(L, rows) {
+  if (!rows.length) return;
+  const width = rows.reduce((n, r) => Math.max(n, r.length), 0);
+  const cell = c => String(c == null ? '' : c).replace(/\|/g, '\\|').replace(/\n+/g, '<br>').trim();
+
+  /* A first row of short non-empty labels is a header. Where it is not - a
+     merged title row, or a key/value block - the table gets an empty header,
+     because promoting the first row would hide it behind the divider. */
+  const first = rows[0].map(cell);
+  const isHeader = first.length === width && first.every(c => c && c.length <= 60);
+
+  const pad = r => { const a = r.map(cell); while (a.length < width) a.push(''); return `| ${a.join(' | ')} |`; };
+
+  L.push(isHeader ? pad(rows[0]) : `|${' |'.repeat(width)}`);
+  L.push(`|${'---|'.repeat(width)}`);
+  for (const r of rows.slice(isHeader ? 1 : 0)) L.push(pad(r));
+  L.push('');
+}
+
+/**
+ * A heading, or a line of body text.
+ *
+ * Neither template uses Word heading styles consistently, so this reads the
+ * shape instead: numbered, capitalised, or a short unpunctuated line
+ * introducing something longer. When it is wrong the line renders as a
+ * paragraph, which is untidy; nothing is ever dropped.
+ */
+function isHeading(t, next) {
+  if (t.length > 110 || /^[•▪◦‣·-]\s/.test(t)) return false;
+  if (/^\d+(\.\d+)*\.?\s+\S/.test(t)) return true;
+  if (t === t.toUpperCase() && /[A-Z]{3}/.test(t) && t.length < 80) return true;
+  if (/[.;:,?!]$/.test(t) || t.length > 80) return false;
+  if (!next) return false;
+  if (next.type === 'table') return true;
+  return next.text.length > t.length * 2;
 }
 
 /* ------------------------------------------- Statement of Applicability */
