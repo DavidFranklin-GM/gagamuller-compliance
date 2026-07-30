@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | CURRENT |
 | **Approved** | Not yet approved |
-| **Generated** | 29 July 2026 |
+| **Generated** | 1 January 2026 |
 
 ## 1. Purpose
 
@@ -74,4 +74,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 29 July 2026 | IT Manager | Managing Director | Initial issue |
+| 1.0 | 1 January 2026 | IT Manager | Managing Director | Initial issue |

@@ -1,6 +1,6 @@
 # Certification Readiness Summary
 
-**GagaMuller** · Generated 29 July 2026
+**GagaMuller** · Generated 1 January 2026
 
 ## Position by framework
 

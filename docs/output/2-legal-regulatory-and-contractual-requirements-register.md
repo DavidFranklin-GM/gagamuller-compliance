@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | UNKNOWN |
 | **Approved** | Not yet approved |
-| **Generated** | 29 July 2026 |
+| **Generated** | 1 January 2026 |
 
 > **This document is not currently valid as audit evidence.** Held in the ISMS Library at 02-Procedures/05 - Legal Requirements Identification and  Compliance.docx, but no document register snapshot has been collected yet.
 
@@ -76,4 +76,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 29 July 2026 | IT Manager | Managing Director | Initial issue |
+| 1.0 | 1 January 2026 | IT Manager | Managing Director | Initial issue |

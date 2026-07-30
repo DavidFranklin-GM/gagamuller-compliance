@@ -24,16 +24,28 @@ const { renderDocument, renderSoA, renderReadiness } = require('../collector/sha
 
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
-function loadState(p) {
-  if (p && fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8'));
-  return { completions: {}, approvals: {}, lastCollected: {}, collectionStarted: null };
+/* A fixed generation date, so the committed output is a pure function of its
+   inputs. Without this the documents carry today's date and differ from a fresh
+   build on any later day - which passed CI on the day it was written and failed
+   the next morning. The live API passes no generatedAt and still shows real
+   dates. Override with --generated-at when regenerating deliberately. */
+const FIXED_GENERATED_AT = '2026-01-01T00:00:00.000Z';
+
+function loadState(p, generatedAt) {
+  const base = (p && fs.existsSync(p))
+    ? JSON.parse(fs.readFileSync(p, 'utf8'))
+    : { completions: {}, approvals: {}, lastCollected: {}, collectionStarted: null };
+  return { ...base, generatedAt };
 }
 
 function main() {
   const args = process.argv.slice(2);
   const outDir = args.includes('--out') ? args[args.indexOf('--out') + 1] : path.join(__dirname, 'output');
   const statePath = args.includes('--state') ? args[args.indexOf('--state') + 1] : null;
-  const state = loadState(statePath);
+  const generatedAt = args.includes('--generated-at')
+    ? args[args.indexOf('--generated-at') + 1]
+    : FIXED_GENERATED_AT;
+  const state = loadState(statePath, generatedAt);
 
   fs.mkdirSync(outDir, { recursive: true });
   const manifest = [];
