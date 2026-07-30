@@ -121,23 +121,30 @@ async function readLibrary() {
 }
 
 /**
- * The bytes of one document.
+ * The bytes of one document, addressed through the list item it came from.
  *
- * A separate raw fetch rather than graph.getAll, which parses JSON - this
- * endpoint returns the file itself, via a redirect to a storage URL. The
- * redirect is followed WITHOUT the Authorization header, because that URL
- * carries its own signed token and forwarding a bearer token to another host
- * is how credentials leak.
+ * NOT `/sites/{site}/drive/items/{id}`. That is the site's DEFAULT document
+ * library, and the ISMS Library is a different drive - so every download
+ * returned 404 while the identical ids read back fine as list items. Going via
+ * the list cannot pick the wrong drive: these are the same site, list and item
+ * ids the register was just built from.
+ *
+ * A raw fetch rather than graph.getAll, which parses JSON - this endpoint
+ * returns the file itself, via a redirect to a storage URL. The redirect is
+ * followed WITHOUT the Authorization header, because that URL carries its own
+ * signed token and forwarding a bearer token to another host is how
+ * credentials leak.
  */
-async function downloadContent(siteId, driveItemId) {
+async function downloadContent(siteId, listId, itemId) {
   const t = await graph.token();
-  const url = `https://graph.microsoft.com/v1.0/sites/${siteId}/drive/items/${driveItemId}/content`;
+  const url = `https://graph.microsoft.com/v1.0/sites/${siteId}/lists/${listId}` +
+    `/items/${itemId}/driveItem/content`;
 
   const r = await fetch(url, {
     headers: { Authorization: "Bearer " + t },
     redirect: "follow"
   });
-  if (!r.ok) throw new Error(`Graph ${r.status} downloading ${driveItemId}`);
+  if (!r.ok) throw new Error(`Graph ${r.status} downloading item ${itemId}`);
   return Buffer.from(await r.arrayBuffer());
 }
 
