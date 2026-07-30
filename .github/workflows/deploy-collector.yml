@@ -124,20 +124,39 @@ jobs:
       # Confirms the deployment actually landed rather than trusting the action's
       # exit code. GetRoles sat undeployed for days precisely because nothing
       # ever compared what shipped against what was expected.
+      # The functions-action deploys a package; the host then has to remount and
+      # re-index before the new functions appear. Querying immediately after
+      # deploying raced that and reported the previous function set as a
+      # mismatch - a red step on a deployment that had actually succeeded.
+      #
+      # syncfunctiontriggers tells the host to re-read the package rather than
+      # waiting for it to notice, and the poll covers the remaining lag.
+      #
+      # NOT `az functionapp deployment source sync` - that syncs a configured
+      # source-control repository, and this app is deployed from a package, so
+      # it only ever answers "Repository does not exist for site". The ARM
+      # syncfunctiontriggers action is the equivalent for package deploys.
       - name: Confirm the deployed function set
         run: |
-          echo "Functions now deployed:"
-          az functionapp function list -g rg-compliance -n "$FUNCTION_APP" \
-            --query "[].name" -o tsv | sed 's|^.*/||' | sort | tee /tmp/deployed.txt
+          SUB=$(az account show --query id -o tsv)
+          az rest --method POST --uri             "https://management.azure.com/subscriptions/$SUB/resourceGroups/rg-compliance/providers/Microsoft.Web/sites/$FUNCTION_APP/syncfunctiontriggers?api-version=2022-03-01"             >/dev/null 2>&1 || true
 
-          echo ""
-          echo "Functions in the repo:"
-          find collector -name function.json -not -path '*/node_modules/*' \
-            | sed 's|collector/||; s|/function.json||' | sort | tee /tmp/expected.txt
+          find collector -name function.json -not -path '*/node_modules/*'             | sed 's|collector/||; s|/function.json||' | sort > /tmp/expected.txt
 
-          if ! diff -q /tmp/deployed.txt /tmp/expected.txt >/dev/null; then
-            echo "::error::deployed function set does not match the repository"
-            diff /tmp/expected.txt /tmp/deployed.txt || true
-            exit 1
-          fi
-          echo "match"
+          echo "Expecting $(wc -l < /tmp/expected.txt) functions:"
+          cat /tmp/expected.txt
+
+          for attempt in $(seq 1 12); do
+            az functionapp function list -g rg-compliance -n "$FUNCTION_APP"               --query "[].name" -o tsv 2>/dev/null | sed 's|^.*/||' | sort > /tmp/deployed.txt
+
+            if diff -q /tmp/deployed.txt /tmp/expected.txt >/dev/null; then
+              echo "match after ${attempt} attempt(s)"
+              exit 0
+            fi
+            echo "attempt ${attempt}: $(wc -l < /tmp/deployed.txt) deployed, waiting for the host to re-index..."
+            sleep 15
+          done
+
+          echo "::error::deployed function set still does not match the repository after 3 minutes"
+          diff /tmp/expected.txt /tmp/deployed.txt || true
+          exit 1
