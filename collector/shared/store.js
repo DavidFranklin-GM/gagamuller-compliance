@@ -27,6 +27,7 @@ const crypto = require("crypto");
 const { DefaultAzureCredential } = require("@azure/identity");
 const { BlobServiceClient } = require("@azure/storage-blob");
 const { TableClient } = require("@azure/data-tables");
+const iso27001 = require("./frameworks/iso27001");
 
 const ACCOUNT = process.env.EVIDENCE_STORAGE_ACCOUNT;
 const CONTAINER = process.env.EVIDENCE_CONTAINER || "evidence";
@@ -96,7 +97,7 @@ async function writeEvidence(collector, payload, summary = {}) {
     artefactPath: blobPath,
     sha256,
     sizeBytes: body.length,
-    iso27001: (collector.controls.iso27001 || []).join(" "),
+    iso27001: (collector.controls.iso27001 || []).map(iso27001.refLabel).join(" "),
     iso9001: (collector.controls.iso9001 || []).join(" "),
     soc2: (collector.controls.soc2 || []).join(" "),
     summary: JSON.stringify(summary).slice(0, 30000),

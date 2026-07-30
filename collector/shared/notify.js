@@ -17,6 +17,7 @@
  */
 
 const { DefaultAzureCredential } = require("@azure/identity");
+const iso27001 = require("./frameworks/iso27001");
 
 const SENDER = process.env.NOTIFY_SENDER;               /* e.g. compliance@gagamuller.com */
 const WEBHOOK = process.env.NOTIFY_WEBHOOK_URL || "";
@@ -65,7 +66,8 @@ function bodyFor(item) {
   const o = item.obligation;
   const u = URGENCY[item.status] || URGENCY.DUE_SOON;
   const frameworks = [
-    o.controls.iso27001.length ? `ISO 27001: ${o.controls.iso27001.join(", ")}` : null,
+    o.controls.iso27001.length
+      ? `ISO 27001: ${o.controls.iso27001.map(iso27001.refLabel).join(", ")}` : null,
     o.controls.iso9001.length ? `ISO 9001: ${o.controls.iso9001.join(", ")}` : null,
     o.controls.soc2.length ? `SOC 2: ${o.controls.soc2.join(", ")}` : null
   ].filter(Boolean);

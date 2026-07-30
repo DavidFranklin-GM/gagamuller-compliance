@@ -25,23 +25,39 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Understanding the organisation and its context** — ISO 27001 4.1
+**3.1 Understanding the organisation and its context** — ISO 27001 Clause 4.1
 
 Internal and external issues affecting the ISMS are identified and reviewed.
 
-**3.2 Needs and expectations of interested parties** — ISO 27001 4.2
+**3.2 Needs and expectations of interested parties** — ISO 27001 Clause 4.2
 
 Customers, regulators, employees and suppliers are identified with their information security requirements.
 
-**3.3 Scope of the information security management system** — ISO 27001 4.3
+**3.3 Scope of the information security management system** — ISO 27001 Clause 4.3
 
 The ISMS scope is documented, covering the Azure-hosted application estate, the Microsoft 365 tenant and all employees across all operating countries.
 
-**3.4 Information security management system** — ISO 27001 4.4
+**3.4 Information security management system** — ISO 27001 Clause 4.4
 
 The ISMS and its processes are established, maintained and continually improved.
 
-**3.5 Risk Assessment** — SOC 2 CC3.1
+**3.5 Understanding the organisation and its context** — ISO 9001 4.1
+
+Internal and external issues relevant to quality objectives are identified and reviewed.
+
+**3.6 Understanding the needs and expectations of interested parties** — ISO 9001 4.2
+
+Customers, regulators and partners are identified with their quality requirements.
+
+**3.7 Determining the scope of the quality management system** — ISO 9001 4.3
+
+The QMS scope covers delivery of the hosted application estate and associated services.
+
+**3.8 Quality management system and its processes** — ISO 9001 4.4
+
+Processes, their sequence, criteria and measures are determined and managed.
+
+**3.9 Risk Assessment** — SOC 2 CC3.1
 
 Objectives are specified with sufficient clarity to identify risks against them.
 

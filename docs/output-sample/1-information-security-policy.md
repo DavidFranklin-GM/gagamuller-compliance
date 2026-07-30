@@ -29,27 +29,31 @@ The following requirements apply. Each is traceable to the control it satisfies,
 
 A policy set is defined, approved by management, published and reviewed at planned intervals.
 
-**3.2 Information security roles and responsibilities** — ISO 27001 A.5.2
-
-Security responsibilities are allocated to named roles and recorded against every obligation in this platform.
-
-**3.3 Management responsibilities** — ISO 27001 A.5.4
+**3.2 Management responsibilities** — ISO 27001 A.5.4
 
 Management requires all personnel to apply security in line with the policy set.
 
-**3.4 Compliance with policies, rules and standards for information security** — ISO 27001 A.5.36
+**3.3 Compliance with policies, rules and standards for information security** — ISO 27001 A.5.36
 
 Compliance is monitored, with automated configuration collection providing continuous checking.
 
-**3.5 Control Environment** — SOC 2 CC1.1
+**3.4 Policy** — ISO 27001 Clause 5.2
+
+An information security policy is established, approved by management and communicated.
+
+**3.5 Policy** — ISO 9001 5.2
+
+A quality policy is established, approved and communicated.
+
+**3.6 Control Environment** — SOC 2 CC1.1
 
 Commitment to integrity and ethical values is demonstrated through the code of conduct and disciplinary process.
 
-**3.6 Control Activities** — SOC 2 CC5.1
+**3.7 Control Activities** — SOC 2 CC5.1
 
 Control activities are selected and developed to mitigate risks to acceptable levels.
 
-**3.7 Control Activities** — SOC 2 CC5.3
+**3.8 Control Activities** — SOC 2 CC5.3
 
 Control activities are deployed through documented policies and procedures.
 
@@ -66,10 +70,10 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.5.1 | Leadership and commitment |
-| ISO/IEC 27001:2022 | A.5.2 | Policy |
+| ISO/IEC 27001:2022 | A.5.1 | Policies for information security |
 | ISO/IEC 27001:2022 | A.5.4 | Management responsibilities |
 | ISO/IEC 27001:2022 | A.5.36 | Compliance with policies, rules and standards for information security |
+| ISO/IEC 27001:2022 | Clause 5.2 | Policy |
 | ISO 9001:2015 | Clause 5.2 | Policy |
 | SOC 2 | CC1.1 | Control Environment |
 | SOC 2 | CC5.1 | Control Activities |

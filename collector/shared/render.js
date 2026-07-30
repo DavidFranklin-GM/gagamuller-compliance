@@ -105,9 +105,9 @@ function claimSentence(obligationId, completions) {
 /** Policy statements built from the intents of the controls this document covers. */
 function statementsFor(doc) {
   const out = [];
-  for (const id of doc.controls.iso27001 || []) {
-    const c = iso27001.ANNEX_A[id] || iso27001.CLAUSES[id];
-    if (c) out.push({ ref: `ISO 27001 ${iso27001.ANNEX_A[id] ? 'A.' : ''}${id}`, title: c.title, text: c.intent });
+  for (const ref of doc.controls.iso27001 || []) {
+    const c = iso27001.resolveRef(ref).control;
+    if (c) out.push({ ref: `ISO 27001 ${iso27001.refLabel(ref)}`, title: c.title, text: c.intent });
   }
   for (const id of doc.controls.iso9001 || []) {
     const c = iso9001.CLAUSES[id];
@@ -132,8 +132,13 @@ function controlTable(doc) {
       if (c) rows.push(`| ${fw} | ${label(id)} | ${c.title || c.group} |`);
     }
   };
-  push('ISO/IEC 27001:2022', doc.controls.iso27001, { ...iso27001.ANNEX_A, ...iso27001.CLAUSES },
-    id => (iso27001.ANNEX_A[id] ? `A.${id}` : `Clause ${id}`));
+  /* Not a merged Annex A / clause lookup: fourteen ids exist in both and the
+     merge silently resolved every one of them to whichever registry was spread
+     second. resolveRef reads the reference as written instead. */
+  for (const ref of doc.controls.iso27001 || []) {
+    const c = iso27001.resolveRef(ref).control;
+    if (c) rows.push(`| ISO/IEC 27001:2022 | ${iso27001.refLabel(ref)} | ${c.title} |`);
+  }
   push('ISO 9001:2015', doc.controls.iso9001, iso9001.CLAUSES, id => `Clause ${id}`);
   push('SOC 2', doc.controls.soc2, soc2.CRITERIA, id => id);
   return rows;

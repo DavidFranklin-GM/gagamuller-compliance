@@ -11,6 +11,6 @@
     "@azure/data-tables": "^13.3.0"
   },
   "scripts": {
-    "test": "node test/document-register-diff.js && node test/freshness.js && node test/attestation.js"
+    "test": "node test/document-register-diff.js && node test/freshness.js && node test/attestation.js && node test/references.js"
   }
 }

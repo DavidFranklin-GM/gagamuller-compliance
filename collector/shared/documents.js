@@ -37,7 +37,7 @@ const DOCUMENTS = {
     purpose: 'The top-level statement of intent, approved by management, from which every other security document derives.',
     claims: ['policyReview', 'managementReview'],
     sections: ['Purpose', 'Scope', 'Policy statements', 'Roles and responsibilities', 'Compliance and exceptions', 'Review'],
-    controls: { iso27001: ['5.1', '5.2', '5.4', '5.36'], iso9001: ['5.2'], soc2: ['CC1.1', 'CC5.1', 'CC5.3'] }
+    controls: { iso27001: ['5.1', '5.4', '5.36', 'clause:5.2'], iso9001: ['5.2'], soc2: ['CC1.1', 'CC5.1', 'CC5.3'] }
   },
 
   ismsScope: {
@@ -52,7 +52,7 @@ const DOCUMENTS = {
     purpose: 'Defines what the management system covers, the internal and external issues affecting it, and the interested parties whose requirements it must meet.',
     claims: ['managementReview', 'riskAssessmentReview'],
     sections: ['Organisational context', 'Internal and external issues', 'Interested parties and their requirements', 'Scope statement', 'Boundaries and interfaces', 'Exclusions'],
-    controls: { iso27001: ['4.1', '4.2', '4.3', '4.4'], iso9001: ['4.1', '4.2', '4.3', '4.4'], soc2: ['CC3.1'] }
+    controls: { iso27001: ['clause:4.1', 'clause:4.2', 'clause:4.3', 'clause:4.4'], iso9001: ['4.1', '4.2', '4.3', '4.4'], soc2: ['CC3.1'] }
   },
 
   rolesAndResponsibilities: {
@@ -67,7 +67,7 @@ const DOCUMENTS = {
     purpose: 'Names who is accountable for what, including segregation of conflicting duties. Auditors test this by interview, so it must reflect reality.',
     claims: ['managementReview'],
     sections: ['Governance structure', 'Role definitions', 'Segregation of duties', 'Delegation and deputies', 'Contact with authorities and special interest groups'],
-    controls: { iso27001: ['5.2', '5.3', '5.5', '5.6'], iso9001: ['5.3'], soc2: ['CC1.3', 'CC1.5'] }
+    controls: { iso27001: ['5.2', '5.3', '5.5', '5.6', 'clause:5.3'], iso9001: ['5.3'], soc2: ['CC1.3', 'CC1.5'] }
   },
 
   riskMethodology: {
@@ -82,7 +82,7 @@ const DOCUMENTS = {
     purpose: 'How risks are identified, analysed, evaluated and treated, including the criteria for accepting risk. Without documented criteria, risk acceptance decisions are unauditable.',
     claims: ['riskAssessmentReview'],
     sections: ['Methodology', 'Risk criteria and appetite', 'Likelihood and impact scales', 'Treatment options', 'Acceptance and residual risk', 'Fraud risk consideration', 'Review triggers'],
-    controls: { iso27001: ['6.1', '8.2', '8.3'], iso9001: ['6.1'], soc2: ['CC3.1', 'CC3.2', 'CC3.3', 'CC3.4'] }
+    controls: { iso27001: ['clause:6.1', 'clause:8.2', 'clause:8.3'], iso9001: ['6.1'], soc2: ['CC3.1', 'CC3.2', 'CC3.3', 'CC3.4'] }
   },
 
   objectivesAndPlanning: {
@@ -97,7 +97,7 @@ const DOCUMENTS = {
     purpose: 'Measurable objectives with owners and target dates. "Improve security" is not an objective; a measurable target with a date is.',
     claims: ['managementReview'],
     sections: ['Objectives', 'Measures and targets', 'Owners and timescales', 'Resources', 'Progress against objectives'],
-    controls: { iso27001: ['6.2', '6.3', '7.1', '9.1'], iso9001: ['6.2', '6.3', '7.1'], soc2: ['CC2.1', 'CC4.2'] }
+    controls: { iso27001: ['clause:6.2', 'clause:6.3', 'clause:7.1', 'clause:9.1'], iso9001: ['6.2', '6.3', '7.1'], soc2: ['CC2.1', 'CC4.2'] }
   },
 
   /* ---------- Tier 2: operational policies ---------- */
@@ -271,7 +271,7 @@ const DOCUMENTS = {
     purpose: 'Security through the employment lifecycle: screening, terms, training, discipline and departure.',
     claims: ['securityAwarenessTraining'],
     sections: ['Screening', 'Terms and conditions', 'Confidentiality agreements', 'Awareness and training', 'Competence', 'Disciplinary process', 'Termination and change of role', 'Event reporting'],
-    controls: { iso27001: ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.8', '7.2', '7.3'], iso9001: ['7.2', '7.3'], soc2: ['CC1.4', 'CC1.1'] }
+    controls: { iso27001: ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6', '6.8', 'clause:7.2', 'clause:7.3'], iso9001: ['7.2', '7.3'], soc2: ['CC1.4', 'CC1.1'] }
   },
 
   physicalSecurityPolicy: {
@@ -361,7 +361,7 @@ const DOCUMENTS = {
     purpose: 'How documented information is created, approved, versioned, distributed and retained. This platform is the system of record.',
     claims: ['policyReview'],
     sections: ['Document types and naming', 'Approval and version control', 'Distribution and access', 'Retention and disposal', 'Records and evidence integrity'],
-    controls: { iso27001: ['7.5', '5.37', '8.34'], iso9001: ['7.5'], soc2: ['CC2.2', 'CC5.3'] }
+    controls: { iso27001: ['clause:7.5', '5.37', '8.34'], iso9001: ['7.5'], soc2: ['CC2.2', 'CC5.3'] }
   },
 
   internalAuditProcedure: {
@@ -376,7 +376,7 @@ const DOCUMENTS = {
     purpose: 'How internal audits are planned, conducted independently, and reported.',
     claims: ['internalAudit'],
     sections: ['Audit programme', 'Auditor independence and competence', 'Planning and criteria', 'Conduct and sampling', 'Reporting findings', 'Follow-up'],
-    controls: { iso27001: ['9.2', '5.35'], iso9001: ['9.2'], soc2: ['CC4.1', 'CC4.2'] }
+    controls: { iso27001: ['clause:9.2', '5.35'], iso9001: ['9.2'], soc2: ['CC4.1', 'CC4.2'] }
   },
 
   managementReviewProcedure: {
@@ -391,7 +391,7 @@ const DOCUMENTS = {
     purpose: 'The agenda, inputs and outputs of the management review. Auditors check the required inputs were actually considered, so the agenda is prescriptive.',
     claims: ['managementReview'],
     sections: ['Frequency and attendees', 'Required inputs', 'Required outputs and decisions', 'Communication', 'Records'],
-    controls: { iso27001: ['9.3', '5.1', '5.4'], iso9001: ['9.3', '5.1'], soc2: ['CC1.2', 'CC2.2'] }
+    controls: { iso27001: ['clause:9.3', 'clause:5.1', '5.4'], iso9001: ['9.3', '5.1'], soc2: ['CC1.2', 'CC2.2'] }
   },
 
   improvementProcedure: {
@@ -406,7 +406,7 @@ const DOCUMENTS = {
     purpose: 'How nonconformities are recorded, root-caused and corrected, and how improvements are captured.',
     claims: ['internalAudit', 'incidentReview'],
     sections: ['Raising a nonconformity', 'Immediate correction', 'Root cause analysis', 'Corrective action and verification', 'Continual improvement', 'Records'],
-    controls: { iso27001: ['10.1', '10.2'], iso9001: ['10.1', '10.2', '10.3', '8.7'], soc2: ['CC4.2'] }
+    controls: { iso27001: ['clause:10.1', 'clause:10.2'], iso9001: ['10.1', '10.2', '10.3', '8.7'], soc2: ['CC4.2'] }
   },
 
   communicationPlan: {
@@ -420,7 +420,7 @@ const DOCUMENTS = {
     purpose: 'What is communicated about security and quality, to whom, when and by whom — internally and externally.',
     claims: ['securityAwarenessTraining'],
     sections: ['Internal communication', 'External communication', 'Customer assurance', 'Responsibilities and timing'],
-    controls: { iso27001: ['7.4'], iso9001: ['7.4'], soc2: ['CC2.2', 'CC2.3'] }
+    controls: { iso27001: ['clause:7.4'], iso9001: ['7.4'], soc2: ['CC2.2', 'CC2.3'] }
   },
 
   qualityManual: {
@@ -479,7 +479,7 @@ const DOCUMENTS = {
     purpose: 'How customer and interested-party requirements are captured, reviewed for deliverability before commitment, and re-reviewed when they change. Clause 8.2 asks whether requirements were agreed and whether the organisation confirmed it could meet them before saying yes.',
     claims: ['managementReview'],
     sections: ['Capturing requirements', 'Review before commitment', 'Confirming capability to deliver', 'Recording agreed requirements', 'Handling changes to requirements'],
-    controls: { iso27001: [], iso9001: ['8.2', '8.2.1', '8.2.2', '8.2.3'], soc2: [] }
+    controls: { iso27001: [], iso9001: ['8.2'], soc2: [] }
   },
 
   customerSatisfactionProcedure: {
@@ -493,7 +493,7 @@ const DOCUMENTS = {
     purpose: 'How perception of whether requirements have been met is obtained, analysed and fed into management review. This is the ISO 9001 obligation with no ISO 27001 analogue at all, and the most common gap when a security-led management system is extended to quality.',
     claims: ['managementReview'],
     sections: ['Sources of feedback', 'Measurement and frequency', 'Analysis and trends', 'Escalation of dissatisfaction', 'Input to management review'],
-    controls: { iso27001: [], iso9001: ['9.1.2', '9.1.3'], soc2: [] }
+    controls: { iso27001: [], iso9001: ['9.1'], soc2: [] }
   },
 
   designControlProcedure: {
@@ -507,7 +507,7 @@ const DOCUMENTS = {
     purpose: 'Clause 8.3 scoped explicitly to internally built applications - the hub, the portals and the compliance platform itself - and not to products designed for customers, which GagaMuller does not do. Stating the scope in the document is what makes the limit auditable rather than an unexplained gap.',
     claims: ['managementReview'],
     sections: ['Scope and applicability of clause 8.3', 'Design planning', 'Inputs', 'Controls and review points', 'Outputs and acceptance', 'Design changes', 'Relationship to the change and release procedures'],
-    controls: { iso27001: ['8.25', '8.27', '8.31'], iso9001: ['8.3', '8.3.1', '8.3.2', '8.3.3', '8.3.4', '8.3.5', '8.3.6'], soc2: [] }
+    controls: { iso27001: ['8.25', '8.27', '8.31'], iso9001: ['8.3'], soc2: [] }
   }
 };
 
