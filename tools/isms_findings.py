@@ -404,6 +404,100 @@ def check_form_references(src, docs):
                  "missing": len(missing)}
 
 
+
+# ── Statement of Applicability ───────────────────────────────────────────────
+
+ANNEX_A_2022 = None   # loaded lazily from the app's framework model
+
+
+def _annex_a():
+    """The full Annex A control set, from collector/shared/frameworks/iso27001.js.
+
+    Read from the app rather than hardcoded here so the two cannot disagree
+    about what the standard contains.
+    """
+    global ANNEX_A_2022
+    if ANNEX_A_2022 is None:
+        import json
+        import subprocess
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        out = subprocess.run(
+            ["node", "-e",
+             "const i=require('./collector/shared/frameworks/iso27001');"
+             "console.log(JSON.stringify(Object.fromEntries("
+             "Object.entries(i.ANNEX_A).map(([k,v])=>[k,v.title]))))"],
+            capture_output=True, text=True, cwd=here)
+        ANNEX_A_2022 = json.loads(out.stdout) if out.returncode == 0 else {}
+    return ANNEX_A_2022
+
+
+def xlsx_strings(path):
+    try:
+        z = zipfile.ZipFile(path)
+    except Exception:
+        return [], {}
+    shared = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        ss = z.read("xl/sharedStrings.xml").decode("utf-8", "replace")
+        for si in re.findall(r"<si>(.*?)</si>", ss, re.S):
+            shared.append("".join(re.findall(r"<t[^>]*>(.*?)</t>", si, re.S)))
+    return shared, z
+
+
+def check_soa(src):
+    """Every Annex A control must appear in the SoA, included or excluded.
+
+    Clause 6.1.3(d) requires the Statement of Applicability to cover the whole
+    of Annex A: inclusions with justification, exclusions with justification,
+    and confirmation that nothing necessary has been omitted. A control that is
+    simply absent is neither included nor excluded, and SoA completeness is one
+    of the first things a certification body checks.
+    """
+    full = _annex_a()
+    if not full:
+        return [], {"error": "could not load Annex A from the framework model"}
+
+    soas = []
+    for root, _dirs, names in os.walk(src):
+        for n in names:
+            if n.startswith("~$") or not n.lower().endswith(".xlsx"):
+                continue
+            if not re.search(r"soa|statement of applicab", n, re.I):
+                continue
+            rel = os.path.relpath(os.path.join(root, n), src).replace(os.sep, "/")
+            if EXCLUDE.match(rel.split("/")[0]):
+                continue
+            soas.append((rel, os.path.join(root, n)))
+
+    out, stats = [], {}
+    for rel, path in soas:
+        shared, _z = xlsx_strings(path)
+        listed = set()
+        for t in shared:
+            m = re.match(r"^A\.(\d+\.\d+)", t.strip())
+            if m:
+                listed.add(m.group(1))
+        if not listed:
+            continue
+
+        missing = sorted(set(full) - listed, key=lambda x: [int(q) for q in x.split(".")])
+        stats[rel] = {"listed": len(listed), "missing": len(missing)}
+        if missing:
+            out.append(Finding(
+                "high", "soa-incomplete",
+                "`%s` lists %d of the %d Annex A controls; %d are neither included nor excluded."
+                % (rel, len(listed), len(full), len(missing)),
+                [(rel, "A.%s absent from the SoA" % m, full.get(m, "")) for m in missing]))
+
+    if len(soas) > 1:
+        out.append(Finding(
+            "medium", "multiple-soa",
+            "%d Statements of Applicability exist outside the recert pack; only one can be the controlled record."
+            % len(soas), [(rel, "Statement of Applicability", "") for rel, _p in soas]))
+
+    return out, stats
+
+
 # ── report ───────────────────────────────────────────────────────────────────
 
 def main():
@@ -438,6 +532,7 @@ def main():
     int_f, int_s = check_intervals(scope);               findings += int_f
     dup_f, dup_s = check_duplicates(args.src, scope);    findings += dup_f
     ref_f, ref_s = check_form_references(args.src, scope); findings += ref_f
+    soa_f, soa_s = check_soa(args.src);                    findings += soa_f
 
     order = {"high": 0, "medium": 1, "low": 2}
     findings.sort(key=lambda f: (order[f.severity], f.kind))
