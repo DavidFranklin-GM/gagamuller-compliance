@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | DRAFT |
 | **Approved** | Not yet approved |
-| **Generated** | 29 July 2026 |
+| **Generated** | 1 January 2026 |
 
 > **This document is not currently valid as audit evidence.** Not yet approved. A draft evidences nothing.
 
@@ -72,4 +72,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 29 July 2026 | Information Security Manager | Managing Director | Initial issue |
+| 1.0 | 1 January 2026 | Information Security Manager | Managing Director | Initial issue |

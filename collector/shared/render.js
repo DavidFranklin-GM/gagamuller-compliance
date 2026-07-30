@@ -147,7 +147,14 @@ function renderDocument(doc, state) {
   /* Referenced documents take their approval from the controlled library. */
   const registerEntry = doc.source ? documentRegister[doc.source.path] : null;
   const st = documentStatus(doc, approval, completions, registerEntry);
-  const today = new Date().toISOString();
+  /* From state, not the clock.
+   *
+   * The portal renders on demand, so "Generated <today>" is true and useful
+   * there. docs/output is a committed artefact, and embedding today's date made
+   * it differ from a fresh build on any later day - so the CI staleness check
+   * passed on the day it was written and failed every day after. Passing
+   * generatedAt in lets the CLI hold it fixed while the API keeps live dates. */
+  const today = state.generatedAt || new Date().toISOString();
 
   const claims = (doc.claims || []).map(c => claimSentence(c, completions)).filter(Boolean);
   const unsupported = claims.filter(c => !c.supported);
@@ -274,7 +281,7 @@ function renderSoA(state) {
   const L = [];
   L.push('# Statement of Applicability');
   L.push('');
-  L.push(`**${ORG}** · ISO/IEC 27001:2022 Annex A · Generated ${fmtDate(new Date().toISOString())}`);
+  L.push(`**${ORG}** · ISO/IEC 27001:2022 Annex A · Generated ${fmtDate(state.generatedAt || new Date().toISOString())}`);
   L.push('');
   L.push('## Purpose');
   L.push('');
@@ -325,7 +332,7 @@ function renderReadiness(state) {
   const L = [];
   L.push('# Certification Readiness Summary');
   L.push('');
-  L.push(`**${ORG}** · Generated ${fmtDate(new Date().toISOString())}`);
+  L.push(`**${ORG}** · Generated ${fmtDate(state.generatedAt || new Date().toISOString())}`);
   L.push('');
   L.push('## Position by framework');
   L.push('');
