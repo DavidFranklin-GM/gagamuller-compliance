@@ -25,7 +25,7 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Internal audit** — ISO 27001 9.2
+**3.1 Internal audit** — ISO 27001 Clause 9.2
 
 Internal audits are conducted at planned intervals by auditors independent of the area audited.
 
@@ -33,11 +33,15 @@ Internal audits are conducted at planned intervals by auditors independent of th
 
 Independent review is performed through internal audit and independent penetration testing.
 
-**3.3 Monitoring Activities** — SOC 2 CC4.1
+**3.3 Internal audit** — ISO 9001 9.2
+
+Internal audits are conducted at planned intervals by independent auditors.
+
+**3.4 Monitoring Activities** — SOC 2 CC4.1
 
 Ongoing and separate evaluations confirm controls are present and functioning. Scheduled collection is the ongoing evaluation; internal audit is the separate one.
 
-**3.4 Monitoring Activities** — SOC 2 CC4.2
+**3.5 Monitoring Activities** — SOC 2 CC4.2
 
 Control deficiencies are evaluated and communicated to those responsible for corrective action.
 

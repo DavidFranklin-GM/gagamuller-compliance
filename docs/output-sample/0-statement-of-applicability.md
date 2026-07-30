@@ -24,8 +24,8 @@ This figure counts only controls with evidence that is current: a collector that
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.5.1 | Policies for information security | Yes | EVIDENCED | A policy set is defined, approved by management, published and reviewed at planned intervals. | Review: policyReview; Document: Information Security Policy, Management Review Procedure |
-| A.5.2 | Information security roles and responsibilities | Yes | EVIDENCED | Security responsibilities are allocated to named roles and recorded against every obligation in this platform. | Document: Information Security Policy, Security Roles, Responsibilities and Authorities |
+| A.5.1 | Policies for information security | Yes | EVIDENCED | A policy set is defined, approved by management, published and reviewed at planned intervals. | Review: policyReview; Document: Information Security Policy |
+| A.5.2 | Information security roles and responsibilities | Yes | EVIDENCED | Security responsibilities are allocated to named roles and recorded against every obligation in this platform. | Document: Security Roles, Responsibilities and Authorities |
 | A.5.3 | Segregation of duties | Yes | EVIDENCED | Conflicting duties are separated; attestations require an approver distinct from the person performing the review. | Document: Security Roles, Responsibilities and Authorities |
 | A.5.4 | Management responsibilities | Yes | EVIDENCED | Management requires all personnel to apply security in line with the policy set. | Document: Information Security Policy, Management Review Procedure |
 | A.5.5 | Contact with authorities | Yes | EVIDENCED | Contacts with relevant authorities, including data protection supervisory authorities, are maintained. | Document: Security Roles, Responsibilities and Authorities |
@@ -66,9 +66,9 @@ This figure counts only controls with evidence that is current: a collector that
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.6.1 | Screening | Yes | EVIDENCED | Background verification is carried out before employment, proportionate to the role and lawful in each jurisdiction. | Review: riskAssessmentReview; Document: Risk Assessment and Treatment Methodology, People Security Policy |
-| A.6.2 | Terms and conditions of employment | Yes | EVIDENCED | Employment terms state information security responsibilities. | Document: Security and Quality Objectives, People Security Policy |
-| A.6.3 | Information security awareness, education and training | Yes | EVIDENCED | Awareness training is delivered on induction and at least annually, with phishing simulation. | Review: securityAwarenessTraining; Document: Security and Quality Objectives, People Security Policy |
+| A.6.1 | Screening | Yes | EVIDENCED | Background verification is carried out before employment, proportionate to the role and lawful in each jurisdiction. | Document: People Security Policy |
+| A.6.2 | Terms and conditions of employment | Yes | EVIDENCED | Employment terms state information security responsibilities. | Document: People Security Policy |
+| A.6.3 | Information security awareness, education and training | Yes | EVIDENCED | Awareness training is delivered on induction and at least annually, with phishing simulation. | Review: securityAwarenessTraining; Document: People Security Policy |
 | A.6.4 | Disciplinary process | Yes | EVIDENCED | A disciplinary process exists for security policy violations and is communicated. | Document: People Security Policy |
 | A.6.5 | Responsibilities after termination or change of employment | Yes | EVIDENCED | Ongoing obligations are defined and communicated on leaving or changing role. | Document: People Security Policy |
 | A.6.6 | Confidentiality or non-disclosure agreements | Yes | EVIDENCED | Confidentiality agreements are in place and reviewed. | Document: People Security Policy |
@@ -79,11 +79,11 @@ This figure counts only controls with evidence that is current: a collector that
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.7.1 | Physical security perimeters | Yes | EVIDENCED | Physical perimeters are provided by the serviced office operator and by Microsoft for Azure regions. Reliance is evidenced through their certifications. | Document: Security and Quality Objectives, Physical and Environmental Security Policy |
-| A.7.2 | Physical entry | Yes | EVIDENCED | Entry controls are operated by the office provider; access lists are reviewed. | Review: securityAwarenessTraining; Document: People Security Policy, Physical and Environmental Security Policy |
-| A.7.3 | Securing offices, rooms and facilities | Yes | EVIDENCED | Offices are secured by the building operator. No production systems are hosted on premises. | Review: securityAwarenessTraining; Document: People Security Policy, Physical and Environmental Security Policy |
+| A.7.1 | Physical security perimeters | Yes | EVIDENCED | Physical perimeters are provided by the serviced office operator and by Microsoft for Azure regions. Reliance is evidenced through their certifications. | Document: Physical and Environmental Security Policy |
+| A.7.2 | Physical entry | Yes | EVIDENCED | Entry controls are operated by the office provider; access lists are reviewed. | Document: Physical and Environmental Security Policy |
+| A.7.3 | Securing offices, rooms and facilities | Yes | EVIDENCED | Offices are secured by the building operator. No production systems are hosted on premises. | Document: Physical and Environmental Security Policy |
 | A.7.4 | Physical security monitoring | Yes | EVIDENCED | Monitoring is operated by the office provider and by Microsoft for data centres. | Document: Physical and Environmental Security Policy |
-| A.7.5 | Protecting against physical and environmental threats | Yes | EVIDENCED | Environmental protection is inherited from the office provider and Azure region design. | Review: policyReview; Document: Physical and Environmental Security Policy, Document and Record Control Procedure |
+| A.7.5 | Protecting against physical and environmental threats | Yes | EVIDENCED | Environmental protection is inherited from the office provider and Azure region design. | Document: Physical and Environmental Security Policy |
 | A.7.6 | Working in secure areas | Yes | EVIDENCED | No designated secure areas are operated by GagaMuller; the control is satisfied by the absence of on-premises production facilities and by provider controls. | Document: Physical and Environmental Security Policy |
 | A.7.7 | Clear desk and clear screen | Yes | EVIDENCED | Clear desk and screen requirements apply to all locations including home working; screen lock is enforced by Intune policy. | Document: Acceptable Use and Remote Working Policy |
 | A.7.8 | Equipment siting and protection | Yes | EVIDENCED | End-user equipment protection is addressed through the acceptable use and remote working policies. | Document: Acceptable Use and Remote Working Policy |
@@ -98,9 +98,9 @@ This figure counts only controls with evidence that is current: a collector that
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.8.1 | User endpoint devices | Yes | EVIDENCED | Endpoints are enrolled in Intune with compliance policy; state is collected automatically. | Automated: intuneCompliance, azureResources; Document: Acceptable Use and Remote Working Policy |
-| A.8.2 | Privileged access rights | Yes | EVIDENCED | Privileged roles are restricted, reviewed quarterly and collected automatically from Entra ID. | Automated: entraUsers, entraPrivilegedRoles, conditionalAccess; Review: privilegedAccessReview, conditionalAccessExemptionReview, riskAssessmentReview; Document: Risk Assessment and Treatment Methodology |
-| A.8.3 | Information access restriction | Yes | EVIDENCED | Access to information is restricted per the access control policy and enforced at the application gateway. | Automated: conditionalAccess; Document: Risk Assessment and Treatment Methodology |
+| A.8.1 | User endpoint devices | Yes | EVIDENCED | Endpoints are enrolled in Intune with compliance policy; state is collected automatically. | Automated: intuneCompliance; Document: Acceptable Use and Remote Working Policy |
+| A.8.2 | Privileged access rights | Yes | EVIDENCED | Privileged roles are restricted, reviewed quarterly and collected automatically from Entra ID. | Automated: entraUsers, entraPrivilegedRoles, conditionalAccess; Review: privilegedAccessReview, conditionalAccessExemptionReview |
+| A.8.3 | Information access restriction | Yes | EVIDENCED | Access to information is restricted per the access control policy and enforced at the application gateway. | Automated: conditionalAccess |
 | A.8.4 | Access to source code | Yes | UNEVIDENCED | Repository access is restricted, with branch protection and review required before merge. | — |
 | A.8.5 | Secure authentication | Yes | EVIDENCED | Authentication is centralised in Entra ID with MFA and phishing-resistant methods; registration state is collected automatically. | Automated: entraMfa, conditionalAccess; Review: conditionalAccessExemptionReview |
 | A.8.6 | Capacity management | Yes | EVIDENCED | Capacity is monitored; hosting scales on demand and is reviewed against usage. | Document: Network and Cloud Security Policy |

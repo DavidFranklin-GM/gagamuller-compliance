@@ -81,7 +81,6 @@ These are the recurring activities this document depends on. Each is tracked as 
 The following evidence is collected automatically on a schedule and retained as immutable, hashed artefacts. It is available to assessors without manual preparation.
 
 - **Managed device compliance state** — collected monthly, retained 1095 days
-- **Azure resource inventory and public exposure** — collected monthly, retained 1095 days
 
 ## 6. Control mapping
 
@@ -94,7 +93,7 @@ The following evidence is collected automatically on a schedule and retained as 
 | ISO/IEC 27001:2022 | A.7.8 | Equipment siting and protection |
 | ISO/IEC 27001:2022 | A.7.9 | Security of assets off-premises |
 | ISO/IEC 27001:2022 | A.7.10 | Storage media |
-| ISO/IEC 27001:2022 | A.8.1 | Operational planning and control |
+| ISO/IEC 27001:2022 | A.8.1 | User endpoint devices |
 | ISO/IEC 27001:2022 | A.8.19 | Installation of software on operational systems |
 | SOC 2 | CC6.7 | Logical and Physical Access |
 | SOC 2 | CC6.8 | Logical and Physical Access |

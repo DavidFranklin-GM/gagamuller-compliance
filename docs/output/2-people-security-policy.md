@@ -55,19 +55,27 @@ Confidentiality agreements are in place and reviewed.
 
 Personnel have a defined, low-friction channel to report security events.
 
-**3.8 Physical entry** — ISO 27001 A.7.2
+**3.8 Competence** — ISO 27001 Clause 7.2
 
-Entry controls are operated by the office provider; access lists are reviewed.
+Competence requirements are defined and met through training and records.
 
-**3.9 Securing offices, rooms and facilities** — ISO 27001 A.7.3
+**3.9 Awareness** — ISO 27001 Clause 7.3
 
-Offices are secured by the building operator. No production systems are hosted on premises.
+Personnel are aware of the policy, their contribution and the implications of nonconformity.
 
-**3.10 Control Environment** — SOC 2 CC1.4
+**3.10 Competence** — ISO 9001 7.2
+
+Competence is determined, achieved and evidenced by training records.
+
+**3.11 Awareness** — ISO 9001 7.3
+
+Personnel are aware of the quality policy, objectives and their contribution.
+
+**3.12 Control Environment** — SOC 2 CC1.4
 
 Competent individuals are attracted, developed and retained; competence is evidenced by training records.
 
-**3.11 Control Environment** — SOC 2 CC1.1
+**3.13 Control Environment** — SOC 2 CC1.1
 
 Commitment to integrity and ethical values is demonstrated through the code of conduct and disciplinary process.
 
@@ -84,15 +92,15 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.6.1 | Actions to address risks and opportunities |
-| ISO/IEC 27001:2022 | A.6.2 | Information security objectives and planning |
-| ISO/IEC 27001:2022 | A.6.3 | Planning of changes |
+| ISO/IEC 27001:2022 | A.6.1 | Screening |
+| ISO/IEC 27001:2022 | A.6.2 | Terms and conditions of employment |
+| ISO/IEC 27001:2022 | A.6.3 | Information security awareness, education and training |
 | ISO/IEC 27001:2022 | A.6.4 | Disciplinary process |
 | ISO/IEC 27001:2022 | A.6.5 | Responsibilities after termination or change of employment |
 | ISO/IEC 27001:2022 | A.6.6 | Confidentiality or non-disclosure agreements |
 | ISO/IEC 27001:2022 | A.6.8 | Information security event reporting |
-| ISO/IEC 27001:2022 | A.7.2 | Competence |
-| ISO/IEC 27001:2022 | A.7.3 | Awareness |
+| ISO/IEC 27001:2022 | Clause 7.2 | Competence |
+| ISO/IEC 27001:2022 | Clause 7.3 | Awareness |
 | ISO 9001:2015 | Clause 7.2 | Competence |
 | ISO 9001:2015 | Clause 7.3 | Awareness |
 | SOC 2 | CC1.4 | Control Environment |

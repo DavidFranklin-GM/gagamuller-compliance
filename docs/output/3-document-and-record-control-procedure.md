@@ -27,9 +27,9 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Protecting against physical and environmental threats** — ISO 27001 A.7.5
+**3.1 Documented information** — ISO 27001 Clause 7.5
 
-Environmental protection is inherited from the office provider and Azure region design.
+Documented information is controlled, versioned and available where needed. This platform is the system of record for evidence.
 
 **3.2 Documented operating procedures** — ISO 27001 A.5.37
 
@@ -39,11 +39,15 @@ Operating procedures are documented and available to those who need them.
 
 Audit and assessment activity against live systems is agreed, scoped and authorised in advance.
 
-**3.4 Communication and Information** — SOC 2 CC2.2
+**3.4 Documented information** — ISO 9001 7.5
+
+Documented information is created, updated and controlled. This platform provides version control, immutability and retention.
+
+**3.5 Communication and Information** — SOC 2 CC2.2
 
 Internal control information, including policies and responsibilities, is communicated to personnel.
 
-**3.5 Control Activities** — SOC 2 CC5.3
+**3.6 Control Activities** — SOC 2 CC5.3
 
 Control activities are deployed through documented policies and procedures.
 
@@ -66,7 +70,7 @@ The following evidence is collected automatically on a schedule and retained as 
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.7.5 | Documented information |
+| ISO/IEC 27001:2022 | Clause 7.5 | Documented information |
 | ISO/IEC 27001:2022 | A.5.37 | Documented operating procedures |
 | ISO/IEC 27001:2022 | A.8.34 | Protection of information systems during audit testing |
 | ISO 9001:2015 | Clause 7.5 | Documented information |

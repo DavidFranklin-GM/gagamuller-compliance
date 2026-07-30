@@ -30,15 +30,72 @@
 
 const { COLLECTORS } = require("../shared/controls");
 const { writeEvidence, writeFailure, readLatestEvidence } = require("../shared/store");
-const { readLibrary } = require("../shared/sharepoint");
+const { readLibrary, downloadContent } = require("../shared/sharepoint");
 const { diff, describe } = require("../shared/register-diff");
+const { DOCUMENTS } = require("../shared/documents");
+const { extract } = require("../shared/docx");
+
+/**
+ * Capture the text of the documents the platform actually renders.
+ *
+ * Only those referenced by DOCUMENTS - eighteen of three hundred - because the
+ * portal shows their content and the rest are records nobody reads through the
+ * app. Downloading the whole library daily would be a lot of Graph traffic for
+ * text that would never be displayed.
+ *
+ * Content is carried forward unchanged when the document has not changed, so a
+ * normal day downloads nothing. The first run, and any run after an edit, pays
+ * for what actually moved.
+ */
+async function collectContent(site, documents, previousDocs, context) {
+  const wanted = new Map();
+  for (const d of Object.values(DOCUMENTS)) {
+    if (d.source && d.source.path) wanted.set(d.source.path, d.id);
+  }
+
+  const before = new Map((previousDocs || []).map(d => [d.path, d]));
+  let fetched = 0, reused = 0, failed = 0;
+
+  for (const doc of documents) {
+    if (doc.isFolder || !wanted.has(doc.path)) continue;
+
+    const prior = before.get(doc.path);
+    const unchanged = prior && prior.content &&
+      prior.lastModified === doc.lastModified &&
+      prior.versionLabel === doc.versionLabel;
+
+    if (unchanged) {
+      doc.content = prior.content;
+      reused++;
+      continue;
+    }
+
+    if (!doc.driveItemId || !/\.docx$/i.test(doc.name)) continue;
+
+    try {
+      const bytes = await downloadContent(site, doc.driveItemId);
+      const { blocks, words, images } = extract(bytes);
+      /* Blocks only, not the tables/paragraphs views as well - they are derived
+         from the same content, and storing both would double every snapshot. */
+      doc.content = { blocks, words, images, capturedAt: new Date().toISOString() };
+      fetched++;
+    } catch (e) {
+      /* One unreadable document must not cost the whole register. The snapshot
+         is still valid evidence of document control without its body text. */
+      failed++;
+      context.log.warn(`documentRegister: could not read ${doc.path} - ${e && e.message}`);
+    }
+  }
+
+  return { fetched, reused, failed, tracked: wanted.size };
+}
 
 const run = async function (context) {
   const started = Date.now();
   const collector = COLLECTORS.documentRegister;
 
   try {
-    const { documents, missingColumns } = await readLibrary();
+    const { site, documents, missingColumns } = await readLibrary();
 
     const files = documents.filter(d => !d.isFolder);
     const approved = files.filter(d => /^approved$/i.test(d.documentStatus)).length;
@@ -46,7 +103,14 @@ const run = async function (context) {
     const noStatus = files.filter(d => !d.documentStatus).length;
 
     const previous = await readLatestEvidence(collector.id);
-    const changes = diff(previous && previous.payload && previous.payload.documents, documents);
+    const previousDocs = previous && previous.payload && previous.payload.documents;
+    const changes = diff(previousDocs, documents);
+
+    const content = await collectContent(site, documents, previousDocs, context);
+    context.log(
+      `documentRegister: content for ${content.tracked} referenced document(s) - ` +
+      `${content.fetched} fetched, ${content.reused} unchanged, ${content.failed} unreadable`
+    );
 
     const summary = {
       items: files.length,
@@ -54,7 +118,9 @@ const run = async function (context) {
       controlled,
       withoutStatus: noStatus,
       changes: changes.length,
-      significantChanges: changes.filter(c => c.significant).length
+      significantChanges: changes.filter(c => c.significant).length,
+      contentFetched: content.fetched,
+      contentFailed: content.failed
     };
 
     const record = await writeEvidence(collector, { documents, changes, missingColumns }, summary);

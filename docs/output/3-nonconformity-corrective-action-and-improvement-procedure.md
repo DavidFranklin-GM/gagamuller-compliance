@@ -27,15 +27,31 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Continual improvement** — ISO 27001 10.1
+**3.1 Continual improvement** — ISO 27001 Clause 10.1
 
 The ISMS is continually improved in suitability, adequacy and effectiveness.
 
-**3.2 Nonconformity and corrective action** — ISO 27001 10.2
+**3.2 Nonconformity and corrective action** — ISO 27001 Clause 10.2
 
 Nonconformities are recorded, corrected and their root causes addressed.
 
-**3.3 Monitoring Activities** — SOC 2 CC4.2
+**3.3 Improvement — general** — ISO 9001 10.1
+
+Opportunities for improvement are determined and acted on.
+
+**3.4 Nonconformity and corrective action** — ISO 9001 10.2
+
+Nonconformities are reacted to, root causes evaluated, and corrective action taken and reviewed.
+
+**3.5 Continual improvement** — ISO 9001 10.3
+
+The suitability, adequacy and effectiveness of the QMS is continually improved.
+
+**3.6 Control of nonconforming outputs** — ISO 9001 8.7
+
+Nonconforming outputs are identified, controlled and corrected, with records retained.
+
+**3.7 Monitoring Activities** — SOC 2 CC4.2
 
 Control deficiencies are evaluated and communicated to those responsible for corrective action.
 

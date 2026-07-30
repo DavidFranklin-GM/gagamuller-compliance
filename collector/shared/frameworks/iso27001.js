@@ -177,11 +177,55 @@ const COUNTS = Object.values(ANNEX_A).reduce((a, c) => {
   return a;
 }, {});
 
+/* ── references ───────────────────────────────────────────────────────────────
+ *
+ * Fourteen ids exist in both registries and mean different things in each:
+ * "7.5" is Annex A 7.5 "Protecting against physical and environmental threats"
+ * and Clause 7.5 "Documented information"; "8.2" is "Privileged access rights"
+ * and "Information security risk assessment". They are unrelated requirements.
+ *
+ * So a reference to an ISO 27001 requirement is written one of two ways, and
+ * never ambiguously:
+ *
+ *   '8.2'          Annex A control 8.2
+ *   'clause:8.2'   management system clause 8.2
+ *
+ * Before this existed, a bare id was resolved Annex-A-first in one place and
+ * clause-first in another, so the same document reported two different control
+ * titles depending on which screen it was read from, and a policy mapped to
+ * Annex A 7.1 silently credited Clause 7.1 in the coverage figures. Both
+ * readings were defensible, which is precisely why neither was safe.
+ */
+
+const CLAUSE_PREFIX = 'clause:';
+
+const isClauseRef = ref => String(ref).startsWith(CLAUSE_PREFIX);
+
+/** @returns {{kind: 'clause'|'annexA', id: string, control: object|null}} */
+function resolveRef(ref) {
+  const s = String(ref);
+  if (isClauseRef(s)) {
+    const id = s.slice(CLAUSE_PREFIX.length);
+    return { kind: 'clause', id, control: CLAUSES[id] || null };
+  }
+  return { kind: 'annexA', id: s, control: ANNEX_A[s] || null };
+}
+
+/** How the reference is written in a document or a notification. */
+const refLabel = ref => {
+  const r = resolveRef(ref);
+  return r.kind === 'clause' ? `Clause ${r.id}` : `A.${r.id}`;
+};
+
 module.exports = {
   standard: 'ISO/IEC 27001:2022',
   THEMES,
   CLAUSES,
   ANNEX_A,
   COUNTS,
+  CLAUSE_PREFIX,
+  isClauseRef,
+  resolveRef,
+  refLabel,
   total: Object.keys(ANNEX_A).length
 };

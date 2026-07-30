@@ -76,11 +76,11 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.7.1 | Resources |
-| ISO/IEC 27001:2022 | A.7.2 | Competence |
-| ISO/IEC 27001:2022 | A.7.3 | Awareness |
-| ISO/IEC 27001:2022 | A.7.4 | Communication |
-| ISO/IEC 27001:2022 | A.7.5 | Documented information |
+| ISO/IEC 27001:2022 | A.7.1 | Physical security perimeters |
+| ISO/IEC 27001:2022 | A.7.2 | Physical entry |
+| ISO/IEC 27001:2022 | A.7.3 | Securing offices, rooms and facilities |
+| ISO/IEC 27001:2022 | A.7.4 | Physical security monitoring |
+| ISO/IEC 27001:2022 | A.7.5 | Protecting against physical and environmental threats |
 | ISO/IEC 27001:2022 | A.7.6 | Working in secure areas |
 | ISO/IEC 27001:2022 | A.7.11 | Supporting utilities |
 | ISO/IEC 27001:2022 | A.7.12 | Cabling security |
