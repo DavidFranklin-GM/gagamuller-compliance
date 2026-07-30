@@ -394,8 +394,24 @@
   margin: 26px 0 10px;
   color: var(--wh);
 }
+.cmp-md h3 {
+  font-size: 14px;
+  margin: 20px 0 8px;
+  color: var(--wh);
+  font-weight: 700;
+}
+.cmp-md h4 {
+  font-size: 13.5px;
+  margin: 16px 0 7px;
+  color: var(--s1);
+  font-weight: 700;
+}
 .cmp-md p {
   margin: 0 0 12px;
+}
+.cmp-md em {
+  color: var(--s2);
+  font-style: italic;
 }
 .cmp-md ul {
   margin: 0 0 12px;
