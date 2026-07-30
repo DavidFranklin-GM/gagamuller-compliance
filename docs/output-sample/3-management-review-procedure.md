@@ -25,23 +25,31 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Management review** — ISO 27001 9.3
+**3.1 Management review** — ISO 27001 Clause 9.3
 
 Top management reviews the ISMS at planned intervals, at least annually.
 
-**3.2 Policies for information security** — ISO 27001 A.5.1
+**3.2 Leadership and commitment** — ISO 27001 Clause 5.1
 
-A policy set is defined, approved by management, published and reviewed at planned intervals.
+Top management demonstrates commitment through the management review, resourcing and the approved policy set.
 
 **3.3 Management responsibilities** — ISO 27001 A.5.4
 
 Management requires all personnel to apply security in line with the policy set.
 
-**3.4 Control Environment** — SOC 2 CC1.2
+**3.4 Management review** — ISO 9001 9.3
+
+Top management reviews the QMS at planned intervals, at least annually.
+
+**3.5 Leadership and commitment** — ISO 9001 5.1
+
+Top management demonstrates commitment through the management review and resourcing decisions.
+
+**3.6 Control Environment** — SOC 2 CC1.2
 
 Management oversight is exercised independently through the management review.
 
-**3.5 Communication and Information** — SOC 2 CC2.2
+**3.7 Communication and Information** — SOC 2 CC2.2
 
 Internal control information, including policies and responsibilities, is communicated to personnel.
 
@@ -57,7 +65,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 | Framework | Reference | Control |
 |---|---|---|
 | ISO/IEC 27001:2022 | Clause 9.3 | Management review |
-| ISO/IEC 27001:2022 | A.5.1 | Leadership and commitment |
+| ISO/IEC 27001:2022 | Clause 5.1 | Leadership and commitment |
 | ISO/IEC 27001:2022 | A.5.4 | Management responsibilities |
 | ISO 9001:2015 | Clause 9.3 | Management review |
 | ISO 9001:2015 | Clause 5.1 | Leadership and commitment |

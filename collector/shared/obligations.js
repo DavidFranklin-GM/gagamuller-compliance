@@ -122,7 +122,7 @@ const OBLIGATIONS = {
     ],
     supportedBy: [],
     controls: {
-      iso27001: ["9.3"],
+      iso27001: ["clause:9.3"],
       iso9001: ["9.3"],
       soc2: ["CC1.2", "CC4.1"]
     }
@@ -151,7 +151,7 @@ const OBLIGATIONS = {
     ],
     supportedBy: [],
     controls: {
-      iso27001: ["9.2"],
+      iso27001: ["clause:9.2"],
       iso9001: ["9.2"],
       soc2: ["CC4.1"]
     }
@@ -177,7 +177,7 @@ const OBLIGATIONS = {
     ],
     supportedBy: [],
     controls: {
-      iso27001: ["6.1", "6.1.2", "6.1.3", "8.2"],
+      iso27001: ["clause:6.1", "clause:8.2", "clause:8.3"],
       iso9001: ["6.1"],
       soc2: ["CC3.1", "CC3.2", "CC3.4"]
     }
@@ -204,7 +204,7 @@ const OBLIGATIONS = {
     supportedBy: [],
     controls: {
       iso27001: ["8.13", "5.29", "5.30"],
-      iso9001: ["7.5.3"],
+      iso9001: ["7.5"],
       soc2: ["A1.2", "A1.3"]
     }
   },
@@ -255,7 +255,7 @@ const OBLIGATIONS = {
     ],
     supportedBy: ["entraUsers"],
     controls: {
-      iso27001: ["6.3", "7.2", "7.3"],
+      iso27001: ["6.3", "clause:7.2", "clause:7.3"],
       iso9001: ["7.2", "7.3"],
       soc2: ["CC1.4", "CC2.2"]
     }
@@ -333,7 +333,7 @@ const OBLIGATIONS = {
     ],
     supportedBy: [],
     controls: {
-      iso27001: ["5.1", "5.36", "7.5"],
+      iso27001: ["5.1", "5.36", "clause:7.5"],
       iso9001: ["7.5"],
       soc2: ["CC1.1", "CC2.2", "CC5.3"]
     }
@@ -385,7 +385,7 @@ const OBLIGATIONS = {
     supportedBy: ["azureResources", "intuneCompliance"],
     controls: {
       iso27001: ["5.9", "5.10", "5.11", "5.12", "8.10"],
-      iso9001: ["7.1.3", "8.5.3"],
+      iso9001: ["7.1", "8.5"],
       soc2: ["CC6.1", "CC6.5"]
     }
   },

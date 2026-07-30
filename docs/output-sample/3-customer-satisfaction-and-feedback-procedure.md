@@ -23,12 +23,26 @@ How perception of whether requirements have been met is obtained, analysed and f
 
 This document applies to all GagaMuller personnel, contractors and third parties acting on our behalf, and to all information and systems within the scope of the management system as defined in *ISMS Scope and Context*. It applies in every country in which GagaMuller operates.
 
+## 3. Requirements
+
+The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
+
+**3.1 Monitoring, measurement, analysis and evaluation** — ISO 9001 9.1
+
+Performance and customer satisfaction are monitored and analysed.
+
 ## 4. Operational commitments
 
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
 - Top management reviews the management system at planned intervals, at least every six months.
   - Owner: IT Manager · Approver: Managing Director · Cadence: semi-annual
+
+## 6. Control mapping
+
+| Framework | Reference | Control |
+|---|---|---|
+| ISO 9001:2015 | Clause 9.1 | Monitoring, measurement, analysis and evaluation |
 
 ## 7. Compliance and exceptions
 

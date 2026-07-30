@@ -25,7 +25,7 @@ const COLLECTORS = {
     retentionDays: 1095,
     controls: {
       iso27001: ["5.15", "5.16", "5.17", "5.18", "8.2"],
-      iso9001: ["7.1.2"],
+      iso9001: ["7.1"],
       soc2: ["CC6.1", "CC6.2", "CC6.3"]
     }
   },
@@ -81,7 +81,7 @@ const COLLECTORS = {
     retentionDays: 1095,
     controls: {
       iso27001: ["5.9", "5.10", "8.1", "8.7", "8.8", "8.9"],
-      iso9001: ["7.1.3"],
+      iso9001: ["7.1"],
       soc2: ["CC6.7", "CC6.8", "CC7.1"]
     }
   },
@@ -108,8 +108,8 @@ const COLLECTORS = {
     cadence: "monthly",
     retentionDays: 1095,
     controls: {
-      iso27001: ["5.9", "8.1", "8.9", "8.20", "8.21"],
-      iso9001: ["7.1.3"],
+      iso27001: ["5.9", "clause:8.1", "8.9", "8.20", "8.21"],
+      iso9001: ["7.1"],
       soc2: ["CC6.1", "CC6.6", "CC7.1"]
     }
   },
@@ -139,8 +139,8 @@ const COLLECTORS = {
     cadence: "daily",
     retentionDays: 2555,
     controls: {
-      iso27001: ["5.37", "7.5.1", "7.5.2", "7.5.3"],
-      iso9001: ["7.5.1", "7.5.2", "7.5.3"],
+      iso27001: ["5.37", "clause:7.5"],
+      iso9001: ["7.5"],
       soc2: ["CC2.2", "CC5.3"]
     }
   }

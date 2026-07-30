@@ -138,11 +138,15 @@ function coverage(completions = {}, lastCollected = {}, approvals = {}, opts = {
     intent: c.intent,
     ...assess(c, idx27[c.id], completions, lastCollected, approvals, opts)
   }));
+  /* Clause rows are indexed under the `clause:` reference, not the bare id.
+     Sharing the key with Annex A credited Clause 7.1 "Resources" to whatever
+     was mapped to Annex A 7.1 "Physical security perimeters", and so on for
+     fourteen pairs - inflating clause coverage with physical security work. */
   const clauseRows = Object.values(iso27001.CLAUSES).map(c => ({
     id: c.id,
     title: c.title,
     intent: c.intent,
-    ...assess(c, idx27[c.id], completions, lastCollected, approvals, opts)
+    ...assess(c, idx27[iso27001.CLAUSE_PREFIX + c.id], completions, lastCollected, approvals, opts)
   }));
 
   /* ISO 9001 */

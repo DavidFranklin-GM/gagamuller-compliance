@@ -100,6 +100,39 @@ try {
   );
   check('renders a policy with nested list items', policy.includes('<ul>') && policy.includes('<li>'));
   check('renders bold runs', policy.includes('<strong>'));
+  /* The metadata block at the top of every document declares no header. It was
+     rendering with "Organisation" as a column heading, because the empty header
+     row matched the divider test and was dropped. */
+  check('renders the document metadata block without a header row',
+    policy.includes('<table><tbody>') && policy.indexOf('<table><tbody>') === policy.indexOf('<table'));
+
+  /* The forms a document reproduced from the controlled library adds. Written
+     out here rather than added to the fixtures, because a fixture would then
+     hold the text of a controlled policy, and a second copy of an approved
+     document living in a git repository is what this platform exists to stop.
+     Invented content exercises the parser just as well.
+
+     The h3 case is the one that mattered: a '### ' line matched no branch, and
+     the paragraph branch refuses to consume a line starting with '#', so the
+     cursor never advanced and the tab hung. */
+  const referenced = [
+    '# Referenced Document', '',
+    '## Source', '',
+    'Held in the controlled library.', '',
+    '### 1 Purpose', '',
+    'Body text under a numbered section heading.', '',
+    '_Approval as signed in the source document:_', '',
+    '| Activity | Role |', '|---|---|', '| Preparation | Consultant |', '',
+    '| | |', '|---|---|', '| Scope | First line<br>Second line |', ''
+  ].join('\n');
+  const ref = renderToString(React.createElement(Markdown, { text: referenced }));
+
+  check('renders h3 section headings', ref.includes('<h3>') && ref.includes('1 Purpose'));
+  check('does not drop a heading into a paragraph', !ref.includes('<p>#'));
+  check('renders italic captions', ref.includes('<em>'));
+  check('renders a line break inside a table cell', /<br\s*\/?>/.test(ref));
+  check('gives a header-less table no header row',
+    ref.includes('Scope') && (ref.match(/<thead>/g) || []).length === 1);
 } catch (e) {
   check('markdown renders', false, e.message);
 }

@@ -27,31 +27,35 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Screening** — ISO 27001 A.6.1
+**3.1 Actions to address risks and opportunities** — ISO 27001 Clause 6.1
 
-Background verification is carried out before employment, proportionate to the role and lawful in each jurisdiction.
+Risks and opportunities are determined, assessed and treated through the risk assessment process.
 
-**3.2 Privileged access rights** — ISO 27001 A.8.2
+**3.2 Information security risk assessment** — ISO 27001 Clause 8.2
 
-Privileged roles are restricted, reviewed quarterly and collected automatically from Entra ID.
+Risk assessments are performed at planned intervals and on significant change.
 
-**3.3 Information access restriction** — ISO 27001 A.8.3
+**3.3 Information security risk treatment** — ISO 27001 Clause 8.3
 
-Access to information is restricted per the access control policy and enforced at the application gateway.
+The risk treatment plan is implemented and its results retained.
 
-**3.4 Risk Assessment** — SOC 2 CC3.1
+**3.4 Actions to address risks and opportunities** — ISO 9001 6.1
+
+Risks and opportunities affecting conformity of services are determined and addressed.
+
+**3.5 Risk Assessment** — SOC 2 CC3.1
 
 Objectives are specified with sufficient clarity to identify risks against them.
 
-**3.5 Risk Assessment** — SOC 2 CC3.2
+**3.6 Risk Assessment** — SOC 2 CC3.2
 
 Risks to objectives are identified and analysed as a basis for treatment.
 
-**3.6 Risk Assessment** — SOC 2 CC3.3
+**3.7 Risk Assessment** — SOC 2 CC3.3
 
 The potential for fraud is considered in assessing risk.
 
-**3.7 Risk Assessment** — SOC 2 CC3.4
+**3.8 Risk Assessment** — SOC 2 CC3.4
 
 Changes that could significantly affect the control system are identified and assessed.
 
@@ -64,21 +68,13 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 > **1 of 1 commitments above are not currently evidenced.** They are written as scheduled commitments rather than statements of fact, because asserting a review that has not happened would be a nonconformity in itself. Completing them through the compliance portal upgrades the wording automatically on the next generation.
 
-## 5. Automated evidence
-
-The following evidence is collected automatically on a schedule and retained as immutable, hashed artefacts. It is available to assessors without manual preparation.
-
-- **Entra ID user inventory and account status** — collected monthly, retained 1095 days
-- **Privileged directory role membership** — collected monthly, retained 1095 days
-- **Conditional Access policy configuration** — collected monthly, retained 1095 days
-
 ## 6. Control mapping
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.6.1 | Actions to address risks and opportunities |
-| ISO/IEC 27001:2022 | A.8.2 | Information security risk assessment |
-| ISO/IEC 27001:2022 | A.8.3 | Information security risk treatment |
+| ISO/IEC 27001:2022 | Clause 6.1 | Actions to address risks and opportunities |
+| ISO/IEC 27001:2022 | Clause 8.2 | Information security risk assessment |
+| ISO/IEC 27001:2022 | Clause 8.3 | Information security risk treatment |
 | ISO 9001:2015 | Clause 6.1 | Actions to address risks and opportunities |
 | SOC 2 | CC3.1 | Risk Assessment |
 | SOC 2 | CC3.2 | Risk Assessment |

@@ -27,15 +27,19 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Physical security monitoring** — ISO 27001 A.7.4
+**3.1 Communication** — ISO 27001 Clause 7.4
 
-Monitoring is operated by the office provider and by Microsoft for data centres.
+Internal and external security communications are defined.
 
-**3.2 Communication and Information** — SOC 2 CC2.2
+**3.2 Communication** — ISO 9001 7.4
+
+Internal and external communications relevant to the QMS are determined.
+
+**3.3 Communication and Information** — SOC 2 CC2.2
 
 Internal control information, including policies and responsibilities, is communicated to personnel.
 
-**3.3 Communication and Information** — SOC 2 CC2.3
+**3.4 Communication and Information** — SOC 2 CC2.3
 
 Relevant information is communicated to external parties including customers and suppliers.
 
@@ -52,7 +56,7 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.7.4 | Communication |
+| ISO/IEC 27001:2022 | Clause 7.4 | Communication |
 | ISO 9001:2015 | Clause 7.4 | Communication |
 | SOC 2 | CC2.2 | Communication and Information |
 | SOC 2 | CC2.3 | Communication and Information |

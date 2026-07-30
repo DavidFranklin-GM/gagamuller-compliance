@@ -27,27 +27,39 @@ This document applies to all GagaMuller personnel, contractors and third parties
 
 The following requirements apply. Each is traceable to the control it satisfies, so that an assessor can move between this document and the control framework without interpretation.
 
-**3.1 Terms and conditions of employment** — ISO 27001 A.6.2
+**3.1 Information security objectives and planning** — ISO 27001 Clause 6.2
 
-Employment terms state information security responsibilities.
+Measurable security objectives are set and monitored.
 
-**3.2 Information security awareness, education and training** — ISO 27001 A.6.3
+**3.2 Planning of changes** — ISO 27001 Clause 6.3
 
-Awareness training is delivered on induction and at least annually, with phishing simulation.
+Changes to the ISMS are planned rather than made ad hoc.
 
-**3.3 Physical security perimeters** — ISO 27001 A.7.1
+**3.3 Resources** — ISO 27001 Clause 7.1
 
-Physical perimeters are provided by the serviced office operator and by Microsoft for Azure regions. Reliance is evidenced through their certifications.
+Resources needed for the ISMS are determined and provided.
 
-**3.4 Monitoring, measurement, analysis and evaluation** — ISO 27001 9.1
+**3.4 Monitoring, measurement, analysis and evaluation** — ISO 27001 Clause 9.1
 
 Control performance is monitored. Automated collection in this platform provides the measurement data.
 
-**3.5 Communication and Information** — SOC 2 CC2.1
+**3.5 Quality objectives and planning to achieve them** — ISO 9001 6.2
+
+Measurable quality objectives are set, planned and monitored.
+
+**3.6 Planning of changes** — ISO 9001 6.3
+
+Changes to the QMS are planned and carried out systematically.
+
+**3.7 Resources** — ISO 9001 7.1
+
+People, infrastructure and environment needed for consistent delivery are provided.
+
+**3.8 Communication and Information** — SOC 2 CC2.1
 
 Relevant, quality information is obtained and used to support control operation. Automated evidence collection provides it.
 
-**3.6 Monitoring Activities** — SOC 2 CC4.2
+**3.9 Monitoring Activities** — SOC 2 CC4.2
 
 Control deficiencies are evaluated and communicated to those responsible for corrective action.
 
@@ -64,9 +76,9 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.6.2 | Information security objectives and planning |
-| ISO/IEC 27001:2022 | A.6.3 | Planning of changes |
-| ISO/IEC 27001:2022 | A.7.1 | Resources |
+| ISO/IEC 27001:2022 | Clause 6.2 | Information security objectives and planning |
+| ISO/IEC 27001:2022 | Clause 6.3 | Planning of changes |
+| ISO/IEC 27001:2022 | Clause 7.1 | Resources |
 | ISO/IEC 27001:2022 | Clause 9.1 | Monitoring, measurement, analysis and evaluation |
 | ISO 9001:2015 | Clause 6.2 | Quality objectives and planning to achieve them |
 | ISO 9001:2015 | Clause 6.3 | Planning of changes |

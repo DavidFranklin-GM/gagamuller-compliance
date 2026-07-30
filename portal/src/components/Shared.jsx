@@ -57,14 +57,18 @@ export function Loading({ what = 'Loading' }) {
 /* ---------------------------------------------------------------- markdown */
 
 function inline(text, keyPrefix) {
-  /* Bold and inline code only — the generator emits nothing else inline. */
+  /* Bold, italic, inline code, and the line break a table cell needs — a cell
+     holding two paragraphs in the source document has nowhere else to put the
+     break, since a pipe table row is one line. */
   const parts = [];
-  const re = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+  const re = /(\*\*[^*]+\*\*|_[^_\n]+_|`[^`]+`|<br\s*\/?>)/g;
   let last = 0, m, i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index));
     const t = m[0];
     if (t.startsWith('**')) parts.push(<strong key={`${keyPrefix}b${i++}`}>{t.slice(2, -2)}</strong>);
+    else if (t.startsWith('_')) parts.push(<em key={`${keyPrefix}i${i++}`}>{t.slice(1, -1)}</em>);
+    else if (t.startsWith('<')) parts.push(<br key={`${keyPrefix}r${i++}`} />);
     else parts.push(<code key={`${keyPrefix}c${i++}`}>{t.slice(1, -1)}</code>);
     last = m.index + t.length;
   }
@@ -73,7 +77,12 @@ function inline(text, keyPrefix) {
 }
 
 const cells = row => row.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
-const isDivider = row => /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(row);
+/* A divider has to contain a dash. Without that condition an intentionally
+   empty header row - "| | |", which is how a key/value table says it has no
+   header - matched as a divider and was dropped, promoting the first row of
+   data into the header. Every document's metadata block was rendering with
+   "Organisation" as a column heading. */
+const isDivider = row => row.includes('-') && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(row);
 
 /**
  * Renders the subset of Markdown the generator produces: headings, paragraphs,
@@ -90,8 +99,19 @@ export function Markdown({ text }) {
 
     if (!line.trim()) { i++; continue; }
 
-    if (line.startsWith('# ')) { out.push(<h1 key={key++}>{inline(line.slice(2), key)}</h1>); i++; continue; }
-    if (line.startsWith('## ')) { out.push(<h2 key={key++}>{inline(line.slice(3), key)}</h2>); i++; continue; }
+    /* Longest marker first. Matching '## ' before '### ' would leave the third
+       hash in the text; worse, an unmatched heading falls through to the
+       paragraph branch below, whose loop refuses to consume a line starting
+       with '#' - so the cursor never advances and the render hangs. Referenced
+       library documents brought the first h3s into the app. */
+    if (line.startsWith('#')) {
+      const level = Math.min((line.match(/^#+/) || ['#'])[0].length, 4);
+      const text = line.replace(/^#+\s*/, '');
+      const H = ['h1', 'h2', 'h3', 'h4'][level - 1];
+      out.push(<H key={key++}>{inline(text, key)}</H>);
+      i++;
+      continue;
+    }
 
     if (line.startsWith('> ')) {
       const buf = [];
@@ -148,6 +168,10 @@ export function Markdown({ text }) {
 
     const buf = [];
     while (i < lines.length && lines[i].trim() && !/^[#>|]|^\s*- /.test(lines[i])) { buf.push(lines[i]); i++; }
+    /* Nothing consumed means a line no branch above claimed. Take it as a
+       paragraph regardless: rendering one line plainly is a blemish, whereas
+       leaving the cursor where it is hangs the tab. */
+    if (!buf.length) { buf.push(lines[i]); i++; }
     /* The generator emits a small inline span for control references; strip the
        tag rather than render raw HTML. */
     const clean = buf.join(' ').replace(/<\/?span[^>]*>/g, '');

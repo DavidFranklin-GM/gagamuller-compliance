@@ -21533,12 +21533,14 @@
   }
   function inline(text, keyPrefix) {
     const parts = [];
-    const re = /(\*\*[^*]+\*\*|`[^`]+`)/g;
+    const re = /(\*\*[^*]+\*\*|_[^_\n]+_|`[^`]+`|<br\s*\/?>)/g;
     let last = 0, m, i = 0;
     while (m = re.exec(text)) {
       if (m.index > last) parts.push(text.slice(last, m.index));
       const t = m[0];
       if (t.startsWith("**")) parts.push(/* @__PURE__ */ React.createElement("strong", { key: `${keyPrefix}b${i++}` }, t.slice(2, -2)));
+      else if (t.startsWith("_")) parts.push(/* @__PURE__ */ React.createElement("em", { key: `${keyPrefix}i${i++}` }, t.slice(1, -1)));
+      else if (t.startsWith("<")) parts.push(/* @__PURE__ */ React.createElement("br", { key: `${keyPrefix}r${i++}` }));
       else parts.push(/* @__PURE__ */ React.createElement("code", { key: `${keyPrefix}c${i++}` }, t.slice(1, -1)));
       last = m.index + t.length;
     }
@@ -21546,7 +21548,7 @@
     return parts;
   }
   var cells = (row) => row.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-  var isDivider = (row) => /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(row);
+  var isDivider = (row) => row.includes("-") && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(row);
   function Markdown({ text }) {
     if (!text) return null;
     const lines = text.split("\n");
@@ -21558,13 +21560,11 @@
         i++;
         continue;
       }
-      if (line.startsWith("# ")) {
-        out.push(/* @__PURE__ */ React.createElement("h1", { key: key++ }, inline(line.slice(2), key)));
-        i++;
-        continue;
-      }
-      if (line.startsWith("## ")) {
-        out.push(/* @__PURE__ */ React.createElement("h2", { key: key++ }, inline(line.slice(3), key)));
+      if (line.startsWith("#")) {
+        const level = Math.min((line.match(/^#+/) || ["#"])[0].length, 4);
+        const text2 = line.replace(/^#+\s*/, "");
+        const H = ["h1", "h2", "h3", "h4"][level - 1];
+        out.push(/* @__PURE__ */ React.createElement(H, { key: key++ }, inline(text2, key)));
         i++;
         continue;
       }
@@ -21608,6 +21608,10 @@
       }
       const buf = [];
       while (i < lines.length && lines[i].trim() && !/^[#>|]|^\s*- /.test(lines[i])) {
+        buf.push(lines[i]);
+        i++;
+      }
+      if (!buf.length) {
         buf.push(lines[i]);
         i++;
       }

@@ -43,11 +43,15 @@ Contacts with relevant authorities, including data protection supervisory author
 
 Contact is maintained with security forums and vendor advisory channels.
 
-**3.5 Control Environment** — SOC 2 CC1.3
+**3.5 Roles, responsibilities and authorities** — ISO 27001 Clause 5.3
+
+ISMS roles are assigned and documented, including the owners recorded against each obligation in this platform.
+
+**3.6 Control Environment** — SOC 2 CC1.3
 
 Reporting lines, authorities and responsibilities are established and documented.
 
-**3.6 Control Environment** — SOC 2 CC1.5
+**3.7 Control Environment** — SOC 2 CC1.5
 
 Individuals are held accountable for their control responsibilities, with named owners on every obligation.
 
@@ -64,10 +68,11 @@ These are the recurring activities this document depends on. Each is tracked as 
 
 | Framework | Reference | Control |
 |---|---|---|
-| ISO/IEC 27001:2022 | A.5.2 | Policy |
-| ISO/IEC 27001:2022 | A.5.3 | Roles, responsibilities and authorities |
+| ISO/IEC 27001:2022 | A.5.2 | Information security roles and responsibilities |
+| ISO/IEC 27001:2022 | A.5.3 | Segregation of duties |
 | ISO/IEC 27001:2022 | A.5.5 | Contact with authorities |
 | ISO/IEC 27001:2022 | A.5.6 | Contact with special interest groups |
+| ISO/IEC 27001:2022 | Clause 5.3 | Roles, responsibilities and authorities |
 | ISO 9001:2015 | Clause 5.3 | Organisational roles, responsibilities and authorities |
 | SOC 2 | CC1.3 | Control Environment |
 | SOC 2 | CC1.5 | Control Environment |

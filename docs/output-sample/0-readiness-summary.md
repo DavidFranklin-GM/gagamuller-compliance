@@ -7,7 +7,7 @@
 | Framework | Scope | Evidenced | Not evidenced | Readiness |
 |---|---|---|---|---|
 | ISO 27001 Annex A | 93 | 91 | 2 | **98%** |
-| ISO 27001 clauses 4–10 | 23 | 23 | 0 | **100%** |
+| ISO 27001 clauses 4–10 | 23 | 22 | 1 | **96%** |
 | ISO 9001:2015 | 28 | 27 | 1 | **96%** |
 | SOC 2 (in-scope criteria) | 38 | 38 | 0 | **100%** |
 
@@ -23,9 +23,10 @@ A SOC 2 Type II opinion covers whether controls *operated* across a period. That
 
 ## What is not yet evidenced
 
-2 controls would not survive sampling today.
+3 controls would not survive sampling today.
 
 | Control | Title | Why |
 |---|---|---|
 | ISO 27001 A.8.4 | Access to source code | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.8.18 | Use of privileged utility programs | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
+| ISO 27001 clause 7.4 | Communication | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |

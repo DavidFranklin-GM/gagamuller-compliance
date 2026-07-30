@@ -106,8 +106,8 @@ The following evidence is collected automatically on a schedule and retained as 
 | ISO/IEC 27001:2022 | A.5.16 | Identity management |
 | ISO/IEC 27001:2022 | A.5.17 | Authentication information |
 | ISO/IEC 27001:2022 | A.5.18 | Access rights |
-| ISO/IEC 27001:2022 | A.8.2 | Information security risk assessment |
-| ISO/IEC 27001:2022 | A.8.3 | Information security risk treatment |
+| ISO/IEC 27001:2022 | A.8.2 | Privileged access rights |
+| ISO/IEC 27001:2022 | A.8.3 | Information access restriction |
 | ISO/IEC 27001:2022 | A.8.4 | Access to source code |
 | ISO/IEC 27001:2022 | A.8.5 | Secure authentication |
 | ISO/IEC 27001:2022 | A.8.18 | Use of privileged utility programs |

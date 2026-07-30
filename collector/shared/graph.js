@@ -82,4 +82,4 @@ async function getOne(path) {
   return r.json();
 }
 
-module.exports = { getAll, getOne };
+module.exports = { getAll, getOne, token, BASE };
