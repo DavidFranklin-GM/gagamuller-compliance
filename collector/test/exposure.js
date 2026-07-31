@@ -19,7 +19,13 @@ const issues = r => r.findings.map(f => f.issue);
 const storage = (name, properties) => ({ name, properties });
 const site = (name, properties) => ({ id: `/subscriptions/s/rg/providers/Microsoft.Web/sites/${name}`, name, properties });
 const rule = (name, props) => ({ name, properties: { direction: 'Inbound', access: 'Allow', priority: 100, ...props } });
-const nsg = (name, rules) => ({ name, properties: { securityRules: rules } });
+const nsg = (name, rules, attached = true) => ({
+  name,
+  properties: {
+    securityRules: rules,
+    networkInterfaces: attached ? [{ id: '/subscriptions/s/rg/nic/one' }] : []
+  }
+});
 
 console.log('\nazure exposure\n');
 
@@ -108,6 +114,26 @@ it('ignores outbound, denied, and internally-sourced rules', () => {
     rule('office', { sourceAddressPrefix: '203.0.113.4/32', destinationPortRange: '22' })
   ])] });
   assert.deepStrictEqual(r.findings, []);
+});
+
+it('drops an unattached group to medium and says why', () => {
+  /* A leftover group carrying "RDP from any" protects nothing today, so it must
+     not compete for attention with a rule that is actually enforcing - but it is
+     a loaded gun for whoever attaches it next, so it is still reported. */
+  const r = evaluate({ nsgs: [nsg('nsg-orphan', [
+    rule('RDP', { sourceAddressPrefix: '*', destinationPortRange: '3389' })
+  ], false)] });
+  assert.strictEqual(r.counts.high, 0);
+  assert.strictEqual(r.counts.medium, 1);
+  assert.ok(/not attached to any subnet or interface/.test(r.findings[0].detail));
+});
+
+it('keeps an attached group at high', () => {
+  const r = evaluate({ nsgs: [nsg('nsg-live', [
+    rule('RDP', { sourceAddressPrefix: '*', destinationPortRange: '3389' })
+  ], true)] });
+  assert.strictEqual(r.counts.high, 1);
+  assert.ok(!/not attached/.test(r.findings[0].detail));
 });
 
 it('flags a key vault without purge protection', () => {

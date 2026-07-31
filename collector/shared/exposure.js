@@ -160,10 +160,24 @@ const rangeCovers = (spec, port) => {
   return Number(spec) === port;
 };
 
+/**
+ * An NSG enforces nothing until something is attached to it.
+ *
+ * Reporting an unattached group's rules at the same severity as a live one
+ * wastes the reader's attention on a rule that protects nothing and, worse,
+ * makes the live findings harder to pick out. It is still reported: a leftover
+ * group carrying "RDP from any" is a loaded gun for whoever attaches it next.
+ */
+const isAttached = nsg => {
+  const p = nsg.properties || {};
+  return Boolean((p.subnets || []).length || (p.networkInterfaces || []).length);
+};
+
 function networkSecurityGroup(nsg) {
   const out = [];
   const name = nsg.name;
   const T = 'Microsoft.Network/networkSecurityGroups';
+  const live = isAttached(nsg);
   const rules = ((nsg.properties || {}).securityRules || [])
     .filter(r => {
       const p = r.properties || {};
@@ -171,18 +185,25 @@ function networkSecurityGroup(nsg) {
     })
     .sort((a, b) => ((a.properties || {}).priority || 0) - ((b.properties || {}).priority || 0));
 
+  const severity = live ? HIGH : MEDIUM;
+  const context = p =>
+    live ? `Priority ${p}.`
+         : `Priority ${p}. The group is not attached to any subnet or interface, so the rule is `
+           + `not currently enforcing anything - but it will the moment someone attaches it.`;
+
   for (const r of rules) {
     if (!isAnySource(r)) continue;
     const specs = portsIn(r);
+    const priority = (r.properties || {}).priority;
     if (specs.includes('*')) {
-      out.push(finding(name, T, `Rule "${r.name}" allows all inbound traffic from any source`, HIGH,
-        `Priority ${(r.properties || {}).priority}, all destination ports.`));
+      out.push(finding(name, T, `Rule "${r.name}" allows all inbound traffic from any source`, severity,
+        `${context(priority)} All destination ports.`));
       continue;
     }
     for (const [port, label] of Object.entries(MANAGEMENT_PORTS)) {
       if (specs.some(s => rangeCovers(s, Number(port)))) {
-        out.push(finding(name, T, `Rule "${r.name}" exposes ${label} (${port}) to any source`, HIGH,
-          `Priority ${(r.properties || {}).priority}, destination ports ${specs.join(', ')}.`));
+        out.push(finding(name, T, `Rule "${r.name}" exposes ${label} (${port}) to any source`, severity,
+          `${context(priority)} Destination ports ${specs.join(', ')}.`));
       }
     }
   }
