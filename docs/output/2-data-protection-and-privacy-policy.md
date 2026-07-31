@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | UNKNOWN |
 | **Approved** | Not yet approved |
-| **Generated** | 1 January 2026 |
+| **Generated** | 25 July 2026 |
 
 > **This document is not currently valid as audit evidence.** Held in the ISMS Library at 01-Policies/13 - Privacy Policy.docx, but no document register snapshot has been collected yet.
 
@@ -68,4 +68,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 1 January 2026 | IT Manager | Managing Director | Initial issue |
+| 1.0 | 25 July 2026 | IT Manager | Managing Director | Initial issue |

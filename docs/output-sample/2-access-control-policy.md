@@ -11,7 +11,7 @@
 | **Review cadence** | annual |
 | **Status** | UNSUPPORTED |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
-| **Generated** | 1 January 2026 |
+| **Generated** | 25 July 2026 |
 
 > **This document is not currently valid as audit evidence.** Approved and in date, but 1 claim(s) it makes are not currently backed by a completed review.
 
@@ -79,7 +79,7 @@ Access to data and functions is authorised, modified and removed based on roles 
 
 These are the recurring activities this document depends on. Each is tracked as an obligation with a named owner, and completion is recorded as dated evidence.
 
-- User access rights are to be formally reviewed on a quarterly basis. The most recent review is 112 days overdue; see the obligations register.  *(not currently evidenced)*
+- User access rights are to be formally reviewed on a quarterly basis. The most recent review is 106 days overdue; see the obligations register.  *(not currently evidenced)*
   - Owner: IT Operations · Approver: Information Security Manager · Cadence: quarterly
 - Administrative and privileged access is reviewed quarterly and granted on a least-privilege basis.
   - Owner: Information Security Manager · Approver: Managing Director · Cadence: quarterly
@@ -125,4 +125,4 @@ This document is reviewed at least annually, and additionally whenever a signifi
 
 | Version | Date | Author | Approver | Change |
 |---|---|---|---|---|
-| 1.0 | 1 January 2026 | Information Security Manager | Managing Director | Initial issue |
+| 1.0 | 25 July 2026 | Information Security Manager | Managing Director | Initial issue |

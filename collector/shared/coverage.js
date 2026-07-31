@@ -67,16 +67,17 @@ function assess(control, sources, completions, lastCollected, approvals, opts = 
   }
 
   const maxAgeDays = opts.maxAgeDays || 45;
+  const now = opts.now || Date.now();
   const freshCollectors = sources.collectors.filter(id => {
     const last = lastCollected[id];
     if (!last) return false;
-    return (Date.now() - Date.parse(last)) / 86400000 <= maxAgeDays;
+    return (now - Date.parse(last)) / 86400000 <= maxAgeDays;
   });
 
   const currentObligations = sources.obligations.filter(id => {
     const o = OBLIGATIONS[id];
     if (!o) return false;
-    const s = statusOf(o, completions[id]);
+    const s = statusOf(o, completions[id], now);
     return s === 'OK' || s === 'DUE_SOON';
   });
 
@@ -88,7 +89,7 @@ function assess(control, sources, completions, lastCollected, approvals, opts = 
     if (!d) return false;
     /* Referenced documents are approved in the controlled library, not here. */
     const registerEntry = d.source ? (opts.documentRegister || {})[d.source.path] : null;
-    return documentStatus(d, approvals[id], completions, registerEntry).status === 'CURRENT';
+    return documentStatus(d, approvals[id], completions, registerEntry, now).status === 'CURRENT';
   });
 
   const evidenced = freshCollectors.length > 0 || currentObligations.length > 0 || currentDocuments.length > 0;
@@ -177,7 +178,7 @@ function coverage(completions = {}, lastCollected = {}, approvals = {}, opts = {
   });
 
   return {
-    generatedAt: new Date().toISOString(),
+    generatedAt: new Date(opts.now || Date.now()).toISOString(),
     iso27001: {
       standard: iso27001.standard,
       annexA: { rows: annexRows, summary: summarise(annexRows) },

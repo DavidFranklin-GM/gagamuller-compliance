@@ -103,14 +103,14 @@ const inScopeCriteria = Object.values(CRITERIA).filter(c => CATEGORIES[c.categor
  * could first cover, given when collection actually started - not when the
  * documents were written.
  */
-function windowPlan(collectionStartedIso, months = 3) {
+function windowPlan(collectionStartedIso, months = 3, now = Date.now()) {
   if (!collectionStartedIso) {
     return { started: null, earliestTypeII: null, note: 'Automated collection has not started. No Type II window is open.' };
   }
   const start = new Date(collectionStartedIso);
   const end = new Date(start);
   end.setMonth(end.getMonth() + months);
-  const daysRemaining = Math.ceil((end - Date.now()) / 86400000);
+  const daysRemaining = Math.ceil((end - now) / 86400000);
   return {
     started: start.toISOString().slice(0, 10),
     windowMonths: months,

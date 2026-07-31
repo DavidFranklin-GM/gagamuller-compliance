@@ -423,11 +423,11 @@ const CADENCE_DAYS = { weekly: 7, monthly: 31, quarterly: 92, "semi-annual": 183
  * Returns null when nothing has ever been recorded, because "days overdue" is
  * not a meaningful quantity for a review that has no baseline.
  */
-function daysUntilDue(obligation, lastCompletedIso) {
+function daysUntilDue(obligation, lastCompletedIso, now = Date.now()) {
   if (!lastCompletedIso) return null;
   const period = CADENCE_DAYS[obligation.cadence] || 366;
   const due = Date.parse(lastCompletedIso) + period * 86400000;
-  return Math.round((due - Date.now()) / 86400000);
+  return Math.round((due - now) / 86400000);
 }
 
 /**
@@ -438,9 +438,9 @@ function daysUntilDue(obligation, lastCompletedIso) {
  * untrue and the fastest way to teach people that these emails mean nothing.
  * BASELINE says what is actually true: this needs doing once to start the cycle.
  */
-function statusOf(obligation, lastCompletedIso) {
+function statusOf(obligation, lastCompletedIso, now = Date.now()) {
   if (!lastCompletedIso) return "BASELINE";
-  const d = daysUntilDue(obligation, lastCompletedIso);
+  const d = daysUntilDue(obligation, lastCompletedIso, now);
   if (d < -(obligation.escalateAfterDays || 14)) return "ESCALATED";
   if (d < 0) return "OVERDUE";
   if (d <= (obligation.leadDays || 14)) return "DUE_SOON";
