@@ -13,6 +13,9 @@
 const { COLLECTORS } = require("../shared/controls");
 const { writeEvidence, writeFailure } = require("../shared/store");
 const graph = require("../shared/graph");
+const arm = require("../shared/arm");
+const signins = require("../shared/signins");
+const exposure = require("../shared/exposure");
 
 /* ---------- individual collectors ---------- */
 
@@ -197,13 +200,143 @@ async function secretExpiry() {
   };
 }
 
+/**
+ * Sign-in patterns over the period.
+ *
+ * The window overlaps the weekly cadence by a day. A missed run would otherwise
+ * leave a hole in the observation period that nothing would ever fill, and an
+ * overlap costs nothing because the artefact holds aggregates rather than
+ * records that could be double-counted.
+ *
+ * Identity Protection is collected separately and is allowed to be absent: it
+ * needs Entra ID P2 on the accounts involved, and a licensing gap must not cost
+ * the sign-in evidence, which needs only P1.
+ */
+async function signInRisk() {
+  const WINDOW_DAYS = 8;
+  const start = new Date(Date.now() - WINDOW_DAYS * 86400000).toISOString();
+  const end = new Date().toISOString();
+
+  const MAX = 25000;
+  const records = await graph.getAll(
+    `/auditLogs/signIns?$filter=createdDateTime ge ${start}&$top=1000`,
+    { max: MAX }
+  );
+  /* A cap that silently truncates would report a quiet week that never happened,
+     and the figures would drift further from reality as the tenant grows. If it
+     is ever hit, the record says so. */
+  const truncated = records.length >= MAX;
+  const { summary, detail } = signins.summarise(records, { start, end, days: WINDOW_DAYS });
+
+  /* Absent is recorded as absent, with the reason. Reporting "no risk
+     detections" when the tenant is not licensed to tell us would be a false
+     all-clear on the one control this collector exists to evidence. */
+  const optional = async (label, path) => {
+    try {
+      return { available: true, records: await graph.getAll(path, { max: 5000 }) };
+    } catch (e) {
+      return { available: false, reason: `${label}: ${e && e.message}`.slice(0, 300) };
+    }
+  };
+
+  const detections = await optional('riskDetections',
+    `/identityProtection/riskDetections?$filter=detectedDateTime ge ${start}&$top=500`);
+  const riskyUsers = await optional('riskyUsers',
+    `/identityProtection/riskyUsers?$filter=riskState eq 'atRisk'&$top=500`);
+
+  return {
+    payload: {
+      collectedAt: end,
+      window: { start, end, days: WINDOW_DAYS },
+      signIns: detail,
+      riskDetections: detections.available
+        ? detections.records.map(d => ({
+            detectedAt: d.detectedDateTime, type: d.riskEventType, level: d.riskLevel,
+            state: d.riskState, detail: d.riskDetail, upn: d.userPrincipalName,
+            ip: d.ipAddress, activity: d.activity
+          }))
+        : detections,
+      riskyUsers: riskyUsers.available
+        ? riskyUsers.records.map(u => ({
+            upn: u.userPrincipalName, level: u.riskLevel, state: u.riskState,
+            detail: u.riskDetail, lastUpdated: u.riskLastUpdatedDateTime
+          }))
+        : riskyUsers
+    },
+    summary: {
+      ...summary,
+      recordsTruncatedAtCap: truncated ? MAX : false,
+      riskDetections: detections.available ? detections.records.length : null,
+      riskyUsersAtRisk: riskyUsers.available ? riskyUsers.records.length : null,
+      identityProtectionAvailable: detections.available && riskyUsers.available
+    }
+  };
+}
+
+/**
+ * Azure resource inventory and public exposure.
+ *
+ * Reads the control plane only - Reader at subscription scope. Detail is
+ * fetched per resource TYPE rather than per resource, one call each, and only
+ * for types the inventory says exist. Fanning out across every resource would
+ * turn a 30-second collection into a rate-limited one for the same answer.
+ */
+async function azureResources() {
+  const sub = await arm.subscriptionId();
+  const resources = await arm.getAll(
+    `/subscriptions/${sub}/resources?api-version=2021-04-01&$top=1000`
+  );
+
+  const present = new Set(resources.map(r => String(r.type).toLowerCase()));
+  const has = t => present.has(t.toLowerCase());
+  const list = async (type, apiVersion) =>
+    has(type) ? arm.getAll(`/subscriptions/${sub}/providers/${type}?api-version=${apiVersion}`) : [];
+
+  const [storageAccounts, sites, vaults, sqlServers, nsgs] = await Promise.all([
+    list('Microsoft.Storage/storageAccounts', '2023-01-01'),
+    list('Microsoft.Web/sites', '2023-01-01'),
+    list('Microsoft.KeyVault/vaults', '2023-07-01'),
+    list('Microsoft.Sql/servers', '2021-11-01'),
+    list('Microsoft.Network/networkSecurityGroups', '2023-09-01')
+  ]);
+
+  /* minTlsVersion and ftpsState live on a sub-resource, so this is the one
+     place a per-resource call is unavoidable. A config that cannot be read is
+     left out of the map and reported as unknown rather than as compliant. */
+  const siteConfigs = {};
+  for (const s of sites.slice(0, 100)) {
+    try {
+      const c = await arm.getOne(`${s.id}/config/web?api-version=2023-01-01`);
+      if (c) siteConfigs[s.id] = c;
+    } catch { /* reported by the evaluator as not readable */ }
+  }
+
+  const { findings, counts } = exposure.evaluate({
+    storageAccounts, sites, siteConfigs, vaults, sqlServers, nsgs
+  });
+  const inventory = resources.map(r => ({
+    name: r.name,
+    type: r.type,
+    location: r.location,
+    resourceGroup: (String(r.id).match(/resourceGroups\/([^/]+)/i) || [])[1] || null,
+    kind: r.kind || null
+  }));
+
+  return {
+    payload: { collectedAt: new Date().toISOString(), subscriptionId: sub, inventory, exposure: findings },
+    summary: { ...exposure.inventorySummary(resources), exposure: counts }
+  };
+}
+
 const RUNNERS = {
   entraUsers,
   entraMfa,
   entraPrivilegedRoles,
   conditionalAccess,
   intuneCompliance,
-  secretExpiry
+  secretExpiry,
+  signInRisk,
+  azureResources
 };
 
 module.exports = async function (context, myTimer) {

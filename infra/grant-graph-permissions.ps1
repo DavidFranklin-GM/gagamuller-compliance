@@ -41,8 +41,15 @@ $permissions = @(
   @{ Name = 'Reports.Read.All';                         Why = 'authentication method registration report' }
   @{ Name = 'Application.Read.All';                     Why = 'app registration secret and certificate expiry' }
   @{ Name = 'ProfilePhoto.Read.All';                    Why = 'profile photos for the hub (migrated from managed functions)' }
+  @{ Name = 'IdentityRiskyUser.Read.All';               Why = 'users flagged at risk by Identity Protection' }
+  @{ Name = 'IdentityRiskEvent.Read.All';               Why = 'risk detections over the collection period' }
   @{ Name = 'Mail.Send';                                Why = 'obligation reminder emails (RESTRICT - see below)' }
 )
+
+# The two Identity Protection permissions need Entra ID P2 on the accounts being
+# reported on. Without it the endpoints return nothing and sign-in records carry
+# riskLevel "hidden" - which the collector records as hidden rather than as no
+# risk, because a zero there would read as an all-clear nobody had earned.
 
 Write-Host "Resolving managed identity for $FunctionAppName..." -ForegroundColor Cyan
 $principalId = az webapp identity show `
@@ -94,6 +101,28 @@ foreach ($p in $permissions) {
 
   Remove-Item $tmp -Force
   Write-Host "  granted: $($p.Name)  ($($p.Why))" -ForegroundColor Green
+}
+
+# Azure RBAC, not Graph: the resource inventory collector reads the control
+# plane. Reader is the whole grant - it cannot change anything, and it cannot
+# read a data plane, so no blob content, key vault secret or database row is
+# reachable with it.
+Write-Host ""
+Write-Host "Granting Reader on the subscription (resource inventory)..." -ForegroundColor Cyan
+$subId = az account show --query id -o tsv
+$scope = "/subscriptions/$subId"
+$hasReader = az role assignment list --assignee $principalId --scope $scope `
+  --query "[?roleDefinitionName=='Reader'] | length(@)" -o tsv
+
+if ($hasReader -eq '0') {
+  if ($WhatIfOnly) {
+    Write-Host "  would grant: Reader on $scope" -ForegroundColor Yellow
+  } else {
+    az role assignment create --assignee $principalId --role Reader --scope $scope | Out-Null
+    Write-Host "  granted: Reader on $scope" -ForegroundColor Green
+  }
+} else {
+  Write-Host "  already holds Reader on $scope" -ForegroundColor DarkGray
 }
 
 Write-Host ""

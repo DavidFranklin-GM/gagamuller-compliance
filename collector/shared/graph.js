@@ -17,6 +17,8 @@
  *   AuditLog.Read.All                     sign-in logs
  *   Reports.Read.All                      authentication method registration
  *   Application.Read.All                  app registration credential expiry
+ *   IdentityRiskyUser.Read.All            users flagged at risk (needs Entra ID P2)
+ *   IdentityRiskEvent.Read.All            risk detections (needs Entra ID P2)
  *
  * Every one is READ-ONLY. The collector cannot modify the tenant.
  */
