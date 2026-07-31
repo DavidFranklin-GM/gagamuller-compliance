@@ -10,6 +10,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { Pill, Message, Loading } from './Shared';
+import ControlDetail from './ControlDetail';
 
 const TABS = [
   { key: 'iso27001', label: 'ISO 27001' },
@@ -22,6 +23,8 @@ export default function Controls() {
   const [data, setData] = useState(null);
   const [err, setErr] = useState(null);
   const [filter, setFilter] = useState('all');
+  /* Opening a control is what makes attestation possible - see ControlDetail. */
+  const [openControl, setOpenControl] = useState(null);
 
   useEffect(() => {
     setData(null);
@@ -29,6 +32,10 @@ export default function Controls() {
   }, [fw]);
 
   if (err) return <Message>{err}</Message>;
+
+  if (openControl) {
+    return <ControlDetail framework={fw} controlId={openControl} onClose={() => setOpenControl(null)} />;
+  }
 
   const groups = data ? buildGroups(fw, data) : [];
   const visible = groups
@@ -94,7 +101,13 @@ export default function Controls() {
               <tbody>
                 {g.rows.map(r => (
                   <tr key={r.id}>
-                    <td className="mono">{r.ref}</td>
+                    <td className="mono">
+                      {/* The reference is the affordance: an assessor navigates
+                          by control id, so that is what opens the detail. */}
+                      <button type="button" className="cmp-link" onClick={() => setOpenControl(r.id)}>
+                        {r.ref}
+                      </button>
+                    </td>
                     <td className="strong">{r.title}</td>
                     <td><Pill status={r.status} /></td>
                     <td>{r.status === 'EXCLUDED' ? <em>{r.justification || 'No justification recorded.'}</em> : r.intent}</td>

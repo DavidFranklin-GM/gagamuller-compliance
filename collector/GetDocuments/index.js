@@ -84,7 +84,12 @@ module.exports = async function (context, req) {
       expired: counts.EXPIRED || 0,
       /* Approved and in date, but asserting something no longer true. The most
          dangerous state of the four, because it looks healthy in a file share. */
-      unsupported: counts.UNSUPPORTED || 0
+      unsupported: counts.UNSUPPORTED || 0,
+      /* Referenced in the controlled library, but no register snapshot has been
+         collected for it yet. Leaving it out made the totals stop adding up to
+         the document count: eighteen of thirty-two were simply absent from the
+         figures, which is worse than reporting an uncomfortable number. */
+      unknown: counts.UNKNOWN || 0
     },
     documents: items
   });

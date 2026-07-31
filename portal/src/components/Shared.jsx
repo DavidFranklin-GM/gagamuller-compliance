@@ -22,7 +22,12 @@ export const STATUS_PILL = {
   CURRENT: ['pill-ok', 'Current'],
   DRAFT: ['pill-baseline', 'Draft'],
   EXPIRED: ['pill-overdue', 'Expired'],
-  UNSUPPORTED: ['pill-due', 'Unsupported']
+  UNSUPPORTED: ['pill-due', 'Unsupported'],
+  /* A claim about our own knowledge, not about the document: it is
+     referenced in the controlled library but no register snapshot has been
+     collected for it yet. Rendering the raw word was the giveaway that the
+     UI had never been told this state exists. */
+  UNKNOWN: ['pill-baseline', 'Not yet collected']
 };
 
 export function Pill({ status }) {

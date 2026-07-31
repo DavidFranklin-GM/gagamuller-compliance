@@ -327,6 +327,26 @@
   color: var(--warn);
   border: 1px solid color-mix(in srgb, var(--warn) 32%, transparent);
 }
+.cmp-btn {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  margin-top: 4px;
+  border-radius: 7px;
+  color: inherit;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+}
+.cmp-btn:hover {
+  background: color-mix(in srgb, currentColor 20%, transparent);
+}
+.cmp-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .cmp-doc {
   display: grid;
   grid-template-columns: 280px 1fr;
@@ -566,6 +586,9 @@
 .w-int {
   width: 200px;
 }
+.w-read {
+  width: 96px;
+}
 .t-small {
   font-size: 12.5px;
 }
@@ -633,4 +656,90 @@ progress.cmp-bar::-webkit-progress-value {
 progress.cmp-bar::-moz-progress-bar {
   background: var(--p1);
   border-radius: 3px;
+}
+.cmp-link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--p3);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cmp-link:hover {
+  color: var(--wh);
+}
+.cmp-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.cmp-detail-head h2,
+.cmp-detail-head h3 {
+  margin: 0;
+}
+.cmp-detail h3 {
+  margin: 26px 0 10px;
+  font-size: 15px;
+}
+.cmp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 14px;
+  margin-bottom: 6px;
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 9px;
+}
+.cmp-row .sub {
+  font-size: 12.5px;
+  color: var(--s3);
+  margin: 2px 0 0;
+}
+.cmp-hash {
+  font-size: 11.5px;
+  color: var(--s3);
+}
+.cmp-artefact {
+  margin: 14px 0 4px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--bdr);
+  border-radius: 10px;
+}
+.cmp-pre {
+  margin: 10px 0 0;
+  padding: 12px;
+  max-height: 420px;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.cmp-textarea {
+  display: block;
+  width: 100%;
+  margin: 8px 0 10px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--wh);
+  background: var(--bg2);
+  border: 1px solid var(--bdm);
+  border-radius: 7px;
+  resize: vertical;
+}
+.cmp-textarea:focus {
+  outline: 2px solid var(--p1);
+  outline-offset: -1px;
+  border-color: transparent;
 }
