@@ -118,15 +118,59 @@ function keyVault(v) {
   return out;
 }
 
-function sqlServer(s) {
+/** The firewall rule Azure adds for "Allow Azure services", which is broader than it sounds. */
+const isAllowAllAzure = r => {
+  const p = r.properties || r;
+  return p.startIpAddress === '0.0.0.0' && p.endIpAddress === '0.0.0.0';
+};
+
+/** A rule spanning most of the address space, however it was written. */
+const isInternetWide = r => {
+  const p = r.properties || r;
+  if (p.startIpAddress !== '0.0.0.0') return false;
+  return p.endIpAddress === '255.255.255.255';
+};
+
+/**
+ * @param s              the Microsoft.Sql/servers resource
+ * @param firewallRules  its rules, or null when they were not read
+ *
+ * "Public network access enabled" on its own is close to useless as a finding:
+ * it is true of most Azure SQL servers, it stays true for months, and an alert
+ * that is always on gets filtered. What matters is who the firewall then lets
+ * in, so the rules decide the severity.
+ */
+function sqlServer(s, firewallRules) {
   const out = [];
   const p = s.properties || {};
   const name = s.name;
   const T = 'Microsoft.Sql/servers';
 
   if (p.publicNetworkAccess === 'Enabled') {
-    out.push(finding(name, T, 'Public network access enabled', HIGH,
-      'The server is reachable from outside the virtual network, subject to firewall rules.'));
+    if (!firewallRules) {
+      out.push(finding(name, T, 'Public network access enabled, firewall rules not readable', MEDIUM,
+        'The rules could not be read, so who can reach this server is unknown.'));
+    } else {
+      const wide = firewallRules.filter(isInternetWide);
+      const allAzure = firewallRules.filter(isAllowAllAzure);
+      const specific = firewallRules.filter(r => !isInternetWide(r) && !isAllowAllAzure(r));
+
+      if (wide.length) {
+        out.push(finding(name, T, 'Reachable from the entire internet', HIGH,
+          `Firewall rule "${wide[0].name}" spans 0.0.0.0 to 255.255.255.255.`));
+      }
+      if (allAzure.length) {
+        /* Reads like "our own Azure resources". It is every Azure subscription
+           in every tenant, including ones belonging to strangers. */
+        out.push(finding(name, T, 'Reachable from any Azure subscription in any tenant', HIGH,
+          `Firewall rule "${allAzure[0].name}" is the "Allow Azure services" entry (0.0.0.0/0.0.0.0), `
+          + 'which permits any Azure-hosted host, not only this tenant.'));
+      }
+      if (!wide.length && !allAzure.length && specific.length) {
+        out.push(finding(name, T, `Public network access enabled, ${specific.length} address rule(s)`, MEDIUM,
+          `Reachable from: ${specific.map(r => r.name).join(', ')}.`));
+      }
+    }
   }
   if (tlsBelow12(p.minimalTlsVersion)) {
     out.push(finding(name, T, `TLS below 1.2 permitted (${p.minimalTlsVersion})`, MEDIUM,
@@ -223,7 +267,7 @@ function evaluate(sets = {}) {
   for (const a of sets.storageAccounts || []) findings.push(...storageAccount(a));
   for (const s of sets.sites || []) findings.push(...webSite(s, (sets.siteConfigs || {})[s.id] || null));
   for (const v of sets.vaults || []) findings.push(...keyVault(v));
-  for (const s of sets.sqlServers || []) findings.push(...sqlServer(s));
+  for (const s of sets.sqlServers || []) findings.push(...sqlServer(s, (sets.sqlFirewallRules || {})[s.id] || null));
   for (const n of sets.nsgs || []) findings.push(...networkSecurityGroup(n));
 
   const bySeverity = findings.reduce((a, f) => ((a[f.severity] = (a[f.severity] || 0) + 1), a), {});

@@ -141,10 +141,49 @@ it('flags a key vault without purge protection', () => {
   assert.deepStrictEqual(issues(r), ['Purge protection not enabled']);
 });
 
-it('flags a SQL server open to the public network', () => {
-  const r = evaluate({ sqlServers: [{ name: 'sql-one', properties: {
-    publicNetworkAccess: 'Enabled', minimalTlsVersion: '1.2' } }] });
+const sql = (name, properties) => ({ id: `/subscriptions/s/rg/sql/${name}`, name, properties });
+const fw = (name, start, end) => ({ name, startIpAddress: start, endIpAddress: end });
+
+it('calls "Allow Azure services" what it is', () => {
+  /* 0.0.0.0/0.0.0.0 reads like "our own Azure resources" and means every Azure
+     subscription in every tenant, including strangers'. */
+  const s = sql('sql-one', { publicNetworkAccess: 'Enabled', minimalTlsVersion: '1.2' });
+  const r = evaluate({ sqlServers: [s], sqlFirewallRules: {
+    [s.id]: [fw('AllowAllWindowsAzureIps', '0.0.0.0', '0.0.0.0')] } });
   assert.strictEqual(r.counts.high, 1);
+  assert.ok(/any Azure subscription in any tenant/.test(r.findings[0].issue));
+});
+
+it('flags a firewall rule spanning the whole internet', () => {
+  const s = sql('sql-two', { publicNetworkAccess: 'Enabled' });
+  const r = evaluate({ sqlServers: [s], sqlFirewallRules: {
+    [s.id]: [fw('open', '0.0.0.0', '255.255.255.255')] } });
+  assert.strictEqual(r.counts.high, 1);
+  assert.ok(/entire internet/.test(r.findings[0].issue));
+});
+
+it('reports specific address rules as posture, not as a high finding', () => {
+  /* Always-on highs get filtered, and then the real one is missed too. */
+  const s = sql('sql-three', { publicNetworkAccess: 'Enabled' });
+  const r = evaluate({ sqlServers: [s], sqlFirewallRules: {
+    [s.id]: [fw('Office', '77.75.99.206', '77.75.99.206'), fw('Home', '51.187.111.57', '51.187.111.57')] } });
+  assert.strictEqual(r.counts.high, 0);
+  assert.strictEqual(r.counts.medium, 1);
+  assert.ok(/2 address rule\(s\)/.test(r.findings[0].issue));
+  assert.ok(/Office, Home/.test(r.findings[0].detail));
+});
+
+it('says so when the firewall rules could not be read', () => {
+  const s = sql('sql-four', { publicNetworkAccess: 'Enabled' });
+  const r = evaluate({ sqlServers: [s], sqlFirewallRules: {} });
+  assert.strictEqual(r.counts.medium, 1);
+  assert.ok(/not readable/.test(r.findings[0].issue));
+});
+
+it('reports nothing for a SQL server with public access disabled', () => {
+  const s = sql('sql-five', { publicNetworkAccess: 'Disabled', minimalTlsVersion: '1.2' });
+  const r = evaluate({ sqlServers: [s], sqlFirewallRules: { [s.id]: [] } });
+  assert.deepStrictEqual(r.findings, []);
 });
 
 it('counts distinct resources with findings, not findings', () => {

@@ -311,8 +311,19 @@ async function azureResources() {
     } catch { /* reported by the evaluator as not readable */ }
   }
 
+  /* The firewall decides what "public network access" actually means for a SQL
+     server, so the rules are read rather than assumed. Unreadable is reported
+     as unknown. */
+  const sqlFirewallRules = {};
+  for (const s of sqlServers.slice(0, 50)) {
+    try {
+      const r = await arm.getAll(`${s.id}/firewallRules?api-version=2021-11-01`);
+      sqlFirewallRules[s.id] = r.map(x => ({ name: x.name, ...(x.properties || {}) }));
+    } catch { /* reported by the evaluator as not readable */ }
+  }
+
   const { findings, counts } = exposure.evaluate({
-    storageAccounts, sites, siteConfigs, vaults, sqlServers, nsgs
+    storageAccounts, sites, siteConfigs, vaults, sqlServers, sqlFirewallRules, nsgs
   });
   const inventory = resources.map(r => ({
     name: r.name,
