@@ -52,10 +52,10 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g
  * Turn a claim into a sentence the document can honestly contain.
  * Returns { text, supported } so callers can mark unsupported ones.
  */
-function claimSentence(obligationId, completions) {
+function claimSentence(obligationId, completions, now) {
   const o = OBLIGATIONS[obligationId];
   if (!o) return null;
-  const status = statusOf(o, completions[obligationId]);
+  const status = statusOf(o, completions[obligationId], now);
   const supported = status === 'OK' || status === 'DUE_SOON';
 
   if (supported) {
@@ -66,7 +66,7 @@ function claimSentence(obligationId, completions) {
   const qualifier =
     status === 'BASELINE'
       ? 'This review has not yet been performed; the first is scheduled and tracked in the obligations register.'
-      : `The most recent review is ${Math.abs(daysUntilDue(o, completions[obligationId]) || 0)} days overdue; see the obligations register.`;
+      : `The most recent review is ${Math.abs(daysUntilDue(o, completions[obligationId], now) || 0)} days overdue; see the obligations register.`;
 
   /* Rewrite the assertion into a requirement. The substitutions below cover the
      common phrasings, but a claim that matches none of them must NOT fall
@@ -151,7 +151,8 @@ function renderDocument(doc, state) {
   const approval = approvals[doc.id];
   /* Referenced documents take their approval from the controlled library. */
   const registerEntry = doc.source ? documentRegister[doc.source.path] : null;
-  const st = documentStatus(doc, approval, completions, registerEntry);
+  const st = documentStatus(doc, approval, completions, registerEntry,
+    state.generatedAt ? Date.parse(state.generatedAt) : Date.now());
   /* From state, not the clock.
    *
    * The portal renders on demand, so "Generated <today>" is true and useful
@@ -161,7 +162,7 @@ function renderDocument(doc, state) {
    * generatedAt in lets the CLI hold it fixed while the API keeps live dates. */
   const today = state.generatedAt || new Date().toISOString();
 
-  const claims = (doc.claims || []).map(c => claimSentence(c, completions)).filter(Boolean);
+  const claims = (doc.claims || []).map(c => claimSentence(c, completions, Date.parse(today))).filter(Boolean);
   const unsupported = claims.filter(c => !c.supported);
   const statements = statementsFor(doc);
 
@@ -467,7 +468,8 @@ function isHeading(t, next) {
 
 function renderSoA(state) {
   const { completions = {}, approvals = {}, lastCollected = {}, documentRegister = {} } = state;
-  const cov = coverage(completions, lastCollected, approvals, { documentRegister });
+  const now = state.generatedAt ? Date.parse(state.generatedAt) : Date.now();
+  const cov = coverage(completions, lastCollected, approvals, { documentRegister, now });
   const rows = cov.iso27001.annexA.rows;
   const s = cov.iso27001.annexA.summary;
 
@@ -519,8 +521,11 @@ function renderSoA(state) {
 
 function renderReadiness(state) {
   const { completions = {}, approvals = {}, lastCollected = {}, documentRegister = {}, collectionStarted = null } = state;
-  const cov = coverage(completions, lastCollected, approvals, { documentRegister });
-  const plan = soc2.windowPlan(collectionStarted, 3);
+  /* Every figure below is computed from this, not from the clock, so a
+     committed artefact regenerates byte-identically on any later day. */
+  const now = state.generatedAt ? Date.parse(state.generatedAt) : Date.now();
+  const cov = coverage(completions, lastCollected, approvals, { documentRegister, now });
+  const plan = soc2.windowPlan(collectionStarted, 3, now);
 
   const L = [];
   L.push('# Certification Readiness Summary');

@@ -553,7 +553,7 @@ function approvalFromRegister(entry) {
  * @param {object} completionsById  obligation completions
  * @param {object} registerEntry    document register row - referenced documents
  */
-function documentStatus(doc, approval, completionsById = {}, registerEntry = null) {
+function documentStatus(doc, approval, completionsById = {}, registerEntry = null, now = Date.now()) {
   if (doc.source) {
     /* Referenced, but no register snapshot has been collected yet. Deliberately
        not DRAFT: the document may well be approved in SharePoint and we simply
@@ -594,7 +594,7 @@ function documentStatus(doc, approval, completionsById = {}, registerEntry = nul
   const lapsed = (doc.claims || []).filter(cid => {
     const o = OBLIGATIONS[cid];
     if (!o) return false;
-    const s = statusOf(o, completionsById[cid]);
+    const s = statusOf(o, completionsById[cid], now);
     return s !== 'OK' && s !== 'DUE_SOON';
   });
 

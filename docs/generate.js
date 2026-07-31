@@ -28,8 +28,16 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g
    inputs. Without this the documents carry today's date and differ from a fresh
    build on any later day - which passed CI on the day it was written and failed
    the next morning. The live API passes no generatedAt and still shows real
-   dates. Override with --generated-at when regenerating deliberately. */
-const FIXED_GENERATED_AT = '2026-01-01T00:00:00.000Z';
+   dates. Override with --generated-at when regenerating deliberately.
+
+   It must sit at or after the newest date in state.sample.json. The sample
+   describes a position at a moment, and generating it as at an earlier moment
+   reports reviews that had not yet been performed and a Type II window opening
+   in the future. That inconsistency stayed invisible for as long as the day
+   counts came from the real clock rather than from this date, so
+   test/determinism.js asserts the relationship instead of leaving it to be
+   rediscovered. */
+const FIXED_GENERATED_AT = '2026-07-25T00:00:00.000Z';
 
 function loadState(p, generatedAt) {
   const base = (p && fs.existsSync(p))
