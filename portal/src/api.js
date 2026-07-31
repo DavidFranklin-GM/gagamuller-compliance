@@ -51,5 +51,13 @@ export const api = {
   documents: () => get('documents'),
   document: id => get('documents', { id }),
   attest: payload => post('attestations', payload),
-  approveDocument: payload => post('documents/approve', payload)
+  approveDocument: payload => post('documents/approve', payload),
+
+  /* Control attestation and evidence inspection. Added with the attestation
+     view: coverage could say a control was evidenced, but nothing let a person
+     read the evidence and confirm it actually satisfies the control. */
+  controlEvidence: (framework, controlId) => get(`controls/${framework}/${encodeURIComponent(controlId)}`),
+  attestControl: payload => post('controls/attest', payload),
+  artefact: (path, sha256) => get('artefact', sha256 ? { path, sha256 } : { path }),
+  exportPack: params => get('export', params)
 };

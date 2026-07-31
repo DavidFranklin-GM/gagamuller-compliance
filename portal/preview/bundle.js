@@ -1329,7 +1329,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React3 = require_react(), Internals = {
+        var React2 = require_react(), Internals = {
           d: {
             f: noop,
             r: function() {
@@ -1347,7 +1347,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -2882,7 +2882,7 @@
           "number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React3.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React2.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -18514,14 +18514,14 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React3 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React2 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
         Symbol.for("react.scope");
         var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
         Symbol.for("react.legacy_hidden");
         Symbol.for("react.tracing_marker");
         var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
         Symbol.for("react.view_transition");
-        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
           pending: false,
           data: null,
           method: null,
@@ -21309,7 +21309,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React3.version;
+          var isomorphicReactPackageVersion = React2.version;
           if ("19.2.8" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.8\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -21449,12 +21449,281 @@
     }
   });
 
+  // node_modules/react/cjs/react-jsx-runtime.development.js
+  var require_react_jsx_runtime_development = __commonJS({
+    "node_modules/react/cjs/react-jsx-runtime.development.js"(exports) {
+      "use strict";
+      (function() {
+        function getComponentNameFromType(type) {
+          if (null == type) return null;
+          if ("function" === typeof type)
+            return type.$$typeof === REACT_CLIENT_REFERENCE ? null : type.displayName || type.name || null;
+          if ("string" === typeof type) return type;
+          switch (type) {
+            case REACT_FRAGMENT_TYPE:
+              return "Fragment";
+            case REACT_PROFILER_TYPE:
+              return "Profiler";
+            case REACT_STRICT_MODE_TYPE:
+              return "StrictMode";
+            case REACT_SUSPENSE_TYPE:
+              return "Suspense";
+            case REACT_SUSPENSE_LIST_TYPE:
+              return "SuspenseList";
+            case REACT_ACTIVITY_TYPE:
+              return "Activity";
+          }
+          if ("object" === typeof type)
+            switch ("number" === typeof type.tag && console.error(
+              "Received an unexpected object in getComponentNameFromType(). This is likely a bug in React. Please file an issue."
+            ), type.$$typeof) {
+              case REACT_PORTAL_TYPE:
+                return "Portal";
+              case REACT_CONTEXT_TYPE:
+                return type.displayName || "Context";
+              case REACT_CONSUMER_TYPE:
+                return (type._context.displayName || "Context") + ".Consumer";
+              case REACT_FORWARD_REF_TYPE:
+                var innerType = type.render;
+                type = type.displayName;
+                type || (type = innerType.displayName || innerType.name || "", type = "" !== type ? "ForwardRef(" + type + ")" : "ForwardRef");
+                return type;
+              case REACT_MEMO_TYPE:
+                return innerType = type.displayName || null, null !== innerType ? innerType : getComponentNameFromType(type.type) || "Memo";
+              case REACT_LAZY_TYPE:
+                innerType = type._payload;
+                type = type._init;
+                try {
+                  return getComponentNameFromType(type(innerType));
+                } catch (x) {
+                }
+            }
+          return null;
+        }
+        function testStringCoercion(value) {
+          return "" + value;
+        }
+        function checkKeyStringCoercion(value) {
+          try {
+            testStringCoercion(value);
+            var JSCompiler_inline_result = false;
+          } catch (e) {
+            JSCompiler_inline_result = true;
+          }
+          if (JSCompiler_inline_result) {
+            JSCompiler_inline_result = console;
+            var JSCompiler_temp_const = JSCompiler_inline_result.error;
+            var JSCompiler_inline_result$jscomp$0 = "function" === typeof Symbol && Symbol.toStringTag && value[Symbol.toStringTag] || value.constructor.name || "Object";
+            JSCompiler_temp_const.call(
+              JSCompiler_inline_result,
+              "The provided key is an unsupported type %s. This value must be coerced to a string before using it here.",
+              JSCompiler_inline_result$jscomp$0
+            );
+            return testStringCoercion(value);
+          }
+        }
+        function getTaskName(type) {
+          if (type === REACT_FRAGMENT_TYPE) return "<>";
+          if ("object" === typeof type && null !== type && type.$$typeof === REACT_LAZY_TYPE)
+            return "<...>";
+          try {
+            var name = getComponentNameFromType(type);
+            return name ? "<" + name + ">" : "<...>";
+          } catch (x) {
+            return "<...>";
+          }
+        }
+        function getOwner() {
+          var dispatcher = ReactSharedInternals.A;
+          return null === dispatcher ? null : dispatcher.getOwner();
+        }
+        function UnknownOwner() {
+          return Error("react-stack-top-frame");
+        }
+        function hasValidKey(config) {
+          if (hasOwnProperty.call(config, "key")) {
+            var getter = Object.getOwnPropertyDescriptor(config, "key").get;
+            if (getter && getter.isReactWarning) return false;
+          }
+          return void 0 !== config.key;
+        }
+        function defineKeyPropWarningGetter(props, displayName) {
+          function warnAboutAccessingKey() {
+            specialPropKeyWarningShown || (specialPropKeyWarningShown = true, console.error(
+              "%s: `key` is not a prop. Trying to access it will result in `undefined` being returned. If you need to access the same value within the child component, you should pass it as a different prop. (https://react.dev/link/special-props)",
+              displayName
+            ));
+          }
+          warnAboutAccessingKey.isReactWarning = true;
+          Object.defineProperty(props, "key", {
+            get: warnAboutAccessingKey,
+            configurable: true
+          });
+        }
+        function elementRefGetterWithDeprecationWarning() {
+          var componentName = getComponentNameFromType(this.type);
+          didWarnAboutElementRef[componentName] || (didWarnAboutElementRef[componentName] = true, console.error(
+            "Accessing element.ref was removed in React 19. ref is now a regular prop. It will be removed from the JSX Element type in a future release."
+          ));
+          componentName = this.props.ref;
+          return void 0 !== componentName ? componentName : null;
+        }
+        function ReactElement(type, key, props, owner, debugStack, debugTask) {
+          var refProp = props.ref;
+          type = {
+            $$typeof: REACT_ELEMENT_TYPE,
+            type,
+            key,
+            props,
+            _owner: owner
+          };
+          null !== (void 0 !== refProp ? refProp : null) ? Object.defineProperty(type, "ref", {
+            enumerable: false,
+            get: elementRefGetterWithDeprecationWarning
+          }) : Object.defineProperty(type, "ref", { enumerable: false, value: null });
+          type._store = {};
+          Object.defineProperty(type._store, "validated", {
+            configurable: false,
+            enumerable: false,
+            writable: true,
+            value: 0
+          });
+          Object.defineProperty(type, "_debugInfo", {
+            configurable: false,
+            enumerable: false,
+            writable: true,
+            value: null
+          });
+          Object.defineProperty(type, "_debugStack", {
+            configurable: false,
+            enumerable: false,
+            writable: true,
+            value: debugStack
+          });
+          Object.defineProperty(type, "_debugTask", {
+            configurable: false,
+            enumerable: false,
+            writable: true,
+            value: debugTask
+          });
+          Object.freeze && (Object.freeze(type.props), Object.freeze(type));
+          return type;
+        }
+        function jsxDEVImpl(type, config, maybeKey, isStaticChildren, debugStack, debugTask) {
+          var children = config.children;
+          if (void 0 !== children)
+            if (isStaticChildren)
+              if (isArrayImpl(children)) {
+                for (isStaticChildren = 0; isStaticChildren < children.length; isStaticChildren++)
+                  validateChildKeys(children[isStaticChildren]);
+                Object.freeze && Object.freeze(children);
+              } else
+                console.error(
+                  "React.jsx: Static children should always be an array. You are likely explicitly calling React.jsxs or React.jsxDEV. Use the Babel transform instead."
+                );
+            else validateChildKeys(children);
+          if (hasOwnProperty.call(config, "key")) {
+            children = getComponentNameFromType(type);
+            var keys = Object.keys(config).filter(function(k) {
+              return "key" !== k;
+            });
+            isStaticChildren = 0 < keys.length ? "{key: someKey, " + keys.join(": ..., ") + ": ...}" : "{key: someKey}";
+            didWarnAboutKeySpread[children + isStaticChildren] || (keys = 0 < keys.length ? "{" + keys.join(": ..., ") + ": ...}" : "{}", console.error(
+              'A props object containing a "key" prop is being spread into JSX:\n  let props = %s;\n  <%s {...props} />\nReact keys must be passed directly to JSX without using spread:\n  let props = %s;\n  <%s key={someKey} {...props} />',
+              isStaticChildren,
+              children,
+              keys,
+              children
+            ), didWarnAboutKeySpread[children + isStaticChildren] = true);
+          }
+          children = null;
+          void 0 !== maybeKey && (checkKeyStringCoercion(maybeKey), children = "" + maybeKey);
+          hasValidKey(config) && (checkKeyStringCoercion(config.key), children = "" + config.key);
+          if ("key" in config) {
+            maybeKey = {};
+            for (var propName in config)
+              "key" !== propName && (maybeKey[propName] = config[propName]);
+          } else maybeKey = config;
+          children && defineKeyPropWarningGetter(
+            maybeKey,
+            "function" === typeof type ? type.displayName || type.name || "Unknown" : type
+          );
+          return ReactElement(
+            type,
+            children,
+            maybeKey,
+            getOwner(),
+            debugStack,
+            debugTask
+          );
+        }
+        function validateChildKeys(node) {
+          isValidElement(node) ? node._store && (node._store.validated = 1) : "object" === typeof node && null !== node && node.$$typeof === REACT_LAZY_TYPE && ("fulfilled" === node._payload.status ? isValidElement(node._payload.value) && node._payload.value._store && (node._payload.value._store.validated = 1) : node._store && (node._store.validated = 1));
+        }
+        function isValidElement(object) {
+          return "object" === typeof object && null !== object && object.$$typeof === REACT_ELEMENT_TYPE;
+        }
+        var React2 = require_react(), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy"), REACT_ACTIVITY_TYPE = Symbol.for("react.activity"), REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), ReactSharedInternals = React2.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, hasOwnProperty = Object.prototype.hasOwnProperty, isArrayImpl = Array.isArray, createTask = console.createTask ? console.createTask : function() {
+          return null;
+        };
+        React2 = {
+          react_stack_bottom_frame: function(callStackForError) {
+            return callStackForError();
+          }
+        };
+        var specialPropKeyWarningShown;
+        var didWarnAboutElementRef = {};
+        var unknownOwnerDebugStack = React2.react_stack_bottom_frame.bind(
+          React2,
+          UnknownOwner
+        )();
+        var unknownOwnerDebugTask = createTask(getTaskName(UnknownOwner));
+        var didWarnAboutKeySpread = {};
+        exports.Fragment = REACT_FRAGMENT_TYPE;
+        exports.jsx = function(type, config, maybeKey) {
+          var trackActualOwner = 1e4 > ReactSharedInternals.recentlyCreatedOwnerStacks++;
+          return jsxDEVImpl(
+            type,
+            config,
+            maybeKey,
+            false,
+            trackActualOwner ? Error("react-stack-top-frame") : unknownOwnerDebugStack,
+            trackActualOwner ? createTask(getTaskName(type)) : unknownOwnerDebugTask
+          );
+        };
+        exports.jsxs = function(type, config, maybeKey) {
+          var trackActualOwner = 1e4 > ReactSharedInternals.recentlyCreatedOwnerStacks++;
+          return jsxDEVImpl(
+            type,
+            config,
+            maybeKey,
+            true,
+            trackActualOwner ? Error("react-stack-top-frame") : unknownOwnerDebugStack,
+            trackActualOwner ? createTask(getTaskName(type)) : unknownOwnerDebugTask
+          );
+        };
+      })();
+    }
+  });
+
+  // node_modules/react/jsx-runtime.js
+  var require_jsx_runtime = __commonJS({
+    "node_modules/react/jsx-runtime.js"(exports, module) {
+      "use strict";
+      if (false) {
+        module.exports = null;
+      } else {
+        module.exports = require_react_jsx_runtime_development();
+      }
+    }
+  });
+
   // preview/entry.jsx
-  var import_react7 = __toESM(require_react(), 1);
+  var import_react8 = __toESM(require_react(), 1);
   var import_client = __toESM(require_client(), 1);
 
   // src/Compliance.jsx
-  var import_react6 = __toESM(require_react(), 1);
+  var import_react7 = __toESM(require_react(), 1);
 
   // src/components/Dashboard.jsx
   var import_react = __toESM(require_react(), 1);
@@ -21499,10 +21768,18 @@
     documents: () => get("documents"),
     document: (id) => get("documents", { id }),
     attest: (payload) => post("attestations", payload),
-    approveDocument: (payload) => post("documents/approve", payload)
+    approveDocument: (payload) => post("documents/approve", payload),
+    /* Control attestation and evidence inspection. Added with the attestation
+       view: coverage could say a control was evidenced, but nothing let a person
+       read the evidence and confirm it actually satisfies the control. */
+    controlEvidence: (framework, controlId) => get(`controls/${framework}/${encodeURIComponent(controlId)}`),
+    attestControl: (payload) => post("controls/attest", payload),
+    artefact: (path, sha256) => get("artefact", sha256 ? { path, sha256 } : { path }),
+    exportPack: (params) => get("export", params)
   };
 
   // src/components/Shared.jsx
+  var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
   var STATUS_PILL = {
     OK: ["pill-ok", "Current"],
     BASELINE: ["pill-baseline", "Baseline needed"],
@@ -21516,20 +21793,36 @@
     CURRENT: ["pill-ok", "Current"],
     DRAFT: ["pill-baseline", "Draft"],
     EXPIRED: ["pill-overdue", "Expired"],
-    UNSUPPORTED: ["pill-due", "Unsupported"]
+    UNSUPPORTED: ["pill-due", "Unsupported"],
+    /* A claim about our own knowledge, not about the document: it is
+       referenced in the controlled library but no register snapshot has been
+       collected for it yet. Rendering the raw word was the giveaway that the
+       UI had never been told this state exists. */
+    UNKNOWN: ["pill-baseline", "Not yet collected"]
   };
   function Pill({ status }) {
     const [cls, label] = STATUS_PILL[status] || ["pill-baseline", status];
-    return /* @__PURE__ */ React.createElement("span", { className: `pill ${cls}` }, label);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `pill ${cls}`, children: label });
   }
   function Stat({ label, value, suffix, note, percent }) {
-    return /* @__PURE__ */ React.createElement("div", { className: "cmp-card" }, /* @__PURE__ */ React.createElement("h3", null, label), /* @__PURE__ */ React.createElement("div", { className: "cmp-stat" }, value, suffix ? /* @__PURE__ */ React.createElement("small", null, suffix) : null), percent !== void 0 && /* @__PURE__ */ React.createElement("progress", { className: "cmp-bar", max: "100", value: Math.max(0, Math.min(100, percent)) }), note ? /* @__PURE__ */ React.createElement("p", { className: "note" }, note) : null);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "cmp-card", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: label }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "cmp-stat", children: [
+        value,
+        suffix ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: suffix }) : null
+      ] }),
+      percent !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("progress", { className: "cmp-bar", max: "100", value: Math.max(0, Math.min(100, percent)) }),
+      note ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "note", children: note }) : null
+    ] });
   }
   function Message({ kind = "error", children }) {
-    return /* @__PURE__ */ React.createElement("div", { className: `cmp-msg cmp-msg-${kind}` }, children);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `cmp-msg cmp-msg-${kind}`, children });
   }
   function Loading({ what = "Loading" }) {
-    return /* @__PURE__ */ React.createElement("div", { className: "cmp-loading" }, what, "\u2026");
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "cmp-loading", children: [
+      what,
+      "\u2026"
+    ] });
   }
   function inline(text, keyPrefix) {
     const parts = [];
@@ -21538,10 +21831,10 @@
     while (m = re.exec(text)) {
       if (m.index > last) parts.push(text.slice(last, m.index));
       const t = m[0];
-      if (t.startsWith("**")) parts.push(/* @__PURE__ */ React.createElement("strong", { key: `${keyPrefix}b${i++}` }, t.slice(2, -2)));
-      else if (t.startsWith("_")) parts.push(/* @__PURE__ */ React.createElement("em", { key: `${keyPrefix}i${i++}` }, t.slice(1, -1)));
-      else if (t.startsWith("<")) parts.push(/* @__PURE__ */ React.createElement("br", { key: `${keyPrefix}r${i++}` }));
-      else parts.push(/* @__PURE__ */ React.createElement("code", { key: `${keyPrefix}c${i++}` }, t.slice(1, -1)));
+      if (t.startsWith("**")) parts.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: t.slice(2, -2) }, `${keyPrefix}b${i++}`));
+      else if (t.startsWith("_")) parts.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("em", { children: t.slice(1, -1) }, `${keyPrefix}i${i++}`));
+      else if (t.startsWith("<")) parts.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}, `${keyPrefix}r${i++}`));
+      else parts.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("code", { children: t.slice(1, -1) }, `${keyPrefix}c${i++}`));
       last = m.index + t.length;
     }
     if (last < text.length) parts.push(text.slice(last));
@@ -21564,7 +21857,7 @@
         const level = Math.min((line.match(/^#+/) || ["#"])[0].length, 4);
         const text2 = line.replace(/^#+\s*/, "");
         const H = ["h1", "h2", "h3", "h4"][level - 1];
-        out.push(/* @__PURE__ */ React.createElement(H, { key: key++ }, inline(text2, key)));
+        out.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(H, { children: inline(text2, key) }, key++));
         i++;
         continue;
       }
@@ -21574,7 +21867,7 @@
           buf2.push(lines[i].slice(2));
           i++;
         }
-        out.push(/* @__PURE__ */ React.createElement("blockquote", { key: key++ }, inline(buf2.join(" "), key)));
+        out.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("blockquote", { children: inline(buf2.join(" "), key) }, key++));
         continue;
       }
       if (line.trimStart().startsWith("- ")) {
@@ -21587,7 +21880,10 @@
           i++;
         }
         out.push(
-          /* @__PURE__ */ React.createElement("ul", { key: key++ }, items.map((it, n) => /* @__PURE__ */ React.createElement("li", { key: n }, inline(it.text, `l${n}`), it.sub.length > 0 && /* @__PURE__ */ React.createElement("ul", null, it.sub.map((s, k) => /* @__PURE__ */ React.createElement("li", { key: k }, inline(s, `s${n}${k}`)))))))
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: items.map((it, n) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", { children: [
+            inline(it.text, `l${n}`),
+            it.sub.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: it.sub.map((s, k) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: inline(s, `s${n}${k}`) }, k)) })
+          ] }, n)) }, key++)
         );
         continue;
       }
@@ -21602,7 +21898,10 @@
         const head = cells(body[0]);
         const hasHead = head.some((h) => h.length > 0);
         out.push(
-          /* @__PURE__ */ React.createElement("table", { key: key++ }, hasHead && /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, head.map((h, n) => /* @__PURE__ */ React.createElement("th", { key: n }, inline(h, `h${n}`))))), /* @__PURE__ */ React.createElement("tbody", null, body.slice(hasHead ? 1 : 0).map((r, n) => /* @__PURE__ */ React.createElement("tr", { key: n }, cells(r).map((c, k) => /* @__PURE__ */ React.createElement("td", { key: k }, inline(c, `d${n}${k}`)))))))
+          /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", { children: [
+            hasHead && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: head.map((h, n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: inline(h, `h${n}`) }, n)) }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", { children: body.slice(hasHead ? 1 : 0).map((r, n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: cells(r).map((c, k) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: inline(c, `d${n}${k}`) }, k)) }, n)) })
+          ] }, key++)
         );
         continue;
       }
@@ -21616,12 +21915,13 @@
         i++;
       }
       const clean = buf.join(" ").replace(/<\/?span[^>]*>/g, "");
-      out.push(/* @__PURE__ */ React.createElement("p", { key: key++ }, inline(clean, key)));
+      out.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: inline(clean, key) }, key++));
     }
-    return /* @__PURE__ */ React.createElement("div", { className: "cmp-md" }, out);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "cmp-md", children: out });
   }
 
   // src/components/Dashboard.jsx
+  var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
   function Dashboard({ onNavigate }) {
     const [cov, setCov] = (0, import_react.useState)(null);
     const [obl, setObl] = (0, import_react.useState)(null);
@@ -21634,49 +21934,96 @@
         setDocs(d);
       }).catch((e) => setErr(e.message));
     }, []);
-    if (err) return /* @__PURE__ */ React.createElement(Message, null, err);
-    if (!cov || !obl || !docs) return /* @__PURE__ */ React.createElement(Loading, { what: "Loading readiness position" });
+    if (err) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Message, { children: err });
+    if (!cov || !obl || !docs) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Loading, { what: "Loading readiness position" });
     const w = cov.observationWindow;
     const unsupported = obl.unsupportedClaims.length;
     const needsAction = obl.totals.escalated + obl.totals.overdue + obl.totals.dueSoon + obl.totals.baseline;
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, unsupported > 0 && /* @__PURE__ */ React.createElement(Message, { kind: "warn" }, /* @__PURE__ */ React.createElement("strong", null, unsupported, " document claim", unsupported === 1 ? "" : "s", " not currently backed by a completed review."), " ", "Until these are cleared, the generated documents state them as scheduled commitments rather than facts. That is the honest position \u2014 but an assessor sampling those controls today would find nothing to sample.", " ", /* @__PURE__ */ React.createElement("a", { href: "#obligations", onClick: (e) => {
-      e.preventDefault();
-      onNavigate("obligations");
-    } }, "Review the obligations"), "."), /* @__PURE__ */ React.createElement("div", { className: "cmp-grid" }, /* @__PURE__ */ React.createElement(
-      Stat,
-      {
-        label: "Unsupported claims",
-        value: unsupported,
-        note: unsupported === 0 ? "Every claim the document set makes is currently evidenced." : "Target is zero before internal audit."
-      }
-    ), /* @__PURE__ */ React.createElement(
-      Stat,
-      {
-        label: "SOC 2 window",
-        value: w.started ? w.complete ? "Complete" : w.daysRemaining : "\u2014",
-        suffix: w.started && !w.complete ? "days left" : "",
-        note: w.note
-      }
-    ), /* @__PURE__ */ React.createElement(
-      Stat,
-      {
-        label: "Obligations needing action",
-        value: needsAction,
-        suffix: `of ${obl.totals.tracked}`,
-        note: `${obl.totals.escalated} escalated \xB7 ${obl.totals.overdue} overdue \xB7 ${obl.totals.dueSoon} due soon \xB7 ${obl.totals.baseline} baseline`
-      }
-    ), /* @__PURE__ */ React.createElement(
-      Stat,
-      {
-        label: "Documents current",
-        value: docs.totals.current,
-        suffix: `of ${docs.totals.documents}`,
-        note: `${docs.totals.draft} draft \xB7 ${docs.totals.expired} expired \xB7 ${docs.totals.unsupported} unsupported`
-      }
-    )), /* @__PURE__ */ React.createElement("h2", { className: "cmp-h2" }, "Control coverage"), /* @__PURE__ */ React.createElement("div", { className: "cmp-grid" }, /* @__PURE__ */ React.createElement(Framework, { name: "ISO 27001 Annex A", s: cov.summary.iso27001AnnexA }), /* @__PURE__ */ React.createElement(Framework, { name: "ISO 27001 clauses 4\u201310", s: cov.summary.iso27001Clauses }), /* @__PURE__ */ React.createElement(Framework, { name: "ISO 9001:2015", s: cov.summary.iso9001 }), /* @__PURE__ */ React.createElement(Framework, { name: "SOC 2", s: cov.summary.soc2 })), /* @__PURE__ */ React.createElement(Message, { kind: "ok" }, "These percentages count only controls whose evidence is ", /* @__PURE__ */ React.createElement("strong", null, "current"), " \u2014 a collector that has run recently, a review completed within its cadence, or an approved and in-date document. Controls that are merely mapped are excluded. That makes the number lower than most tools report, and a far better estimate of what would survive sampling."), obl.unsupportedClaims.length > 0 && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h2", { className: "cmp-h2-spaced" }, "Claims currently unsupported"), /* @__PURE__ */ React.createElement("div", { className: "cmp-tablewrap" }, /* @__PURE__ */ React.createElement("table", { className: "cmp-table" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", null, "Status"), /* @__PURE__ */ React.createElement("th", null, "Claim"), /* @__PURE__ */ React.createElement("th", null, "Owner"))), /* @__PURE__ */ React.createElement("tbody", null, obl.unsupportedClaims.map((c) => /* @__PURE__ */ React.createElement("tr", { key: c.obligation }, /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(Pill, { status: c.status })), /* @__PURE__ */ React.createElement("td", { className: "strong" }, c.claim), /* @__PURE__ */ React.createElement("td", { className: "mono" }, c.owner))))))));
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+      unsupported > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Message, { kind: "warn", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("strong", { children: [
+          unsupported,
+          " document claim",
+          unsupported === 1 ? "" : "s",
+          " not currently backed by a completed review."
+        ] }),
+        " ",
+        "Until these are cleared, the generated documents state them as scheduled commitments rather than facts. That is the honest position \u2014 but an assessor sampling those controls today would find nothing to sample.",
+        " ",
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("a", { href: "#obligations", onClick: (e) => {
+          e.preventDefault();
+          onNavigate("obligations");
+        }, children: "Review the obligations" }),
+        "."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cmp-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Stat,
+          {
+            label: "Unsupported claims",
+            value: unsupported,
+            note: unsupported === 0 ? "Every claim the document set makes is currently evidenced." : "Target is zero before internal audit."
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Stat,
+          {
+            label: "SOC 2 window",
+            value: w.started ? w.complete ? "Complete" : w.daysRemaining : "\u2014",
+            suffix: w.started && !w.complete ? "days left" : "",
+            note: w.note
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Stat,
+          {
+            label: "Obligations needing action",
+            value: needsAction,
+            suffix: `of ${obl.totals.tracked}`,
+            note: `${obl.totals.escalated} escalated \xB7 ${obl.totals.overdue} overdue \xB7 ${obl.totals.dueSoon} due soon \xB7 ${obl.totals.baseline} baseline`
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Stat,
+          {
+            label: "Documents current",
+            value: docs.totals.current,
+            suffix: `of ${docs.totals.documents}`,
+            note: `${docs.totals.draft} draft \xB7 ${docs.totals.expired} expired \xB7 ${docs.totals.unsupported} unsupported`
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "cmp-h2", children: "Control coverage" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cmp-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Framework, { name: "ISO 27001 Annex A", s: cov.summary.iso27001AnnexA }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Framework, { name: "ISO 27001 clauses 4\u201310", s: cov.summary.iso27001Clauses }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Framework, { name: "ISO 9001:2015", s: cov.summary.iso9001 }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Framework, { name: "SOC 2", s: cov.summary.soc2 })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Message, { kind: "ok", children: [
+        "These percentages count only controls whose evidence is ",
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: "current" }),
+        " \u2014 a collector that has run recently, a review completed within its cadence, or an approved and in-date document. Controls that are merely mapped are excluded. That makes the number lower than most tools report, and a far better estimate of what would survive sampling."
+      ] }),
+      obl.unsupportedClaims.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { className: "cmp-h2-spaced", children: "Claims currently unsupported" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "cmp-tablewrap", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("table", { className: "cmp-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Status" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Claim" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("th", { children: "Owner" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("tbody", { children: obl.unsupportedClaims.map((c) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Pill, { status: c.status }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { className: "strong", children: c.claim }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("td", { className: "mono", children: c.owner })
+          ] }, c.obligation)) })
+        ] }) })
+      ] })
+    ] });
   }
   function Framework({ name, s }) {
-    return /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
       Stat,
       {
         label: name,
@@ -21689,6 +22036,7 @@
 
   // src/components/Obligations.jsx
   var import_react2 = __toESM(require_react(), 1);
+  var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
   function Obligations() {
     const [data, setData] = (0, import_react2.useState)(null);
     const [err, setErr] = (0, import_react2.useState)(null);
@@ -21697,12 +22045,51 @@
     (0, import_react2.useEffect)(() => {
       load();
     }, []);
-    if (err) return /* @__PURE__ */ React.createElement(Message, null, err);
-    if (!data) return /* @__PURE__ */ React.createElement(Loading, { what: "Loading obligations" });
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "sub cmp-sub-tight" }, data.totals.tracked, " obligations tracked. Reminders are issued automatically to the named owner before each is due, and again if it slips."), data.obligations.map((o) => /* @__PURE__ */ React.createElement("article", { className: "cmp-oblig", key: o.id }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h3", null, o.title), /* @__PURE__ */ React.createElement("div", { className: "meta" }, o.cadence, " \xB7 Owner: ", o.owner, " \xB7 Approver: ", o.approver, o.lastCompleted ? ` \xB7 Last completed ${new Date(o.lastCompleted.completedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} by ${o.lastCompleted.attestedBy}` : " \xB7 Never completed")), /* @__PURE__ */ React.createElement(Pill, { status: o.status })), /* @__PURE__ */ React.createElement("div", { className: `cmp-claim${o.status === "OK" || o.status === "DUE_SOON" ? "" : " unsupported"}` }, /* @__PURE__ */ React.createElement("strong", null, "The management system states:"), " \u201C", o.documentClaim, "\u201D", o.status !== "OK" && o.status !== "DUE_SOON" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("br", null), /* @__PURE__ */ React.createElement("span", { className: "t-dim" }, "Not currently evidenced, so the generated documents state this as a scheduled commitment rather than a fact."))), /* @__PURE__ */ React.createElement("p", { className: "t-body" }, o.whatIsRequired), /* @__PURE__ */ React.createElement("strong", { className: "t-label" }, "Evidence to retain"), /* @__PURE__ */ React.createElement("ul", null, o.evidenceRequired.map((e, i) => /* @__PURE__ */ React.createElement("li", { key: i }, e))), o.supportedBy.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "t-note" }, "Automated evidence available to start from: ", /* @__PURE__ */ React.createElement("strong", null, o.supportedBy.join(", "))), openId === o.id ? /* @__PURE__ */ React.createElement(AttestForm, { obligation: o, onDone: () => {
-      setOpenId(null);
-      load();
-    }, onCancel: () => setOpenId(null) }) : /* @__PURE__ */ React.createElement("div", { className: "cmp-mt-sm" }, /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => setOpenId(o.id) }, "Record completion")))));
+    if (err) return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Message, { children: err });
+    if (!data) return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Loading, { what: "Loading obligations" });
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "sub cmp-sub-tight", children: [
+        data.totals.tracked,
+        " obligations tracked. Reminders are issued automatically to the named owner before each is due, and again if it slips."
+      ] }),
+      data.obligations.map((o) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("article", { className: "cmp-oblig", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("header", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: o.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "meta", children: [
+              o.cadence,
+              " \xB7 Owner: ",
+              o.owner,
+              " \xB7 Approver: ",
+              o.approver,
+              o.lastCompleted ? ` \xB7 Last completed ${new Date(o.lastCompleted.completedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} by ${o.lastCompleted.attestedBy}` : " \xB7 Never completed"
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Pill, { status: o.status })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `cmp-claim${o.status === "OK" || o.status === "DUE_SOON" ? "" : " unsupported"}`, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: "The management system states:" }),
+          " \u201C",
+          o.documentClaim,
+          "\u201D",
+          o.status !== "OK" && o.status !== "DUE_SOON" && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("br", {}),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "t-dim", children: "Not currently evidenced, so the generated documents state this as a scheduled commitment rather than a fact." })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "t-body", children: o.whatIsRequired }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { className: "t-label", children: "Evidence to retain" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("ul", { children: o.evidenceRequired.map((e, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("li", { children: e }, i)) }),
+        o.supportedBy.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("p", { className: "t-note", children: [
+          "Automated evidence available to start from: ",
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("strong", { children: o.supportedBy.join(", ") })
+        ] }),
+        openId === o.id ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(AttestForm, { obligation: o, onDone: () => {
+          setOpenId(null);
+          load();
+        }, onCancel: () => setOpenId(null) }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "cmp-mt-sm", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn", onClick: () => setOpenId(o.id), children: "Record completion" }) })
+      ] }, o.id))
+    ] });
   }
   function AttestForm({ obligation, onDone, onCancel }) {
     const [notes, setNotes] = (0, import_react2.useState)("");
@@ -21735,89 +22122,339 @@
       }
     };
     if (ok) {
-      return /* @__PURE__ */ React.createElement(Message, { kind: "ok" }, "Recorded. Evidence written to ", /* @__PURE__ */ React.createElement("code", null, ok.artefactPath), " with SHA-256 ", /* @__PURE__ */ React.createElement("code", null, ok.sha256.slice(0, 16), "\u2026"), ". Next due approximately ", new Date(ok.nextDueApproximately).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), ".");
+      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(Message, { kind: "ok", children: [
+        "Recorded. Evidence written to ",
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("code", { children: ok.artefactPath }),
+        " with SHA-256 ",
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("code", { children: [
+          ok.sha256.slice(0, 16),
+          "\u2026"
+        ] }),
+        ". Next due approximately ",
+        new Date(ok.nextDueApproximately).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }),
+        "."
+      ] });
     }
-    return /* @__PURE__ */ React.createElement("form", { className: "cmp-form", onSubmit: submit }, err && /* @__PURE__ */ React.createElement(Message, null, err), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { htmlFor: `n-${obligation.id}` }, "What did you review, and what did you find?"), /* @__PURE__ */ React.createElement(
-      "textarea",
-      {
-        id: `n-${obligation.id}`,
-        value: notes,
-        onChange: (e) => setNotes(e.target.value),
-        placeholder: "e.g. Reviewed all 62 enabled accounts against the current staff list. Three leavers still enabled \u2014 disabled and confirmed. Two contractors re-scoped to read-only.",
-        required: true
-      }
-    ), /* @__PURE__ */ React.createElement("p", { className: "hint" }, "This becomes the audit record. An assessor reads it to judge whether the review was real, so specifics matter more than length.")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { htmlFor: `r-${obligation.id}` }, "Evidence references \u2014 one per line"), /* @__PURE__ */ React.createElement(
-      "textarea",
-      {
-        id: `r-${obligation.id}`,
-        value: refs,
-        onChange: (e) => setRefs(e.target.value),
-        placeholder: obligation.evidenceRequired.join("\n"),
-        required: true
-      }
-    ), /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Where the evidence lives: a file path, ticket, meeting record or collected artefact.")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { htmlFor: `p-${obligation.id}` }, "Period covered (optional)"), /* @__PURE__ */ React.createElement("input", { id: `p-${obligation.id}`, value: period, onChange: (e) => setPeriod(e.target.value), placeholder: "e.g. Q2 2026" })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { htmlFor: `a-${obligation.id}` }, "Approved by (optional)"), /* @__PURE__ */ React.createElement(
-      "input",
-      {
-        id: `a-${obligation.id}`,
-        value: approvedBy,
-        onChange: (e) => setApprovedBy(e.target.value),
-        placeholder: obligation.approver
-      }
-    ), /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Your own name is taken from your sign-in and cannot be edited. This field records who approved the outcome, where that is a different person.")), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { htmlFor: `e-${obligation.id}` }, "Exceptions raised (optional, one per line)"), /* @__PURE__ */ React.createElement("textarea", { id: `e-${obligation.id}`, value: exceptions, onChange: (e) => setExceptions(e.target.value) })), /* @__PURE__ */ React.createElement("div", { className: "cmp-row" }, /* @__PURE__ */ React.createElement("button", { className: "btn", type: "submit", disabled: busy }, busy ? "Recording\u2026" : "Record completion"), /* @__PURE__ */ React.createElement("button", { className: "btn btn-ghost", type: "button", onClick: onCancel, disabled: busy }, "Cancel")));
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("form", { className: "cmp-form", onSubmit: submit, children: [
+      err && /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Message, { children: err }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: `n-${obligation.id}`, children: "What did you review, and what did you find?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          "textarea",
+          {
+            id: `n-${obligation.id}`,
+            value: notes,
+            onChange: (e) => setNotes(e.target.value),
+            placeholder: "e.g. Reviewed all 62 enabled accounts against the current staff list. Three leavers still enabled \u2014 disabled and confirmed. Two contractors re-scoped to read-only.",
+            required: true
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "hint", children: "This becomes the audit record. An assessor reads it to judge whether the review was real, so specifics matter more than length." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: `r-${obligation.id}`, children: "Evidence references \u2014 one per line" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          "textarea",
+          {
+            id: `r-${obligation.id}`,
+            value: refs,
+            onChange: (e) => setRefs(e.target.value),
+            placeholder: obligation.evidenceRequired.join("\n"),
+            required: true
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "hint", children: "Where the evidence lives: a file path, ticket, meeting record or collected artefact." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: `p-${obligation.id}`, children: "Period covered (optional)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("input", { id: `p-${obligation.id}`, value: period, onChange: (e) => setPeriod(e.target.value), placeholder: "e.g. Q2 2026" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: `a-${obligation.id}`, children: "Approved by (optional)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+          "input",
+          {
+            id: `a-${obligation.id}`,
+            value: approvedBy,
+            onChange: (e) => setApprovedBy(e.target.value),
+            placeholder: obligation.approver
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "hint", children: "Your own name is taken from your sign-in and cannot be edited. This field records who approved the outcome, where that is a different person." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("label", { htmlFor: `e-${obligation.id}`, children: "Exceptions raised (optional, one per line)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("textarea", { id: `e-${obligation.id}`, value: exceptions, onChange: (e) => setExceptions(e.target.value) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "cmp-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn", type: "submit", disabled: busy, children: busy ? "Recording\u2026" : "Record completion" }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn btn-ghost", type: "button", onClick: onCancel, disabled: busy, children: "Cancel" })
+      ] })
+    ] });
   }
 
   // src/components/Controls.jsx
+  var import_react4 = __toESM(require_react(), 1);
+
+  // src/components/ControlDetail.jsx
   var import_react3 = __toESM(require_react(), 1);
+  var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
+  var ATTEST_PILL = {
+    CURRENT: "OK",
+    DUE_SOON: "DUE_SOON",
+    EXPIRED: "OVERDUE",
+    NONE: "BASELINE"
+  };
+  function ControlDetail({ framework, controlId, onClose }) {
+    const [data, setData] = (0, import_react3.useState)(null);
+    const [err, setErr] = (0, import_react3.useState)(null);
+    const [note, setNote] = (0, import_react3.useState)("");
+    const [saving, setSaving] = (0, import_react3.useState)(false);
+    const [artefact, setArtefact] = (0, import_react3.useState)(null);
+    const [loadingArtefact, setLoadingArtefact] = (0, import_react3.useState)(null);
+    const load = () => {
+      setData(null);
+      setErr(null);
+      api.controlEvidence(framework, controlId).then(setData).catch((e) => setErr(e.message));
+    };
+    (0, import_react3.useEffect)(load, [framework, controlId]);
+    async function openArtefact(a) {
+      setLoadingArtefact(a.path);
+      try {
+        setArtefact(await api.artefact(a.path, a.sha256));
+      } catch (e) {
+        setErr(e.message);
+      } finally {
+        setLoadingArtefact(null);
+      }
+    }
+    async function attest() {
+      setSaving(true);
+      setErr(null);
+      try {
+        await api.attestControl({
+          framework,
+          controlId,
+          note,
+          evidence: (data.artefacts || []).map((a) => ({ path: a.path, sha256: a.sha256 }))
+        });
+        setNote("");
+        load();
+      } catch (e) {
+        setErr(e.message);
+      } finally {
+        setSaving(false);
+      }
+    }
+    if (err && !data) return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Message, { children: err });
+    if (!data) return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Loading, {});
+    const att = data.attestation || {};
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-detail", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-detail-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: controlId }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "cmp-btn", onClick: onClose, children: "Back to controls" })
+      ] }),
+      err && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Message, { children: err }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-grid", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Evidence held" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "cmp-stat", children: data.hasEvidence ? "Yes" : "None" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "note", children: [
+            data.artefacts.length,
+            " artefact(s) \xB7 ",
+            data.obligations.length,
+            " obligation(s) \xB7 ",
+            data.documents.length,
+            " document(s)"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Confirmed by a person" }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "cmp-stat", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { status: ATTEST_PILL[att.status] || "BASELINE" }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "note", children: att.attestedBy ? `${att.attestedBy}, ${att.ageDays} day(s) ago` : "Nobody has confirmed this evidence satisfies the control." })
+        ] })
+      ] }),
+      att.evidenceChanged && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(Message, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: "The evidence has changed since this was confirmed." }),
+        " ",
+        att.changes.length,
+        " change(s). The attestation still stands for its period \u2014 it records what was reviewed at the time \u2014 but it was made against a different set of artefacts."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Collected artefacts" }),
+      !data.artefacts.length && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "sub", children: "No collector produces evidence for this control." }),
+      data.artefacts.map((a) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: a.collectorTitle }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "sub", children: [
+            new Date(a.collectedAt).toLocaleString(),
+            " \xB7 ",
+            a.sizeBytes,
+            " bytes"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("code", { className: "cmp-hash", children: [
+            a.sha256.slice(0, 16),
+            "\u2026"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "button",
+          {
+            type: "button",
+            className: "cmp-btn",
+            disabled: loadingArtefact === a.path,
+            onClick: () => openArtefact(a),
+            children: loadingArtefact === a.path ? "Opening\u2026" : "Read"
+          }
+        )
+      ] }, a.path)),
+      artefact && /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-artefact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-detail-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: artefact.path }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "cmp-btn", onClick: () => setArtefact(null), children: "Close" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "sub", children: [
+          artefact.intact === true && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: "Hash matches the value recorded at collection \u2014 this is what was collected." }),
+          artefact.intact === false && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: "Hash does NOT match the recorded value. Treat this artefact as suspect." }),
+          artefact.intact === null && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: "No hash was recorded for this artefact, so integrity cannot be confirmed." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: "cmp-pre", children: artefact.body })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Obligations" }),
+      !data.obligations.length && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "sub", children: "No manual review is mapped to this control." }),
+      data.obligations.map((o) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: o.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "sub", children: [
+            o.cadence,
+            " \xB7 ",
+            o.owner
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { status: o.status })
+      ] }, o.id)),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Documents" }),
+      !data.documents.length && /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "sub", children: "No document is mapped to this control." }),
+      data.documents.map((d) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "cmp-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("strong", { children: d.title }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "sub", children: [
+            d.source ? `ISMS Library \xB7 ${d.source.path}` : "Generated by this platform",
+            d.dateIsProxy && " \xB7 approval date approximated from Modified"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Pill, { status: d.status })
+      ] }, d.id)),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { children: "Confirm this control" }),
+      !data.hasEvidence ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Message, { children: "There is nothing to confirm yet. Attesting a control with no evidence would be signing off an empty folder, so it is refused." }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "sub", children: [
+          "Records that you have reviewed the evidence above and consider it to satisfy ",
+          controlId,
+          ". The artefact hashes are stored with it, so what you saw is reproducible."
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          "textarea",
+          {
+            className: "cmp-textarea",
+            rows: 3,
+            value: note,
+            maxLength: 4e3,
+            placeholder: "Anything an assessor should know about this judgement (optional)",
+            onChange: (e) => setNote(e.target.value)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "cmp-btn", disabled: saving, onClick: attest, children: saving ? "Recording\u2026" : att.status === "NONE" ? "Confirm this control" : "Re-confirm this control" })
+      ] })
+    ] });
+  }
+
+  // src/components/Controls.jsx
+  var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
   var TABS = [
     { key: "iso27001", label: "ISO 27001" },
     { key: "iso9001", label: "ISO 9001" },
     { key: "soc2", label: "SOC 2" }
   ];
   function Controls() {
-    const [fw, setFw] = (0, import_react3.useState)("iso27001");
-    const [data, setData] = (0, import_react3.useState)(null);
-    const [err, setErr] = (0, import_react3.useState)(null);
-    const [filter, setFilter] = (0, import_react3.useState)("all");
-    (0, import_react3.useEffect)(() => {
+    const [fw, setFw] = (0, import_react4.useState)("iso27001");
+    const [data, setData] = (0, import_react4.useState)(null);
+    const [err, setErr] = (0, import_react4.useState)(null);
+    const [filter, setFilter] = (0, import_react4.useState)("all");
+    const [openControl, setOpenControl] = (0, import_react4.useState)(null);
+    (0, import_react4.useEffect)(() => {
       setData(null);
       api.coverage(fw).then(setData).catch((e) => setErr(e.message));
     }, [fw]);
-    if (err) return /* @__PURE__ */ React.createElement(Message, null, err);
+    if (err) return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Message, { children: err });
+    if (openControl) {
+      return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(ControlDetail, { framework: fw, controlId: openControl, onClose: () => setOpenControl(null) });
+    }
     const groups = data ? buildGroups(fw, data) : [];
     const visible = groups.map((g) => ({ ...g, rows: g.rows.filter((r) => filter === "all" || r.status === filter) })).filter((g) => g.rows.length);
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "cmp-tabs cmp-tabs-mb", role: "tablist" }, TABS.map((t) => /* @__PURE__ */ React.createElement(
-      "button",
-      {
-        key: t.key,
-        role: "tab",
-        className: "cmp-tab",
-        "aria-selected": fw === t.key,
-        onClick: () => setFw(t.key)
-      },
-      t.label
-    ))), /* @__PURE__ */ React.createElement("div", { className: "cmp-row-mb" }, [
-      ["all", "All"],
-      ["EVIDENCED", "Evidenced"],
-      ["UNEVIDENCED", "Not evidenced"],
-      ["UNCOVERED", "Uncovered"],
-      ["EXCLUDED", "Excluded"]
-    ].map(([k, label]) => /* @__PURE__ */ React.createElement(
-      "button",
-      {
-        key: k,
-        className: `btn btn-sm ${filter === k ? "" : "btn-ghost"}`,
-        onClick: () => setFilter(k)
-      },
-      label
-    ))), !data ? /* @__PURE__ */ React.createElement(Loading, { what: "Loading controls" }) : null, data && !visible.length && /* @__PURE__ */ React.createElement("div", { className: "cmp-empty" }, "No controls match this filter."), visible.map((g) => /* @__PURE__ */ React.createElement("section", { key: g.title, className: "cmp-section" }, /* @__PURE__ */ React.createElement("h2", { className: "cmp-section-h" }, g.title, " ", /* @__PURE__ */ React.createElement("span", { className: "count" }, "(", g.rows.length, ")")), /* @__PURE__ */ React.createElement("div", { className: "cmp-tablewrap" }, /* @__PURE__ */ React.createElement("table", { className: "cmp-table" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { className: "w-ref" }, "Ref"), /* @__PURE__ */ React.createElement("th", { className: "w-ctrl" }, "Control"), /* @__PURE__ */ React.createElement("th", { className: "w-status" }, "Status"), /* @__PURE__ */ React.createElement("th", null, "Implementation"), /* @__PURE__ */ React.createElement("th", { className: "w-ev" }, "Evidenced by"))), /* @__PURE__ */ React.createElement("tbody", null, g.rows.map((r) => /* @__PURE__ */ React.createElement("tr", { key: r.id }, /* @__PURE__ */ React.createElement("td", { className: "mono" }, r.ref), /* @__PURE__ */ React.createElement("td", { className: "strong" }, r.title), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement(Pill, { status: r.status })), /* @__PURE__ */ React.createElement("td", null, r.status === "EXCLUDED" ? /* @__PURE__ */ React.createElement("em", null, r.justification || "No justification recorded.") : r.intent), /* @__PURE__ */ React.createElement("td", { className: "t-small" }, evidenceCell(r))))))))));
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cmp-tabs cmp-tabs-mb", role: "tablist", children: TABS.map((t) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        "button",
+        {
+          role: "tab",
+          className: "cmp-tab",
+          "aria-selected": fw === t.key,
+          onClick: () => setFw(t.key),
+          children: t.label
+        },
+        t.key
+      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cmp-row-mb", children: [
+        ["all", "All"],
+        ["EVIDENCED", "Evidenced"],
+        ["UNEVIDENCED", "Not evidenced"],
+        ["UNCOVERED", "Uncovered"],
+        ["EXCLUDED", "Excluded"]
+      ].map(([k, label]) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        "button",
+        {
+          className: `btn btn-sm ${filter === k ? "" : "btn-ghost"}`,
+          onClick: () => setFilter(k),
+          children: label
+        },
+        k
+      )) }),
+      !data ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Loading, { what: "Loading controls" }) : null,
+      data && !visible.length && /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cmp-empty", children: "No controls match this filter." }),
+      visible.map((g) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "cmp-section", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("h2", { className: "cmp-section-h", children: [
+          g.title,
+          " ",
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "count", children: [
+            "(",
+            g.rows.length,
+            ")"
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cmp-tablewrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("table", { className: "cmp-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { className: "w-ref", children: "Ref" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { className: "w-ctrl", children: "Control" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { className: "w-status", children: "Status" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { children: "Implementation" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("th", { className: "w-ev", children: "Evidenced by" })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("tbody", { children: g.rows.map((r) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "mono", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "cmp-link", onClick: () => setOpenControl(r.id), children: r.ref }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "strong", children: r.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Pill, { status: r.status }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { children: r.status === "EXCLUDED" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("em", { children: r.justification || "No justification recorded." }) : r.intent }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("td", { className: "t-small", children: evidenceCell(r) })
+          ] }, r.id)) })
+        ] }) })
+      ] }, g.title))
+    ] });
   }
   function evidenceCell(r) {
     const bits = [];
     if (r.freshCollectors && r.freshCollectors.length) bits.push(`Automated: ${r.freshCollectors.join(", ")}`);
     if (r.currentObligations && r.currentObligations.length) bits.push(`Review: ${r.currentObligations.join(", ")}`);
     if (r.currentDocuments && r.currentDocuments.length) bits.push(`Document: ${r.currentDocuments.join(", ")}`);
-    if (bits.length) return bits.map((b, i) => /* @__PURE__ */ React.createElement("div", { key: i }, b));
-    return /* @__PURE__ */ React.createElement("span", { className: "t-muted" }, r.gap || "\u2014");
+    if (bits.length) return bits.map((b, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { children: b }, i));
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "t-muted", children: r.gap || "\u2014" });
   }
   function buildGroups(fw, data) {
     if (fw === "iso27001" && data.iso27001) {
@@ -21848,37 +22485,87 @@
   }
 
   // src/components/Documents.jsx
-  var import_react4 = __toESM(require_react(), 1);
+  var import_react5 = __toESM(require_react(), 1);
+  var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
   var TIERS = { 1: "Management system core", 2: "Operational policies", 3: "Procedures" };
   function Documents() {
-    const [index, setIndex] = (0, import_react4.useState)(null);
-    const [sel, setSel] = (0, import_react4.useState)("readiness");
-    const [doc, setDoc] = (0, import_react4.useState)(null);
-    const [err, setErr] = (0, import_react4.useState)(null);
+    const [index, setIndex] = (0, import_react5.useState)(null);
+    const [sel, setSel] = (0, import_react5.useState)("readiness");
+    const [doc, setDoc] = (0, import_react5.useState)(null);
+    const [err, setErr] = (0, import_react5.useState)(null);
     const loadIndex = () => api.documents().then(setIndex).catch((e) => setErr(e.message));
-    (0, import_react4.useEffect)(() => {
+    (0, import_react5.useEffect)(() => {
       loadIndex();
     }, []);
-    (0, import_react4.useEffect)(() => {
+    (0, import_react5.useEffect)(() => {
       setDoc(null);
       if (sel) api.document(sel).then(setDoc).catch((e) => setErr(e.message));
     }, [sel]);
-    if (err) return /* @__PURE__ */ React.createElement(Message, null, err);
-    if (!index) return /* @__PURE__ */ React.createElement(Loading, { what: "Loading document set" });
+    if (err) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Message, { children: err });
+    if (!index) return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Loading, { what: "Loading document set" });
     const byTier = {};
     for (const d of index.documents) (byTier[d.tier] = byTier[d.tier] || []).push(d);
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, index.totals.unsupported > 0 && /* @__PURE__ */ React.createElement(Message, { kind: "warn" }, /* @__PURE__ */ React.createElement("strong", null, index.totals.unsupported, " document", index.totals.unsupported === 1 ? "" : "s", " approved and in date but making claims that are no longer backed by a completed review."), " ", "This is the state to fix first \u2014 it reads as healthy in any file share, and is the one an assessor finds by sampling."), /* @__PURE__ */ React.createElement("div", { className: "cmp-doc" }, /* @__PURE__ */ React.createElement("nav", { className: "cmp-doclist" }, /* @__PURE__ */ React.createElement("div", { className: "tier" }, "Generated"), /* @__PURE__ */ React.createElement("button", { "aria-current": sel === "readiness", onClick: () => setSel("readiness") }, "Readiness summary"), /* @__PURE__ */ React.createElement("button", { "aria-current": sel === "soa", onClick: () => setSel("soa") }, "Statement of Applicability"), Object.keys(TIERS).map((t) => byTier[t] && /* @__PURE__ */ React.createElement("div", { key: t }, /* @__PURE__ */ React.createElement("div", { className: "tier" }, TIERS[t]), byTier[t].map((d) => /* @__PURE__ */ React.createElement("button", { key: d.id, "aria-current": sel === d.id, onClick: () => setSel(d.id) }, /* @__PURE__ */ React.createElement("span", null, d.title), /* @__PURE__ */ React.createElement(Pill, { status: d.status })))))), /* @__PURE__ */ React.createElement("div", null, !doc ? /* @__PURE__ */ React.createElement(Loading, { what: "Rendering document" }) : /* @__PURE__ */ React.createElement(React.Fragment, null, doc.status && doc.status.status !== "CURRENT" && /* @__PURE__ */ React.createElement(Message, { kind: doc.status.status === "UNSUPPORTED" ? "warn" : "error" }, /* @__PURE__ */ React.createElement("strong", null, doc.status.status, "."), " ", doc.status.reason), /* @__PURE__ */ React.createElement(Markdown, { text: doc.markdown }), doc.id !== "soa" && doc.id !== "readiness" && /* @__PURE__ */ React.createElement(ApproveForm, { doc, onDone: () => {
-      loadIndex();
-      api.document(sel).then(setDoc);
-    } })))));
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+      index.totals.unsupported > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Message, { kind: "warn", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { children: [
+          index.totals.unsupported,
+          " document",
+          index.totals.unsupported === 1 ? "" : "s",
+          " approved and in date but making claims that are no longer backed by a completed review."
+        ] }),
+        " ",
+        "This is the state to fix first \u2014 it reads as healthy in any file share, and is the one an assessor finds by sampling."
+      ] }),
+      index.totals.unknown > 0 && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Message, { kind: "warn", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { children: [
+          index.totals.unknown,
+          " document",
+          index.totals.unknown === 1 ? "" : "s",
+          " held in the controlled library ",
+          index.totals.unknown === 1 ? "has" : "have",
+          " not been read yet."
+        ] }),
+        " ",
+        "Their approval state is whatever SharePoint says, and this platform has not looked. It resolves on the next run of the document register collector; if it persists, the collector is not running."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cmp-doc", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("nav", { className: "cmp-doclist", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "tier", children: "Generated" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { "aria-current": sel === "readiness", onClick: () => setSel("readiness"), children: "Readiness summary" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { "aria-current": sel === "soa", onClick: () => setSel("soa"), children: "Statement of Applicability" }),
+          Object.keys(TIERS).map((t) => byTier[t] && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "tier", children: TIERS[t] }),
+            byTier[t].map((d) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { "aria-current": sel === d.id, onClick: () => setSel(d.id), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: d.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Pill, { status: d.status })
+            ] }, d.id))
+          ] }, t))
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: !doc ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Loading, { what: "Rendering document" }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+          doc.status && doc.status.status !== "CURRENT" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Message, { kind: doc.status.status === "UNSUPPORTED" ? "warn" : "error", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("strong", { children: [
+              doc.status.status,
+              "."
+            ] }),
+            " ",
+            doc.status.reason
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Markdown, { text: doc.markdown }),
+          doc.id !== "soa" && doc.id !== "readiness" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ApproveForm, { doc, onDone: () => {
+            loadIndex();
+            api.document(sel).then(setDoc);
+          } })
+        ] }) })
+      ] })
+    ] });
   }
   function ApproveForm({ doc, onDone }) {
-    const [open, setOpen] = (0, import_react4.useState)(false);
-    const [version, setVersion] = (0, import_react4.useState)("1.0");
-    const [changeNote, setChangeNote] = (0, import_react4.useState)("");
-    const [busy, setBusy] = (0, import_react4.useState)(false);
-    const [err, setErr] = (0, import_react4.useState)(null);
-    const [ok, setOk] = (0, import_react4.useState)(null);
+    const [open, setOpen] = (0, import_react5.useState)(false);
+    const [version, setVersion] = (0, import_react5.useState)("1.0");
+    const [changeNote, setChangeNote] = (0, import_react5.useState)("");
+    const [busy, setBusy] = (0, import_react5.useState)(false);
+    const [err, setErr] = (0, import_react5.useState)(null);
+    const [ok, setOk] = (0, import_react5.useState)(null);
     const submit = async (e) => {
       e.preventDefault();
       setBusy(true);
@@ -21898,31 +22585,62 @@
       }
     };
     if (!open) {
-      return /* @__PURE__ */ React.createElement("div", { className: "cmp-mt" }, /* @__PURE__ */ React.createElement("button", { className: "btn", onClick: () => setOpen(true) }, "Approve this version"));
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cmp-mt", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "btn", onClick: () => setOpen(true), children: "Approve this version" }) });
     }
     if (ok) {
-      return /* @__PURE__ */ React.createElement(Message, { kind: "ok" }, "Approved v", ok.version, " as ", ok.approvedBy, ". Recorded to ", /* @__PURE__ */ React.createElement("code", null, ok.artefactPath), ".");
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Message, { kind: "ok", children: [
+        "Approved v",
+        ok.version,
+        " as ",
+        ok.approvedBy,
+        ". Recorded to ",
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: ok.artefactPath }),
+        "."
+      ] });
     }
-    return /* @__PURE__ */ React.createElement("form", { className: "cmp-form cmp-mt", onSubmit: submit }, err && /* @__PURE__ */ React.createElement(Message, null, err), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { htmlFor: "ver" }, "Version"), /* @__PURE__ */ React.createElement("input", { id: "ver", value: version, onChange: (e) => setVersion(e.target.value), placeholder: "1.0", required: true })), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("label", { htmlFor: "chg" }, "What changed in this version?"), /* @__PURE__ */ React.createElement(
-      "textarea",
-      {
-        id: "chg",
-        value: changeNote,
-        onChange: (e) => setChangeNote(e.target.value),
-        required: true,
-        placeholder: "e.g. Initial issue. Or: added the remote working section following the move to permanent hybrid."
-      }
-    ), /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Becomes the version history. The approver is taken from your sign-in and cannot be entered by hand \u2014 this document expects approval by the ", doc.approver, ".")), /* @__PURE__ */ React.createElement("div", { className: "cmp-row" }, /* @__PURE__ */ React.createElement("button", { className: "btn", type: "submit", disabled: busy }, busy ? "Recording\u2026" : "Approve"), /* @__PURE__ */ React.createElement("button", { className: "btn btn-ghost", type: "button", onClick: () => setOpen(false), disabled: busy }, "Cancel")));
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("form", { className: "cmp-form cmp-mt", onSubmit: submit, children: [
+      err && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Message, { children: err }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { htmlFor: "ver", children: "Version" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { id: "ver", value: version, onChange: (e) => setVersion(e.target.value), placeholder: "1.0", required: true })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { htmlFor: "chg", children: "What changed in this version?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          "textarea",
+          {
+            id: "chg",
+            value: changeNote,
+            onChange: (e) => setChangeNote(e.target.value),
+            required: true,
+            placeholder: "e.g. Initial issue. Or: added the remote working section following the move to permanent hybrid."
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { className: "hint", children: [
+          "Becomes the version history. The approver is taken from your sign-in and cannot be entered by hand \u2014 this document expects approval by the ",
+          doc.approver,
+          "."
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cmp-row", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "btn", type: "submit", disabled: busy, children: busy ? "Recording\u2026" : "Approve" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "btn btn-ghost", type: "button", onClick: () => setOpen(false), disabled: busy, children: "Cancel" })
+      ] })
+    ] });
   }
 
   // src/components/Evidence.jsx
-  var import_react5 = __toESM(require_react(), 1);
+  var import_react6 = __toESM(require_react(), 1);
+  var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
   function Evidence() {
-    const [data, setData] = (0, import_react5.useState)(null);
-    const [err, setErr] = (0, import_react5.useState)(null);
-    const [verifying, setVerifying] = (0, import_react5.useState)(null);
-    const [results, setResults] = (0, import_react5.useState)({});
-    (0, import_react5.useEffect)(() => {
+    const [data, setData] = (0, import_react6.useState)(null);
+    const [err, setErr] = (0, import_react6.useState)(null);
+    const [verifying, setVerifying] = (0, import_react6.useState)(null);
+    const [results, setResults] = (0, import_react6.useState)({});
+    const [opening, setOpening] = (0, import_react6.useState)(null);
+    const [artefact, setArtefact] = (0, import_react6.useState)(null);
+    const [readErr, setReadErr] = (0, import_react6.useState)(null);
+    (0, import_react6.useEffect)(() => {
       api.evidence({ limit: 200 }).then(setData).catch((e) => setErr(e.message));
     }, []);
     const verify = async (row) => {
@@ -21936,32 +22654,111 @@
         setVerifying(null);
       }
     };
-    if (err) return /* @__PURE__ */ React.createElement(Message, null, err);
-    if (!data) return /* @__PURE__ */ React.createElement(Loading, { what: "Loading evidence register" });
+    const open = async (row) => {
+      setOpening(row.artefactPath);
+      setReadErr(null);
+      try {
+        setArtefact(await api.artefact(row.artefactPath, row.sha256));
+      } catch (e) {
+        setReadErr(e.message);
+        setArtefact(null);
+      } finally {
+        setOpening(null);
+      }
+    };
+    if (err) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Message, { children: err });
+    if (!data) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Loading, { what: "Loading evidence register" });
     if (!data.entries.length) {
-      return /* @__PURE__ */ React.createElement("div", { className: "cmp-empty" }, "No evidence collected yet. Once the collector runs, every artefact appears here with the hash recorded at collection time.");
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cmp-empty", children: "No evidence collected yet. Once the collector runs, every artefact appears here with the hash recorded at collection time." });
     }
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "sub cmp-sub-tight" }, data.totals.collected, " successful collections \xB7 ", data.totals.failed, " failed \xB7", " ", data.totals.collectorsConfigured, " collectors configured"), data.recentFailures.length > 0 && /* @__PURE__ */ React.createElement(Message, null, /* @__PURE__ */ React.createElement("strong", null, data.recentFailures.length, " collection failure(s) recorded."), " A failed run is a gap in the observation window and cannot be backfilled \u2014 investigate the same day."), /* @__PURE__ */ React.createElement("div", { className: "cmp-tablewrap" }, /* @__PURE__ */ React.createElement("table", { className: "cmp-table" }, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", { className: "w-when" }, "Collected"), /* @__PURE__ */ React.createElement("th", null, "Evidence"), /* @__PURE__ */ React.createElement("th", { className: "w-st" }, "Status"), /* @__PURE__ */ React.createElement("th", { className: "w-hash" }, "SHA-256"), /* @__PURE__ */ React.createElement("th", { className: "w-int" }, "Integrity"))), /* @__PURE__ */ React.createElement("tbody", null, data.entries.map((e, i) => {
-      const r = results[e.artefactPath];
-      return /* @__PURE__ */ React.createElement("tr", { key: i }, /* @__PURE__ */ React.createElement("td", { className: "mono" }, new Date(e.collectedAt).toLocaleString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
-      })), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("div", { className: "strong" }, e.title), /* @__PURE__ */ React.createElement("div", { className: "t-sub" }, e.controls.iso27001.length > 0 && `ISO 27001: ${e.controls.iso27001.join(", ")}`, e.controls.soc2.length > 0 && ` \xB7 SOC 2: ${e.controls.soc2.join(", ")}`), e.error && /* @__PURE__ */ React.createElement("div", { className: "t-err" }, e.error)), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("span", { className: `pill ${e.status === "Collected" ? "pill-ok" : "pill-overdue"}` }, e.status)), /* @__PURE__ */ React.createElement("td", { className: "mono" }, e.sha256 ? e.sha256.slice(0, 12) + "\u2026" : "\u2014"), /* @__PURE__ */ React.createElement("td", null, !e.sha256 ? /* @__PURE__ */ React.createElement("span", { className: "t-muted" }, "\u2014") : r ? /* @__PURE__ */ React.createElement("span", { className: r.match ? "t-ok" : "t-bad" }, r.match ? "Verified intact" : "MISMATCH") : /* @__PURE__ */ React.createElement(
-        "button",
-        {
-          className: "btn btn-ghost btn-xs",
-          onClick: () => verify(e),
-          disabled: verifying === e.artefactPath
-        },
-        verifying === e.artefactPath ? "Checking\u2026" : "Verify"
-      )));
-    })))));
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "sub cmp-sub-tight", children: [
+        data.totals.collected,
+        " successful collections \xB7 ",
+        data.totals.failed,
+        " failed \xB7",
+        " ",
+        data.totals.collectorsConfigured,
+        " collectors configured"
+      ] }),
+      data.recentFailures.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Message, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("strong", { children: [
+          data.recentFailures.length,
+          " collection failure(s) recorded."
+        ] }),
+        " A failed run is a gap in the observation window and cannot be backfilled \u2014 investigate the same day."
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cmp-tablewrap", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("table", { className: "cmp-table", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "w-when", children: "Collected" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { children: "Evidence" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "w-st", children: "Status" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "w-hash", children: "SHA-256" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "w-int", children: "Integrity" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("th", { className: "w-read", children: "Content" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("tbody", { children: data.entries.map((e, i) => {
+          const r = results[e.artefactPath];
+          return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "mono", children: new Date(e.collectedAt).toLocaleString("en-GB", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit"
+            }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("td", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "strong", children: e.title }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "t-sub", children: [
+                e.controls.iso27001.length > 0 && `ISO 27001: ${e.controls.iso27001.join(", ")}`,
+                e.controls.soc2.length > 0 && ` \xB7 SOC 2: ${e.controls.soc2.join(", ")}`
+              ] }),
+              e.error && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "t-err", children: e.error })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `pill ${e.status === "Collected" ? "pill-ok" : "pill-overdue"}`, children: e.status }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { className: "mono", children: e.sha256 ? e.sha256.slice(0, 12) + "\u2026" : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { children: !e.sha256 ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "t-muted", children: "\u2014" }) : r ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: r.match ? "t-ok" : "t-bad", children: r.match ? "Verified intact" : "MISMATCH" }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                className: "btn btn-ghost btn-xs",
+                onClick: () => verify(e),
+                disabled: verifying === e.artefactPath,
+                children: verifying === e.artefactPath ? "Checking\u2026" : "Verify"
+              }
+            ) }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("td", { children: e.status === "Collected" && e.artefactPath ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "button",
+              {
+                className: "btn btn-ghost btn-xs",
+                onClick: () => open(e),
+                disabled: opening === e.artefactPath,
+                children: opening === e.artefactPath ? "Opening\u2026" : "Read"
+              }
+            ) : (
+              /* A failed run records the failure, not an artefact. */
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "t-muted", children: "\u2014" })
+            ) })
+          ] }, i);
+        }) })
+      ] }) }),
+      readErr && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Message, { children: readErr }),
+      artefact && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cmp-artefact", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cmp-detail-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: artefact.path }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "cmp-btn", onClick: () => setArtefact(null), children: "Close" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "sub", children: [
+          artefact.intact === true && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: "Hash matches the value recorded at collection, so this is what was collected and nothing has changed since." }),
+          artefact.intact === false && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "Hash does NOT match the recorded value. Treat this artefact as suspect and do not attest against it." }),
+          artefact.intact === null && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: "No hash was recorded for this artefact, so its integrity cannot be confirmed." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("pre", { className: "cmp-pre", children: artefact.body })
+      ] })
+    ] });
   }
 
   // src/Compliance.jsx
+  var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
   var TABS2 = [
     { key: "dashboard", label: "Readiness", C: Dashboard },
     { key: "obligations", label: "Obligations", C: Obligations },
@@ -21975,12 +22772,12 @@
     return TABS2.some((t) => t.key === (m && m[1])) ? m[1] : "dashboard";
   };
   function Compliance() {
-    const [tab, setTab] = (0, import_react6.useState)(fromHash);
-    const [access, setAccess] = (0, import_react6.useState)(null);
-    (0, import_react6.useEffect)(() => {
+    const [tab, setTab] = (0, import_react7.useState)(fromHash);
+    const [access, setAccess] = (0, import_react7.useState)(null);
+    (0, import_react7.useEffect)(() => {
       fetch("/api/access", { credentials: "include", cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((d) => setAccess(Boolean(d && d.compliance))).catch(() => setAccess(false));
     }, []);
-    (0, import_react6.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       const onHash = () => setTab(fromHash());
       window.addEventListener("hashchange", onHash);
       return () => window.removeEventListener("hashchange", onHash);
@@ -21993,25 +22790,37 @@
     };
     const Active = (TABS2.find((t) => t.key === tab) || TABS2[0]).C;
     if (access === null) {
-      return /* @__PURE__ */ React.createElement("div", { className: "cmp" }, /* @__PURE__ */ React.createElement("div", { className: "cmp-loading" }, "Checking access\u2026"));
+      return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cmp", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cmp-loading", children: "Checking access\u2026" }) });
     }
     if (access === false) {
-      return /* @__PURE__ */ React.createElement("div", { className: "cmp" }, /* @__PURE__ */ React.createElement("h1", null, "Compliance"), /* @__PURE__ */ React.createElement("div", { className: "cmp-msg cmp-msg-warn" }, /* @__PURE__ */ React.createElement("strong", null, "You don\u2019t have access to this area."), " Compliance evidence is restricted to members of the ISMS group, because it holds security posture information and allows reviews to be signed off. Contact IT if you need access."));
+      return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cmp", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: "Compliance" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cmp-msg cmp-msg-warn", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "You don\u2019t have access to this area." }),
+          " Compliance evidence is restricted to members of the ISMS group, because it holds security posture information and allows reviews to be signed off. Contact IT if you need access."
+        ] })
+      ] });
     }
-    return /* @__PURE__ */ React.createElement("div", { className: "cmp" }, /* @__PURE__ */ React.createElement("h1", null, "Compliance"), /* @__PURE__ */ React.createElement("p", { className: "sub" }, "ISO/IEC 27001:2022, ISO 9001:2015 and SOC 2 \u2014 evidence, obligations and the documented management system, generated from what is actually being collected."), /* @__PURE__ */ React.createElement("div", { className: "cmp-tabs", role: "tablist" }, TABS2.map((t) => /* @__PURE__ */ React.createElement(
-      "button",
-      {
-        key: t.key,
-        role: "tab",
-        className: "cmp-tab",
-        "aria-selected": tab === t.key,
-        onClick: () => go(t.key)
-      },
-      t.label
-    ))), /* @__PURE__ */ React.createElement(Active, { onNavigate: go }));
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cmp", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: "Compliance" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "sub", children: "ISO/IEC 27001:2022, ISO 9001:2015 and SOC 2 \u2014 evidence, obligations and the documented management system, generated from what is actually being collected." }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cmp-tabs", role: "tablist", children: TABS2.map((t) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+        "button",
+        {
+          role: "tab",
+          className: "cmp-tab",
+          "aria-selected": tab === t.key,
+          onClick: () => go(t.key),
+          children: t.label
+        },
+        t.key
+      )) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Active, { onNavigate: go })
+    ] });
   }
 
   // preview/entry.jsx
+  var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
   var F = window.__FIXTURES__;
   var json = (body) => Promise.resolve({
     ok: true,
@@ -22022,6 +22831,7 @@
     const u = new URL(url, "https://my.gagamuller.com");
     const p = u.pathname.replace(/^\/api\//, "");
     const q = u.searchParams;
+    if (p === "access") return json({ compliance: true, user: "preview@gagamuller.com" });
     if (p === "obligations") return json(F.obligations);
     if (p === "coverage") return json(F.coverage[q.get("framework") || "none"]);
     if (p === "evidence") {
@@ -22040,9 +22850,24 @@
       const id = q.get("id");
       return json(id ? F.documentBodies[id] : F.documentsIndex);
     }
+    if (p === "artefact") {
+      return json({
+        path: q.get("path"),
+        intact: true,
+        sizeBytes: 412,
+        body: JSON.stringify({
+          collectedAt: "2026-07-24T02:00:03.000Z",
+          note: "Preview fixture. The live endpoint returns the collected artefact.",
+          users: [
+            { upn: "sample.one@example.invalid", enabled: true, lastSignIn: "2026-07-23T18:04:11Z" },
+            { upn: "sample.two@example.invalid", enabled: false, lastSignIn: "2026-02-11T09:22:40Z" }
+          ]
+        }, null, 2)
+      });
+    }
     return Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({ error: "not found in preview" }) });
   };
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react7.default.createElement(Compliance, null));
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Compliance, {}));
 })();
 /*! Bundled license information:
 
@@ -22083,6 +22908,17 @@ react-dom/cjs/react-dom-client.development.js:
   (**
    * @license React
    * react-dom-client.development.js
+   *
+   * Copyright (c) Meta Platforms, Inc. and affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react/cjs/react-jsx-runtime.development.js:
+  (**
+   * @license React
+   * react-jsx-runtime.development.js
    *
    * Copyright (c) Meta Platforms, Inc. and affiliates.
    *

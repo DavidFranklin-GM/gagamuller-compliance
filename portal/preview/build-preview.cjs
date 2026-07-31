@@ -83,10 +83,15 @@ const documentsIndex = (() => {
     ...documentStatus(d, approvals[d.id], completions)
   })).sort((a, b) => a.tier - b.tier || a.title.localeCompare(b.title));
   const counts = items.reduce((a, i) => ((a[i.status] = (a[i.status] || 0) + 1), a), {});
+  /* Mirrors GetDocuments. Restating the response shape here rather than calling
+     the handler is why the fixture kept a status the API had stopped returning
+     the same way - if this drifts again, the smoke test's totals check is what
+     catches it. */
   return {
     totals: {
       documents: items.length, current: counts.CURRENT || 0, draft: counts.DRAFT || 0,
-      expired: counts.EXPIRED || 0, unsupported: counts.UNSUPPORTED || 0
+      expired: counts.EXPIRED || 0, unsupported: counts.UNSUPPORTED || 0,
+      unknown: counts.UNKNOWN || 0
     },
     documents: items
   };
@@ -155,8 +160,14 @@ const FIXTURES = {
 
 /* ---- bundle the real components ---- */
 const outDir = __dirname;
+/* --jsx=automatic is not optional. The components do not import React, because
+   the hub builds them with @vitejs/plugin-react and its automatic runtime.
+   Without it esbuild emits React.createElement calls against a React that was
+   never imported, and the bundle throws "React is not defined" on first render
+   - which is what the committed preview bundle had been doing, silently, since
+   nothing checked that the preview rendered anything. */
 execFileSync('npx', ['esbuild', path.join(__dirname, 'entry.jsx'),
-  '--bundle', '--format=iife', '--loader:.js=jsx',
+  '--bundle', '--format=iife', '--loader:.js=jsx', '--jsx=automatic',
   `--outfile=${path.join(outDir, 'bundle.js')}`], { stdio: 'inherit', shell: true });
 
 fs.writeFileSync(path.join(outDir, 'fixtures.json'), JSON.stringify(FIXTURES));

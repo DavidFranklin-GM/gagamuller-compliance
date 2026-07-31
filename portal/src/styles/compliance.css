@@ -117,6 +117,17 @@
 .cmp-msg-ok    { background: color-mix(in srgb, var(--ok) 14%, transparent);  color: var(--ok);  border: 1px solid color-mix(in srgb, var(--ok) 32%, transparent); }
 .cmp-msg-warn  { background: color-mix(in srgb, var(--warn) 14%, transparent);color: var(--warn);border: 1px solid color-mix(in srgb, var(--warn) 32%, transparent); }
 
+/* Inherits the surrounding message colour, so one rule serves the error, warn
+   and ok variants rather than needing a button style per state. */
+.cmp-btn {
+  appearance: none; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600;
+  padding: 6px 14px; margin-top: 4px; border-radius: 7px;
+  color: inherit; background: color-mix(in srgb, currentColor 12%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+}
+.cmp-btn:hover { background: color-mix(in srgb, currentColor 20%, transparent); }
+.cmp-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
 /* ── document viewer ──────────────────────────────────────────────────── */
 .cmp-doc { display: grid; grid-template-columns: 280px 1fr; gap: 22px; align-items: start; }
 .cmp-doclist { display: flex; flex-direction: column; gap: 3px; max-height: 74vh; overflow-y: auto; padding-right: 4px; }
@@ -201,6 +212,7 @@
 .w-st     { width: 96px; }
 .w-hash   { width: 130px; }
 .w-int    { width: 200px; }
+.w-read   { width: 96px; }
 
 .t-small   { font-size: 12.5px; }
 .t-muted   { color: var(--s3); }
@@ -224,3 +236,40 @@ progress.cmp-bar {
 progress.cmp-bar::-webkit-progress-bar { background: var(--surface); border-radius: 3px; }
 progress.cmp-bar::-webkit-progress-value { background: var(--p1); border-radius: 3px; transition: width .4s ease; }
 progress.cmp-bar::-moz-progress-bar { background: var(--p1); border-radius: 3px; }
+
+/* ── control detail & attestation ─────────────────────────────────────── */
+.cmp-link {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; color: var(--p3); text-decoration: underline; text-underline-offset: 2px;
+}
+.cmp-link:hover { color: var(--wh); }
+
+.cmp-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.cmp-detail-head h2, .cmp-detail-head h3 { margin: 0; }
+.cmp-detail h3 { margin: 26px 0 10px; font-size: 15px; }
+
+.cmp-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 11px 14px; margin-bottom: 6px;
+  background: var(--card); border: 1px solid var(--bdr); border-radius: 9px;
+}
+.cmp-row .sub { font-size: 12.5px; color: var(--s3); margin: 2px 0 0; }
+
+.cmp-hash { font-size: 11.5px; color: var(--s3); }
+
+/* Artefacts hold staff data, so the viewer is bounded rather than expanding the
+   page indefinitely - it should read as a sample being inspected, not a dump. */
+.cmp-artefact { margin: 14px 0 4px; padding: 14px; background: var(--card); border: 1px solid var(--bdr); border-radius: 10px; }
+.cmp-pre {
+  margin: 10px 0 0; padding: 12px; max-height: 420px; overflow: auto;
+  background: var(--surface); border-radius: 8px;
+  font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word;
+}
+
+/* Matches .cmp-form textarea rather than introducing a second field style. */
+.cmp-textarea {
+  display: block; width: 100%; margin: 8px 0 10px; padding: 9px 12px;
+  font: inherit; font-size: 13.5px; color: var(--wh);
+  background: var(--bg2); border: 1px solid var(--bdm); border-radius: 7px; resize: vertical;
+}
+.cmp-textarea:focus { outline: 2px solid var(--p1); outline-offset: -1px; border-color: transparent; }

@@ -167,9 +167,13 @@ try {
     o.totals.ok + o.totals.baseline + o.totals.dueSoon + o.totals.overdue + o.totals.escalated === o.totals.tracked);
   const d = F.documentsIndex;
   check('every document has a status the UI knows',
-    d.documents.every(x => ['CURRENT', 'DRAFT', 'EXPIRED', 'UNSUPPORTED'].includes(x.status)));
+    d.documents.every(x => ['CURRENT', 'DRAFT', 'EXPIRED', 'UNSUPPORTED', 'UNKNOWN'].includes(x.status)));
+  /* Every status must be counted. UNKNOWN was not, so eighteen referenced
+     documents were missing from the figures while the total still said 32. */
   check('document totals add up',
-    d.totals.current + d.totals.draft + d.totals.expired + d.totals.unsupported === d.totals.documents);
+    d.totals.current + d.totals.draft + d.totals.expired + d.totals.unsupported + d.totals.unknown
+      === d.totals.documents,
+    `${d.totals.current}+${d.totals.draft}+${d.totals.expired}+${d.totals.unsupported}+${d.totals.unknown} vs ${d.totals.documents}`);
   check('every document renders to markdown',
     d.documents.every(x => F.documentBodies[x.id] && F.documentBodies[x.id].markdown.length > 500));
 } catch (e) {

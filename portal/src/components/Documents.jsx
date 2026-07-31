@@ -48,6 +48,15 @@ export default function Documents() {
         </Message>
       )}
 
+      {index.totals.unknown > 0 && (
+        <Message kind="warn">
+          <strong>{index.totals.unknown} document{index.totals.unknown === 1 ? '' : 's'} held in the controlled
+          library {index.totals.unknown === 1 ? 'has' : 'have'} not been read yet.</strong>{' '}
+          Their approval state is whatever SharePoint says, and this platform has not looked. It resolves on the
+          next run of the document register collector; if it persists, the collector is not running.
+        </Message>
+      )}
+
       <div className="cmp-doc">
         <nav className="cmp-doclist">
           <div className="tier">Generated</div>
