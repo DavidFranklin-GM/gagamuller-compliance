@@ -22640,6 +22640,7 @@
     const [opening, setOpening] = (0, import_react6.useState)(null);
     const [artefact, setArtefact] = (0, import_react6.useState)(null);
     const [readErr, setReadErr] = (0, import_react6.useState)(null);
+    const panel = (0, import_react6.useRef)(null);
     (0, import_react6.useEffect)(() => {
       api.evidence({ limit: 200 }).then(setData).catch((e) => setErr(e.message));
     }, []);
@@ -22666,6 +22667,11 @@
         setOpening(null);
       }
     };
+    (0, import_react6.useEffect)(() => {
+      if (artefact && panel.current && panel.current.scrollIntoView) {
+        panel.current.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, [artefact]);
     if (err) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Message, { children: err });
     if (!data) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Loading, { what: "Loading evidence register" });
     if (!data.entries.length) {
@@ -22687,6 +22693,19 @@
           " collection failure(s) recorded."
         ] }),
         " A failed run is a gap in the observation window and cannot be backfilled \u2014 investigate the same day."
+      ] }),
+      readErr && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Message, { children: readErr }),
+      artefact && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cmp-artefact", ref: panel, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cmp-detail-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: artefact.path }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "cmp-btn", onClick: () => setArtefact(null), children: "Close" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "sub", children: [
+          artefact.intact === true && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: "Hash matches the value recorded at collection, so this is what was collected and nothing has changed since." }),
+          artefact.intact === false && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "Hash does NOT match the recorded value. Treat this artefact as suspect and do not attest against it." }),
+          artefact.intact === null && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: "No hash was recorded for this artefact, so its integrity cannot be confirmed." })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("pre", { className: "cmp-pre", children: artefact.body })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cmp-tablewrap", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("table", { className: "cmp-table", children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("tr", { children: [
@@ -22740,20 +22759,7 @@
             ) })
           ] }, i);
         }) })
-      ] }) }),
-      readErr && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Message, { children: readErr }),
-      artefact && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cmp-artefact", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cmp-detail-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: artefact.path }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "cmp-btn", onClick: () => setArtefact(null), children: "Close" })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "sub", children: [
-          artefact.intact === true && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: "Hash matches the value recorded at collection, so this is what was collected and nothing has changed since." }),
-          artefact.intact === false && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "Hash does NOT match the recorded value. Treat this artefact as suspect and do not attest against it." }),
-          artefact.intact === null && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: "No hash was recorded for this artefact, so its integrity cannot be confirmed." })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("pre", { className: "cmp-pre", children: artefact.body })
-      ] })
+      ] }) })
     ] });
   }
 
