@@ -22,7 +22,7 @@
  * itself auditable.
  */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { Message, Loading } from './Shared';
 
@@ -34,6 +34,7 @@ export default function Evidence() {
   const [opening, setOpening] = useState(null);
   const [artefact, setArtefact] = useState(null);
   const [readErr, setReadErr] = useState(null);
+  const panel = useRef(null);
 
   useEffect(() => { api.evidence({ limit: 200 }).then(setData).catch(e => setErr(e.message)); }, []);
 
@@ -64,6 +65,17 @@ export default function Evidence() {
     }
   };
 
+  /* The register runs to fifty rows and more, so an artefact opened from a row
+     near the top used to render a screenful below the fold: the click appeared
+     to do nothing, and the only thing still on screen was the unrelated
+     collection-failure banner. The panel now sits above the table and is
+     scrolled to, so the result of the click is always where the eye is. */
+  useEffect(() => {
+    if (artefact && panel.current && panel.current.scrollIntoView) {
+      panel.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [artefact]);
+
   if (err) return <Message>{err}</Message>;
   if (!data) return <Loading what="Loading evidence register" />;
 
@@ -88,6 +100,26 @@ export default function Evidence() {
           <strong>{data.recentFailures.length} collection failure(s) recorded.</strong> A failed run is a gap in
           the observation window and cannot be backfilled — investigate the same day.
         </Message>
+      )}
+
+      {readErr && <Message>{readErr}</Message>}
+
+      {artefact && (
+        <div className="cmp-artefact" ref={panel}>
+          <div className="cmp-detail-head">
+            <h3>{artefact.path}</h3>
+            <button type="button" className="cmp-btn" onClick={() => setArtefact(null)}>Close</button>
+          </div>
+          <p className="sub">
+            {artefact.intact === true &&
+              <>Hash matches the value recorded at collection, so this is what was collected and nothing has changed since.</>}
+            {artefact.intact === false &&
+              <strong>Hash does NOT match the recorded value. Treat this artefact as suspect and do not attest against it.</strong>}
+            {artefact.intact === null &&
+              <>No hash was recorded for this artefact, so its integrity cannot be confirmed.</>}
+          </p>
+          <pre className="cmp-pre">{artefact.body}</pre>
+        </div>
       )}
 
       <div className="cmp-tablewrap">
@@ -161,26 +193,6 @@ export default function Evidence() {
           </tbody>
         </table>
       </div>
-
-      {readErr && <Message>{readErr}</Message>}
-
-      {artefact && (
-        <div className="cmp-artefact">
-          <div className="cmp-detail-head">
-            <h3>{artefact.path}</h3>
-            <button type="button" className="cmp-btn" onClick={() => setArtefact(null)}>Close</button>
-          </div>
-          <p className="sub">
-            {artefact.intact === true &&
-              <>Hash matches the value recorded at collection, so this is what was collected and nothing has changed since.</>}
-            {artefact.intact === false &&
-              <strong>Hash does NOT match the recorded value. Treat this artefact as suspect and do not attest against it.</strong>}
-            {artefact.intact === null &&
-              <>No hash was recorded for this artefact, so its integrity cannot be confirmed.</>}
-          </p>
-          <pre className="cmp-pre">{artefact.body}</pre>
-        </div>
-      )}
     </>
   );
 }
