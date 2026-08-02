@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Scheduled, read-only compliance evidence collection via managed identity",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "@azure/identity": "^4.5.0",
