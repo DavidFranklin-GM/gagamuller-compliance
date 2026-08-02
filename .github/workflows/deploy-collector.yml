@@ -40,7 +40,7 @@ permissions:
 
 env:
   FUNCTION_APP: func-gm-compliance-prod
-  NODE_VERSION: '20'     # matches nodeVersion in infra/main.bicep
+  NODE_VERSION: '22'     # matches nodeVersion in infra/main.bicep
 
 jobs:
   verify:
