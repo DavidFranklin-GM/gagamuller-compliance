@@ -22,20 +22,38 @@ const STATE_TABLE = process.env.NOTIFY_STATE_TABLE || "NotifyState";
  * Suppress repeat notifications so reminders stay meaningful. One notification
  * per obligation per status band per 7 days - frequent enough to chase, rare
  * enough that people keep reading them.
+ *
+ * WHY THE CHECK AND THE RECORD ARE SEPARATE
+ * They used to be one function that wrote the timestamp as a side effect of
+ * being asked. Two consequences, both silent:
+ *
+ *   - A dry run consumed the window. The point of a dry run is to see what
+ *     would happen without anything happening, and instead it muted fifteen
+ *     obligations for a week. Monday's run reported "15 needing attention,
+ *     0 notified" for exactly this reason.
+ *   - A failed send consumed it too, so the one person who needed telling was
+ *     not told, and would not be for another seven days.
+ *
+ * The window is now recorded only when a reminder actually left the building.
  */
-async function shouldNotify(obligationId, status) {
+const SUPPRESSION_DAYS = 7;
+
+async function recentlyNotified(obligationId, status, now = Date.now()) {
   const client = await state.ensure(STATE_TABLE);
-  const rowKey = status;
   try {
-    const e = await client.getEntity(obligationId, rowKey);
-    const age = (Date.now() - Date.parse(e.lastNotifiedAt)) / 86400000;
-    if (age < 7) return false;
-  } catch { /* never notified for this band */ }
+    const e = await client.getEntity(obligationId, status);
+    return (now - Date.parse(e.lastNotifiedAt)) / 86400000 < SUPPRESSION_DAYS;
+  } catch {
+    return false;                      /* never notified for this band */
+  }
+}
+
+async function recordNotified(obligationId, status) {
+  const client = await state.ensure(STATE_TABLE);
   await client.upsertEntity(
-    { partitionKey: obligationId, rowKey, lastNotifiedAt: new Date().toISOString() },
+    { partitionKey: obligationId, rowKey: status, lastNotifiedAt: new Date().toISOString() },
     "Replace"
   );
-  return true;
 }
 
 /* Highest urgency first, so a backlog drains in the order that matters. */
@@ -70,10 +88,13 @@ module.exports = async function (context, myTimer) {
     due.push({ id: o.id, status: item.status, daysUntilDue: item.daysUntilDue, owner: o.owner });
 
     if (notified.length >= maxPerRun) continue;      /* still counted, just not mailed today */
-    if (!(await shouldNotify(o.id, item.status))) continue;
+    if (await recentlyNotified(o.id, item.status)) continue;
 
     try {
       const r = await notifyObligation(item, context);
+      /* Only a reminder that was actually sent starts the quiet period. A dry
+         run reports what it would do and changes nothing. */
+      if (r.sent) await recordNotified(o.id, item.status);
       notified.push({ id: o.id, status: item.status, ...r });
     } catch (e) {
       context.log.error(`notify failed for ${o.id}: ${e && e.message}`);
