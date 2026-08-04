@@ -44,6 +44,7 @@ module.exports = async function (context, req) {
       approver: doc.approver,
       reviewCadence: doc.reviewCadence,
       status: r.status,
+      source: doc.source || null,
       claims: r.claims,
       unsupportedClaims: r.unsupported,
       markdown: r.markdown

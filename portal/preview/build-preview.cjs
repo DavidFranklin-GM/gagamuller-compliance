@@ -103,7 +103,7 @@ for (const d of Object.values(DOCUMENTS)) {
   const r = renderDocument(d, state);
   documentBodies[d.id] = {
     id: d.id, title: d.title, type: d.type, tier: d.tier, owner: d.owner, approver: d.approver,
-    reviewCadence: d.reviewCadence, status: r.status, claims: r.claims,
+    reviewCadence: d.reviewCadence, status: r.status, source: d.source || null, claims: r.claims,
     unsupportedClaims: r.unsupported, markdown: r.markdown
   };
 }

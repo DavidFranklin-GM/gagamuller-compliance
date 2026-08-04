@@ -33,6 +33,14 @@ window.fetch = (url) => {
     }
     return json(F.evidence);
   }
+  /* Approving a referenced document is refused by the API, so the preview has
+     to refuse it too or the harness tests a behaviour that does not exist. */
+  if (p === 'documents/approve') {
+    return Promise.resolve({
+      ok: false, status: 409,
+      json: () => Promise.resolve({ error: 'Approve it in the controlled library.' })
+    });
+  }
   if (p === 'documents') {
     const id = q.get('id');
     return json(id ? F.documentBodies[id] : F.documentsIndex);

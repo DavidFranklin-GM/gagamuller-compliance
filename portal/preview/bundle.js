@@ -22551,10 +22551,17 @@
             doc.status.reason
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Markdown, { text: doc.markdown }),
-          doc.id !== "soa" && doc.id !== "readiness" && /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ApproveForm, { doc, onDone: () => {
+          doc.id !== "soa" && doc.id !== "readiness" && (doc.source ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Message, { kind: "warn", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("strong", { children: "Approved in the controlled library, not here." }),
+            " This is the controlled copy held at ",
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("code", { children: doc.source.path }),
+            " in the ",
+            doc.source.library,
+            ". Complete its own approval block there and increment the version; the change appears here at the next document register collection. Approving in two places would give you two records that disagree, and the library is the record of issue."
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ApproveForm, { doc, onDone: () => {
             loadIndex();
             api.document(sel).then(setDoc);
-          } })
+          } }))
         ] }) })
       ] })
     ] });
@@ -22851,6 +22858,13 @@
         });
       }
       return json(F.evidence);
+    }
+    if (p === "documents/approve") {
+      return Promise.resolve({
+        ok: false,
+        status: 409,
+        json: () => Promise.resolve({ error: "Approve it in the controlled library." })
+      });
     }
     if (p === "documents") {
       const id = q.get("id");
