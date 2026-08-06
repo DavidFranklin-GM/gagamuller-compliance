@@ -90,7 +90,19 @@ export default function Documents() {
               )}
               <Markdown text={doc.markdown} />
               {doc.id !== 'soa' && doc.id !== 'readiness' && (
-                <ApproveForm doc={doc} onDone={() => { loadIndex(); api.document(sel).then(setDoc); }} />
+                doc.source
+                  /* Approving here did nothing: documentStatus reads a
+                     referenced document's approval from the register snapshot
+                     and discards anything recorded through the portal. The form
+                     returned a success message and the status never moved. */
+                  ? <Message kind="warn">
+                      <strong>Approved in the controlled library, not here.</strong> This is the controlled copy
+                      held at <code>{doc.source.path}</code> in the {doc.source.library}. Complete its own
+                      approval block there and increment the version; the change appears here at the next
+                      document register collection. Approving in two places would give you two records that
+                      disagree, and the library is the record of issue.
+                    </Message>
+                  : <ApproveForm doc={doc} onDone={() => { loadIndex(); api.document(sel).then(setDoc); }} />
               )}
             </>
           )}

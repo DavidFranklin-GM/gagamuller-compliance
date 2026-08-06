@@ -50,6 +50,20 @@ module.exports = async function (context, req) {
   const doc = DOCUMENTS[body.documentId];
   if (!doc) return bad(context, 400, `Unknown document: ${body.documentId}`);
 
+  /* A referenced document is approved in the controlled library, and its status
+     here is read from the register snapshot - documentStatus discards any
+     approval recorded through this endpoint for such a document. Accepting one
+     produced a 201, a success message, and no change to the document, which is
+     worse than refusing: it looks like the control operated when it did not.
+     The library is the record of issue; approval belongs there. */
+  if (doc.source) {
+    return bad(context, 409,
+      `${doc.title} is the controlled copy held at ${doc.source.path} in the ${doc.source.library}. ` +
+      'Approve it there, in its own approval block, and the change is picked up at the next ' +
+      'document register collection. Recording approval here would create a second approval ' +
+      'record that disagrees with the library.');
+  }
+
   const version = String(body.version || '').trim();
   if (!/^\d+\.\d+$/.test(version)) {
     return bad(context, 400, 'A version in the form "1.0" is required. Approving without a version makes the record untraceable.');
