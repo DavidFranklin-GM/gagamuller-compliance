@@ -18,6 +18,7 @@
 
 const state = require("../shared/state");
 const { staleCollectors, describe } = require("../shared/freshness");
+const { COLLECTORS } = require("../shared/controls");
 
 module.exports = async function (context) {
   const [lastCollected, started] = await Promise.all([
@@ -28,7 +29,12 @@ module.exports = async function (context) {
   const stale = staleCollectors(lastCollected, new Date(), { started });
 
   if (!stale.length) {
-    const n = Object.keys(lastCollected || {}).length;
+    /* Count the collectors that were checked, not the keys in the evidence
+       table. ApproveDocument writes its record under `document-<id>`, so every
+       approved document added another key and the line drifted upwards - "all
+       11 collector(s)" when there are nine. A number in a log that quietly
+       counts something other than what it says is worse than no number. */
+    const n = Object.keys(COLLECTORS).length;
     context.log(`collection freshness: all ${n} collector(s) within tolerance`);
     return;
   }
