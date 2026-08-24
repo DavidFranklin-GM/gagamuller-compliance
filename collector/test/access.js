@@ -14,7 +14,29 @@
  */
 
 const assert = require('assert');
-const path = require('path');
+const Module = require('module');
+
+/**
+ * @azure/identity is stubbed BEFORE authorise is loaded.
+ *
+ * Without this the test passes locally and fails in CI, for a reason worth
+ * recording: DefaultAzureCredential finds the developer's `az login` and mints
+ * a real Graph token, so the local run quietly exercises a live credential and
+ * takes as long as the network does. A build agent has no such login, the
+ * credential chain runs to its timeout, and every case fails as 503. Neither
+ * behaviour is the one being tested.
+ */
+const realLoad = Module._load;
+Module._load = function (request) {
+  if (request === '@azure/identity') {
+    return {
+      DefaultAzureCredential: function () {
+        this.getToken = async () => ({ token: 'test-token', expiresOnTimestamp: Date.now() + 3600e3 });
+      }
+    };
+  }
+  return realLoad.apply(this, arguments);
+};
 
 const authorise = require('../shared/authorise');
 const { GROUP_ID, SMT_GROUP_ID, inGroups, MembershipCheckError } = authorise;
@@ -24,10 +46,7 @@ let passed = 0;
 const it = (n, f) => { const r = f(); const done = () => { passed++; console.log(`  ok  ${n}`); };
                        return r && r.then ? r.then(done) : done(); };
 
-/* The identity library is only reached through graphToken; stubbing the token
-   endpoint is more trouble than replacing fetch, which every path goes through
-   anyway. A token is minted by @azure/identity, so that must still resolve -
-   it does, because the module is a production dependency. */
+/* Graph itself is stubbed at fetch, which every path goes through. */
 function graph(groupsFor) {
   globalThis.fetch = async function (url, opt) {
     const u = String(url);
