@@ -1,7 +1,10 @@
 /**
- * GET /api/access — may the caller use the compliance portal?
+ * GET /api/access — which restricted tiles may the caller see?
  *
- * The hub asks this to decide whether to show the Compliance & Assurance tile.
+ * The hub asks this to decide whether to show the Compliance & Assurance tile
+ * and the SMT Feedback Portal tile. One question, one round trip: two calls to
+ * answer two halves of the same page load would double the cold-start cost of
+ * drawing the catalogue.
  * It exists because SWA `rolesSource` does not fire with a linked backend, so
  * `userRoles` never carries anything the catalogue could filter on.
  *
@@ -17,7 +20,7 @@
  * the person already knows.
  */
 
-const { principal, isMember } = require('../shared/authorise');
+const { principal, inGroups, GROUP_ID, SMT_GROUP_ID } = require('../shared/authorise');
 
 module.exports = async function (context, req) {
   const who = principal(req);
@@ -25,19 +28,19 @@ module.exports = async function (context, req) {
     context.res = {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-      body: { authenticated: false, compliance: false }
+      body: { authenticated: false, compliance: false, smt: false }
     };
     return;
   }
 
-  let allowed;
+  let member;
   try {
-    allowed = await isMember(who.userId || who.userDetails, context);
+    member = await inGroups(who.userId || who.userDetails, [GROUP_ID, SMT_GROUP_ID], context);
   } catch (e) {
-    /* 503, not 200 with compliance:false. The hub uses this to decide whether to
-       show the tile, and the portal to decide whether to tell someone they lack
-       access. Answering "false" when the truth is "unknown" produces a confident
-       lie - which is what a 15-second cold start was doing. */
+    /* 503, not 200 with everything false. The hub uses this to decide whether
+       to show the tiles, and the portal to decide whether to tell someone they
+       lack access. Answering "false" when the truth is "unknown" produces a
+       confident lie - which is what a 15-second cold start was doing. */
     context.res = {
       status: 503,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '5' },
@@ -56,7 +59,8 @@ module.exports = async function (context, req) {
     body: {
       authenticated: true,
       userDetails: who.userDetails,
-      compliance: allowed
+      compliance: member.includes(GROUP_ID),
+      smt: member.includes(SMT_GROUP_ID)
     }
   };
 };

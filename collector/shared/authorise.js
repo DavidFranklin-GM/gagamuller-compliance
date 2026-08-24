@@ -23,6 +23,13 @@
 const { DefaultAzureCredential } = require('@azure/identity');
 
 const GROUP_ID = process.env.COMPLIANCE_GROUP_ID || 'f83c6a06-4a3f-44a4-97f2-64155e3a17af';
+
+/* The SMT test group, whose members see the Feedback Portal tile on the hub. */
+const SMT_GROUP_ID = process.env.SMT_GROUP_ID || '6e40d69a-7f24-421d-860c-68e45c5a43b5';
+
+/* Separate from `decisions` because it is keyed by the set of groups asked
+   about, not by the person alone. */
+const groupDecisions = new Map();
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
 const credential = new DefaultAzureCredential();
@@ -129,6 +136,59 @@ async function isMember(userKey, context) {
 }
 
 /**
+ * Which of `groupIds` is this person in? Same transitive check as isMember,
+ * asked about several groups in one round trip.
+ *
+ * Added for the hub's catalogue, which now decides two tiles rather than one:
+ * Compliance & Assurance, and the SMT Feedback Portal. Asking twice would be
+ * two Graph calls on the same page load to answer one question.
+ *
+ * Same contract as isMember - throws rather than returning an empty list when
+ * the answer could not be established, and never caches a failure.
+ */
+async function inGroups(userKey, groupIds, context) {
+  const wanted = (groupIds || []).filter(Boolean);
+  if (!wanted.length) return [];
+
+  /* Keyed by the set asked about: a cached answer for one group must not be
+     read as an answer about another. */
+  const key = userKey + '|' + wanted.slice().sort().join(',');
+  const cached = groupDecisions.get(key);
+  if (cached && Date.now() < cached.expiresAt) return cached.value;
+
+  let value;
+  try {
+    const token = await graphToken();
+    if (!token) {
+      context && context.log.error('authorise: no Graph token');
+      throw new MembershipCheckError('no Graph token');
+    }
+    const r = await fetch(
+      `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(userKey)}/checkMemberGroups`,
+      {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ groupIds: wanted })
+      }
+    );
+    if (!r.ok) {
+      const body = await r.text().catch(() => '');
+      context && context.log.error(`authorise: Graph ${r.status} - ${body.slice(0, 200)}`);
+      throw new MembershipCheckError(`Graph returned ${r.status}`);
+    }
+    const j = await r.json();
+    value = Array.isArray(j.value) ? j.value : [];
+  } catch (e) {
+    if (e instanceof MembershipCheckError) throw e;
+    context && context.log.error(`authorise: ${e && e.message}`);
+    throw new MembershipCheckError(e && e.message);
+  }
+
+  groupDecisions.set(key, { value, expiresAt: Date.now() + CACHE_TTL_MS });
+  return value;
+}
+
+/**
  * Gate an HTTP function. Returns the principal when allowed, or null after
  * having already written the response.
  *
@@ -182,4 +242,5 @@ async function requireCompliance(context, req) {
   return who;
 }
 
-module.exports = { requireCompliance, principal, isMember, MembershipCheckError, GROUP_ID };
+module.exports = { requireCompliance, principal, isMember, inGroups, MembershipCheckError,
+                   GROUP_ID, SMT_GROUP_ID };
