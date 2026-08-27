@@ -39,7 +39,7 @@ Module._load = function (request) {
 };
 
 const authorise = require('../shared/authorise');
-const { GROUP_ID, SMT_GROUP_ID, inGroups, MembershipCheckError } = authorise;
+const { GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, inGroups, MembershipCheckError } = authorise;
 const getAccess = require('../GetAccess/index.js');
 
 let passed = 0;
@@ -76,8 +76,9 @@ function ctx() {
 (async function () {
   console.log('\ntile visibility\n');
 
-  await it('the two groups are different ids', () => {
-    assert.notStrictEqual(GROUP_ID, SMT_GROUP_ID);
+  await it('the three groups are different ids', () => {
+    const ids = [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID];
+    assert.strictEqual(new Set(ids).size, 3, 'two tiles would share a gate');
   });
 
   await it('a compliance member gets compliance only', async () => {
@@ -105,19 +106,37 @@ function ctx() {
     assert.strictEqual(c.res.body.smt, true);
   });
 
-  await it('being in neither is reported as neither', async () => {
+  await it('being in none is reported as none', async () => {
     graph(() => []);
     const c = ctx();
     await getAccess(c, reqAs('neither@gagamuller.com'));
     assert.strictEqual(c.res.body.compliance, false);
     assert.strictEqual(c.res.body.smt, false);
+    assert.strictEqual(c.res.body.onboarding, false);
   });
 
-  await it('both groups are asked about in one round trip', async () => {
+  /* The onboarding tile guards a report that names joiners and leavers, so it
+     must not be turned on by membership of one of the other two. */
+  await it('onboarding is answered from its own group alone', async () => {
+    graph(() => [ONBOARDING_GROUP_ID]);
+    let c = ctx();
+    await getAccess(c, reqAs('hr.only@gagamuller.com'));
+    assert.strictEqual(c.res.body.onboarding, true);
+    assert.strictEqual(c.res.body.compliance, false);
+    assert.strictEqual(c.res.body.smt, false);
+
+    graph(() => [GROUP_ID, SMT_GROUP_ID]);
+    c = ctx();
+    await getAccess(c, reqAs('not.hr@gagamuller.com'));
+    assert.strictEqual(c.res.body.onboarding, false, 'another group granted the onboarding tile');
+  });
+
+  await it('every group is asked about in one round trip', async () => {
     let calls = 0;
     graph((who, asked) => {
       calls++;
-      assert.deepStrictEqual(asked.slice().sort(), [GROUP_ID, SMT_GROUP_ID].sort());
+      assert.deepStrictEqual(asked.slice().sort(),
+                             [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].sort());
       return [];
     });
     const c = ctx();
@@ -154,6 +173,7 @@ function ctx() {
     assert.strictEqual(c.res.body.authenticated, false);
     assert.strictEqual(c.res.body.compliance, false);
     assert.strictEqual(c.res.body.smt, false);
+    assert.strictEqual(c.res.body.onboarding, false);
   });
 
   /* The cache is keyed by the set of groups asked about. If it were keyed by

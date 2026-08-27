@@ -27,6 +27,12 @@ const GROUP_ID = process.env.COMPLIANCE_GROUP_ID || 'f83c6a06-4a3f-44a4-97f2-641
 /* The SMT test group, whose members see the Feedback Portal tile on the hub. */
 const SMT_GROUP_ID = process.env.SMT_GROUP_ID || '6e40d69a-7f24-421d-860c-68e45c5a43b5';
 
+/* HR and IT, who see the On/Off Boarding tile. That report names joiners and
+   leavers with their dates, so the tile follows the same group that guards the
+   app itself - a tile linking somewhere you will be refused is worse than no
+   tile. */
+const ONBOARDING_GROUP_ID = process.env.ONBOARDING_GROUP_ID || '342ab58a-1967-4842-be60-cfe18124cd65';
+
 /* Separate from `decisions` because it is keyed by the set of groups asked
    about, not by the person alone. */
 const groupDecisions = new Map();
@@ -243,4 +249,4 @@ async function requireCompliance(context, req) {
 }
 
 module.exports = { requireCompliance, principal, isMember, inGroups, MembershipCheckError,
-                   GROUP_ID, SMT_GROUP_ID };
+                   GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID };

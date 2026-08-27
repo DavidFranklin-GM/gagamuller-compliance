@@ -1,8 +1,8 @@
 /**
  * GET /api/access — which restricted tiles may the caller see?
  *
- * The hub asks this to decide whether to show the Compliance & Assurance tile
- * and the SMT Feedback Portal tile. One question, one round trip: two calls to
+ * The hub asks this to decide whether to show the Compliance & Assurance tile,
+ * the SMT Feedback Portal tile and the On/Off Boarding tile. One question, one round trip: two calls to
  * answer two halves of the same page load would double the cold-start cost of
  * drawing the catalogue.
  * It exists because SWA `rolesSource` does not fire with a linked backend, so
@@ -20,7 +20,7 @@
  * the person already knows.
  */
 
-const { principal, inGroups, GROUP_ID, SMT_GROUP_ID } = require('../shared/authorise');
+const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID } = require('../shared/authorise');
 
 module.exports = async function (context, req) {
   const who = principal(req);
@@ -28,14 +28,15 @@ module.exports = async function (context, req) {
     context.res = {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-      body: { authenticated: false, compliance: false, smt: false }
+      body: { authenticated: false, compliance: false, smt: false, onboarding: false }
     };
     return;
   }
 
   let member;
   try {
-    member = await inGroups(who.userId || who.userDetails, [GROUP_ID, SMT_GROUP_ID], context);
+    member = await inGroups(who.userId || who.userDetails,
+                            [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID], context);
   } catch (e) {
     /* 503, not 200 with everything false. The hub uses this to decide whether
        to show the tiles, and the portal to decide whether to tell someone they
@@ -60,7 +61,8 @@ module.exports = async function (context, req) {
       authenticated: true,
       userDetails: who.userDetails,
       compliance: member.includes(GROUP_ID),
-      smt: member.includes(SMT_GROUP_ID)
+      smt: member.includes(SMT_GROUP_ID),
+      onboarding: member.includes(ONBOARDING_GROUP_ID)
     }
   };
 };
