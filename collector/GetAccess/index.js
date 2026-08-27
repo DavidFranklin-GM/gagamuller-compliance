@@ -21,12 +21,12 @@
  */
 
 const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID,
-        STANDARD_GROUP_IDS, TILE_GROUPS } = require('../shared/authorise');
+        STANDARD_GROUP_IDS, TILE_GROUPS, ADMIN_GROUP_ID } = require('../shared/authorise');
 
 /* Every id this endpoint has an opinion about, asked in one round trip. */
 const EXTRA_IDS = Object.keys(TILE_GROUPS)
   .reduce(function (all, name) { return all.concat(TILE_GROUPS[name]); }, []);
-const ALL_IDS = [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID]
+const ALL_IDS = [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, ADMIN_GROUP_ID]
   .concat(STANDARD_GROUP_IDS).concat(EXTRA_IDS)
   .filter(function (g, i, a) { return g && a.indexOf(g) === i; });
 
@@ -41,7 +41,8 @@ module.exports = async function (context, req) {
                           /* Named the same way whether or not anybody is signed
                              in, so the front end never sees a field appear and
                              disappear. */
-                          Object.keys(TILE_GROUPS).reduce(function (o, n) { o[n] = false; return o; }, {}))
+                          Object.keys(TILE_GROUPS).reduce(function (o, n) { o[n] = false; return o; }, {}),
+                          { admin: false })
     };
     return;
   }
@@ -85,4 +86,16 @@ module.exports = async function (context, req) {
   Object.keys(TILE_GROUPS).forEach(function (name) {
     context.res.body[name] = TILE_GROUPS[name].some(function (g) { return member.includes(g); });
   });
+
+  /* IT sees everything. Applied AFTER the individual gates so it cannot be
+     undone by one of them, and guarded on the id being set so an unset admin
+     group can never match. Visibility only - every app still decides for
+     itself who may read its data. */
+  const admin = !!ADMIN_GROUP_ID && member.includes(ADMIN_GROUP_ID);
+  context.res.body.admin = admin;
+  if (admin) {
+    Object.keys(context.res.body).forEach(function (k) {
+      if (context.res.body[k] === false) context.res.body[k] = true;
+    });
+  }
 };

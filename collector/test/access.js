@@ -41,10 +41,11 @@ Module._load = function (request) {
 /* TILE_GROUPS is read when the module loads - a missing setting should be a
    startup-shaped problem - so the cases below set it BEFORE the first require. */
 process.env.TILE_GROUPS = 'approvalmax:aaaaaaaa-0000-0000-0000-000000000001;itreporting:';
+process.env.ADMIN_GROUP_ID = 'dddddddd-0000-0000-0000-00000000000d';
 
 const authorise = require('../shared/authorise');
 const { GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
-        TILE_GROUPS, parseTileGroups, inGroups, MembershipCheckError } = authorise;
+        TILE_GROUPS, parseTileGroups, ADMIN_GROUP_ID, inGroups, MembershipCheckError } = authorise;
 const APPROVALMAX = TILE_GROUPS.approvalmax[0];
 const getAccess = require('../GetAccess/index.js');
 
@@ -225,6 +226,43 @@ function ctx() {
     assert.deepStrictEqual(parseTileGroups(''), {});
     assert.deepStrictEqual(parseTileGroups(';;'), {});
     assert.deepStrictEqual(parseTileGroups('nogroups:'), { nogroups: [] });
+  });
+
+  /* IT sees every tile. The point of the override is that nobody has to
+     remember to add them to each new group as it is created. */
+  await it('an admin sees every gate, from that group alone', async () => {
+    graph(() => [ADMIN_GROUP_ID]);
+    const c = ctx();
+    await getAccess(c, reqAs('it-admin@gagamuller.com'));
+    assert.strictEqual(c.res.body.admin, true);
+    ['compliance', 'smt', 'onboarding', 'standard'].concat(Object.keys(TILE_GROUPS))
+      .forEach(k => assert.strictEqual(c.res.body[k], true, k + ' was not granted to an admin'));
+  });
+
+  await it('a non-admin is not made one by any other group', async () => {
+    graph(() => [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].concat(STANDARD_GROUP_IDS));
+    const c = ctx();
+    await getAccess(c, reqAs('not-an-admin@gagamuller.com'));
+    assert.strictEqual(c.res.body.admin, false);
+    /* and the gates it did not earn stay shut */
+    Object.keys(TILE_GROUPS).forEach(k =>
+      assert.strictEqual(c.res.body[k], false, k + ' opened for a non-admin'));
+  });
+
+  /* The override is the one thing here that grants everything, so the case
+     where its id is absent has to be certain rather than assumed. */
+  await it('an unset admin group matches nobody', async () => {
+    const path = require('path');
+    const mod = path.join(__dirname, '..', 'shared', 'authorise.js');
+    const before = process.env.ADMIN_GROUP_ID;
+    process.env.ADMIN_GROUP_ID = '';
+    delete require.cache[require.resolve(mod)];
+    const fresh = require(mod);
+    assert.strictEqual(fresh.ADMIN_GROUP_ID, '',
+      'clearing the setting fell back to a default - the admin override could not be turned off');
+    if (before === undefined) delete process.env.ADMIN_GROUP_ID; else process.env.ADMIN_GROUP_ID = before;
+    delete require.cache[require.resolve(mod)];
+    require(mod);
   });
 
   await it('an unreachable directory is 503, not a denial', async () => {
