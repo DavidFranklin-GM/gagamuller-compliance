@@ -39,7 +39,8 @@ Module._load = function (request) {
 };
 
 const authorise = require('../shared/authorise');
-const { GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, inGroups, MembershipCheckError } = authorise;
+const { GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
+        inGroups, MembershipCheckError } = authorise;
 const getAccess = require('../GetAccess/index.js');
 
 let passed = 0;
@@ -133,15 +134,55 @@ function ctx() {
 
   await it('every group is asked about in one round trip', async () => {
     let calls = 0;
+    const expected = [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].concat(STANDARD_GROUP_IDS);
     graph((who, asked) => {
       calls++;
-      assert.deepStrictEqual(asked.slice().sort(),
-                             [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].sort());
+      assert.deepStrictEqual(asked.slice().sort(), expected.slice().sort());
+      /* checkMemberGroups refuses more than 20 ids. Nowhere near it today, but
+         this list grows every time a country is added. */
+      assert.ok(asked.length <= 20, 'checkMemberGroups takes at most 20 ids');
       return [];
     });
     const c = ctx();
     await getAccess(c, reqAs('one.call@gagamuller.com'));
     assert.strictEqual(calls, 1);
+  });
+
+  /* The everyday tiles hang off `standard`, so this decides whether an ordinary
+     member of staff sees a catalogue at all. */
+  await it('any one regional group makes somebody standard', async () => {
+    for (const g of STANDARD_GROUP_IDS) {
+      graph(() => [g]);
+      const c = ctx();
+      await getAccess(c, reqAs('region-' + g + '@gagamuller.com'));
+      assert.strictEqual(c.res.body.standard, true, 'group ' + g + ' did not grant standard');
+      assert.strictEqual(c.res.body.compliance, false);
+      assert.strictEqual(c.res.body.onboarding, false);
+    }
+  });
+
+  await it('somebody in no regional group is not standard', async () => {
+    graph(() => []);
+    const c = ctx();
+    await getAccess(c, reqAs('no-region@gagamuller.com'));
+    assert.strictEqual(c.res.body.standard, false);
+  });
+
+  /* A restricted group must not stand in for the everyday one, or somebody
+     added to compliance would silently gain the whole catalogue. */
+  await it('a restricted group alone does not make somebody standard', async () => {
+    graph(() => [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID]);
+    const c = ctx();
+    await getAccess(c, reqAs('restricted-only@gagamuller.com'));
+    assert.strictEqual(c.res.body.standard, false, 'a restricted group granted the everyday tiles');
+    assert.strictEqual(c.res.body.compliance, true);
+  });
+
+  await it('the regional groups are five distinct ids, none shared with a restricted one', () => {
+    assert.strictEqual(new Set(STANDARD_GROUP_IDS).size, STANDARD_GROUP_IDS.length, 'duplicate regional id');
+    [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].forEach(g => {
+      assert.ok(STANDARD_GROUP_IDS.indexOf(g) < 0, 'a restricted group is also in the regional list');
+    });
   });
 
   await it('an unreachable directory is 503, not a denial', async () => {

@@ -33,6 +33,24 @@ const SMT_GROUP_ID = process.env.SMT_GROUP_ID || '6e40d69a-7f24-421d-860c-68e45c
    tile. */
 const ONBOARDING_GROUP_ID = process.env.ONBOARDING_GROUP_ID || '342ab58a-1967-4842-be60-cfe18124cd65';
 
+/* The regional staff groups. Membership of ANY of them is what makes somebody
+   an ordinary member of staff for the catalogue's purposes, and that is what
+   the everyday tiles are gated on.
+
+   A LIST, and configurable, because these are dynamic groups keyed on
+   user.country and the countries change. There is no group for Pakistan today
+   and five staff there sit outside all five, so adding the sixth has to be an
+   app setting rather than a release.
+   Order does not matter; any one of them is enough. */
+const STANDARD_GROUP_IDS = (process.env.STANDARD_GROUP_IDS ||
+  [
+    'e9116335-9add-4c25-84be-f4d58ba88ab7', /* GM-IRE-DUSERS */
+    '888a2865-d002-473f-b273-5e2832d9c40d', /* GM-FIN-DUSERS */
+    'a356e1fd-cf01-460d-809c-e4622ac732f5', /* GM-UK-DUSERS  */
+    'f10629da-211c-4ad3-afb7-3bb377cecd4c', /* GM-US-DUSERS  */
+    '959be596-2017-45cb-b028-e9c594893125'  /* GM-CAN-DUSERS */
+  ].join(',')).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
 /* Separate from `decisions` because it is keyed by the set of groups asked
    about, not by the person alone. */
 const groupDecisions = new Map();
@@ -249,4 +267,4 @@ async function requireCompliance(context, req) {
 }
 
 module.exports = { requireCompliance, principal, isMember, inGroups, MembershipCheckError,
-                   GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID };
+                   GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS };

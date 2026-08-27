@@ -20,7 +20,8 @@
  * the person already knows.
  */
 
-const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID } = require('../shared/authorise');
+const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID,
+        STANDARD_GROUP_IDS } = require('../shared/authorise');
 
 module.exports = async function (context, req) {
   const who = principal(req);
@@ -28,7 +29,7 @@ module.exports = async function (context, req) {
     context.res = {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-      body: { authenticated: false, compliance: false, smt: false, onboarding: false }
+      body: { authenticated: false, compliance: false, smt: false, onboarding: false, standard: false }
     };
     return;
   }
@@ -36,7 +37,8 @@ module.exports = async function (context, req) {
   let member;
   try {
     member = await inGroups(who.userId || who.userDetails,
-                            [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID], context);
+                            [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID]
+                              .concat(STANDARD_GROUP_IDS), context);
   } catch (e) {
     /* 503, not 200 with everything false. The hub uses this to decide whether
        to show the tiles, and the portal to decide whether to tell someone they
@@ -62,7 +64,10 @@ module.exports = async function (context, req) {
       userDetails: who.userDetails,
       compliance: member.includes(GROUP_ID),
       smt: member.includes(SMT_GROUP_ID),
-      onboarding: member.includes(ONBOARDING_GROUP_ID)
+      onboarding: member.includes(ONBOARDING_GROUP_ID),
+      /* Any one regional group is enough: they partition staff by country, so
+         nobody is in two and everybody who works here should be in one. */
+      standard: STANDARD_GROUP_IDS.some(function (g) { return member.includes(g); })
     }
   };
 };
