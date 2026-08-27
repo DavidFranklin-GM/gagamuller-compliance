@@ -38,9 +38,14 @@ Module._load = function (request) {
   return realLoad.apply(this, arguments);
 };
 
+/* TILE_GROUPS is read when the module loads - a missing setting should be a
+   startup-shaped problem - so the cases below set it BEFORE the first require. */
+process.env.TILE_GROUPS = 'approvalmax:aaaaaaaa-0000-0000-0000-000000000001;itreporting:';
+
 const authorise = require('../shared/authorise');
 const { GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
-        inGroups, MembershipCheckError } = authorise;
+        TILE_GROUPS, parseTileGroups, inGroups, MembershipCheckError } = authorise;
+const APPROVALMAX = TILE_GROUPS.approvalmax[0];
 const getAccess = require('../GetAccess/index.js');
 
 let passed = 0;
@@ -183,6 +188,43 @@ function ctx() {
     [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].forEach(g => {
       assert.ok(STANDARD_GROUP_IDS.indexOf(g) < 0, 'a restricted group is also in the regional list');
     });
+  });
+
+  /* Gates declared in TILE_GROUPS, so a new view is an app setting rather than
+     a release. */
+  await it('a configured tile group grants its own field only', async () => {
+    graph(() => [APPROVALMAX]);
+    const c = ctx();
+    await getAccess(c, reqAs('approvalmax-user@gagamuller.com'));
+    assert.strictEqual(c.res.body.approvalmax, true);
+    assert.strictEqual(c.res.body.standard, false, 'a tile group granted the everyday catalogue');
+    assert.strictEqual(c.res.body.compliance, false);
+  });
+
+  /* The reason this case exists: IT Reporting is declared but its group does
+     not exist yet. It must be HIDDEN in the meantime, not shown to everyone. */
+  await it('a declared gate with no ids yet is false, not missing', async () => {
+    graph(() => [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].concat(STANDARD_GROUP_IDS));
+    const c = ctx();
+    await getAccess(c, reqAs('everything-else@gagamuller.com'));
+    assert.strictEqual(c.res.body.itreporting, false, 'an empty gate let somebody through');
+    assert.ok('itreporting' in c.res.body, 'the field vanished rather than being false');
+    assert.strictEqual(c.res.body.standard, true);
+  });
+
+  await it('the fields are present for an anonymous caller too', async () => {
+    const c = ctx();
+    await getAccess(c, { headers: {} });
+    Object.keys(TILE_GROUPS).forEach(n => {
+      assert.strictEqual(c.res.body[n], false, n + ' missing when signed out');
+    });
+  });
+
+  await it('tile group config survives the shapes people actually type', () => {
+    assert.deepStrictEqual(parseTileGroups(' a : x | y ; b : z '), { a: ['x', 'y'], b: ['z'] });
+    assert.deepStrictEqual(parseTileGroups(''), {});
+    assert.deepStrictEqual(parseTileGroups(';;'), {});
+    assert.deepStrictEqual(parseTileGroups('nogroups:'), { nogroups: [] });
   });
 
   await it('an unreachable directory is 503, not a denial', async () => {

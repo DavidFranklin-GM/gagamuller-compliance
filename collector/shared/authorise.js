@@ -51,6 +51,39 @@ const STANDARD_GROUP_IDS = (process.env.STANDARD_GROUP_IDS ||
     '959be596-2017-45cb-b028-e9c594893125'  /* GM-CAN-DUSERS */
   ].join(',')).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 
+/**
+ * Extra gates, as configuration rather than code.
+ *
+ * Every tile added to the hub so far has meant editing this file, GetAccess and
+ * the front end. The first two are the ones that keep catching people out, and
+ * there are more views coming: ApprovalMax and IT Reporting now, others after.
+ * So further gates are declared in one app setting instead:
+ *
+ *   TILE_GROUPS="approvalmax:<id>|<id>;itreporting:<id>"
+ *
+ * Names become response fields, so the hub gates a tile with
+ * requiresGroup: "approvalmax" and nothing here changes. A name with NO ids is
+ * legal and means nobody - which is the honest state for a view whose group has
+ * not been created yet, and it hides the tile rather than showing it to all.
+ *
+ * The three original gates keep their own settings; they predate this and
+ * changing them buys nothing.
+ */
+function parseTileGroups(raw) {
+  const out = {};
+  String(raw || '').split(';').forEach(function (entry) {
+    const bits = entry.split(':');
+    const name = (bits[0] || '').trim();
+    if (!name) return;
+    /* Pipe-separated, because the semicolon and comma are already spoken for
+       and a nested comma is where this kind of config usually goes wrong. */
+    out[name] = (bits.slice(1).join(':') || '')
+      .split('|').map(function (x) { return x.trim(); }).filter(Boolean);
+  });
+  return out;
+}
+const TILE_GROUPS = parseTileGroups(process.env.TILE_GROUPS);
+
 /* Separate from `decisions` because it is keyed by the set of groups asked
    about, not by the person alone. */
 const groupDecisions = new Map();
@@ -267,4 +300,5 @@ async function requireCompliance(context, req) {
 }
 
 module.exports = { requireCompliance, principal, isMember, inGroups, MembershipCheckError,
-                   GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS };
+                   GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
+                   TILE_GROUPS, parseTileGroups };
