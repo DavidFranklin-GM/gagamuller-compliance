@@ -21,7 +21,14 @@
  */
 
 const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID,
-        STANDARD_GROUP_IDS } = require('../shared/authorise');
+        STANDARD_GROUP_IDS, TILE_GROUPS } = require('../shared/authorise');
+
+/* Every id this endpoint has an opinion about, asked in one round trip. */
+const EXTRA_IDS = Object.keys(TILE_GROUPS)
+  .reduce(function (all, name) { return all.concat(TILE_GROUPS[name]); }, []);
+const ALL_IDS = [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID]
+  .concat(STANDARD_GROUP_IDS).concat(EXTRA_IDS)
+  .filter(function (g, i, a) { return g && a.indexOf(g) === i; });
 
 module.exports = async function (context, req) {
   const who = principal(req);
@@ -29,16 +36,19 @@ module.exports = async function (context, req) {
     context.res = {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-      body: { authenticated: false, compliance: false, smt: false, onboarding: false, standard: false }
+      body: Object.assign({ authenticated: false, compliance: false, smt: false,
+                            onboarding: false, standard: false },
+                          /* Named the same way whether or not anybody is signed
+                             in, so the front end never sees a field appear and
+                             disappear. */
+                          Object.keys(TILE_GROUPS).reduce(function (o, n) { o[n] = false; return o; }, {}))
     };
     return;
   }
 
   let member;
   try {
-    member = await inGroups(who.userId || who.userDetails,
-                            [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID]
-                              .concat(STANDARD_GROUP_IDS), context);
+    member = await inGroups(who.userId || who.userDetails, ALL_IDS, context);
   } catch (e) {
     /* 503, not 200 with everything false. The hub uses this to decide whether
        to show the tiles, and the portal to decide whether to tell someone they
@@ -70,4 +80,9 @@ module.exports = async function (context, req) {
       standard: STANDARD_GROUP_IDS.some(function (g) { return member.includes(g); })
     }
   };
+  /* A configured gate with no ids yet resolves to false - hidden, not shown to
+     everyone - which is the safe direction for a view waiting on its group. */
+  Object.keys(TILE_GROUPS).forEach(function (name) {
+    context.res.body[name] = TILE_GROUPS[name].some(function (g) { return member.includes(g); });
+  });
 };
