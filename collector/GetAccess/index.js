@@ -21,13 +21,13 @@
  */
 
 const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID,
-        STANDARD_GROUP_IDS, TILE_GROUPS, ADMIN_GROUP_ID } = require('../shared/authorise');
+        STANDARD_GROUP_IDS, TILE_GROUPS, FULL_VIEW_GROUP_IDS } = require('../shared/authorise');
 
 /* Every id this endpoint has an opinion about, asked in one round trip. */
 const EXTRA_IDS = Object.keys(TILE_GROUPS)
   .reduce(function (all, name) { return all.concat(TILE_GROUPS[name]); }, []);
-const ALL_IDS = [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, ADMIN_GROUP_ID]
-  .concat(STANDARD_GROUP_IDS).concat(EXTRA_IDS)
+const ALL_IDS = [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID]
+  .concat(FULL_VIEW_GROUP_IDS).concat(STANDARD_GROUP_IDS).concat(EXTRA_IDS)
   .filter(function (g, i, a) { return g && a.indexOf(g) === i; });
 
 module.exports = async function (context, req) {
@@ -42,7 +42,7 @@ module.exports = async function (context, req) {
                              in, so the front end never sees a field appear and
                              disappear. */
                           Object.keys(TILE_GROUPS).reduce(function (o, n) { o[n] = false; return o; }, {}),
-                          { admin: false })
+                          { fullView: false })
     };
     return;
   }
@@ -87,13 +87,13 @@ module.exports = async function (context, req) {
     context.res.body[name] = TILE_GROUPS[name].some(function (g) { return member.includes(g); });
   });
 
-  /* IT sees everything. Applied AFTER the individual gates so it cannot be
-     undone by one of them, and guarded on the id being set so an unset admin
-     group can never match. Visibility only - every app still decides for
-     itself who may read its data. */
-  const admin = !!ADMIN_GROUP_ID && member.includes(ADMIN_GROUP_ID);
-  context.res.body.admin = admin;
-  if (admin) {
+  /* IT and the leadership team see everything. Applied AFTER the individual
+     gates so it cannot be undone by one of them, and `some` over a filtered
+     list so an unset setting can never match. Visibility only - every app still
+     decides for itself who may read its data. */
+  const fullView = FULL_VIEW_GROUP_IDS.some(function (g) { return member.includes(g); });
+  context.res.body.fullView = fullView;
+  if (fullView) {
     Object.keys(context.res.body).forEach(function (k) {
       if (context.res.body[k] === false) context.res.body[k] = true;
     });
