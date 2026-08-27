@@ -41,11 +41,11 @@ Module._load = function (request) {
 /* TILE_GROUPS is read when the module loads - a missing setting should be a
    startup-shaped problem - so the cases below set it BEFORE the first require. */
 process.env.TILE_GROUPS = 'approvalmax:aaaaaaaa-0000-0000-0000-000000000001;itreporting:';
-process.env.ADMIN_GROUP_ID = 'dddddddd-0000-0000-0000-00000000000d';
+process.env.FULL_VIEW_GROUP_IDS = 'dddddddd-0000-0000-0000-00000000000d,55555555-0000-0000-0000-000000000005';
 
 const authorise = require('../shared/authorise');
 const { GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
-        TILE_GROUPS, parseTileGroups, ADMIN_GROUP_ID, inGroups, MembershipCheckError } = authorise;
+        TILE_GROUPS, parseTileGroups, FULL_VIEW_GROUP_IDS, inGroups, MembershipCheckError } = authorise;
 const APPROVALMAX = TILE_GROUPS.approvalmax[0];
 const getAccess = require('../GetAccess/index.js');
 
@@ -228,39 +228,62 @@ function ctx() {
     assert.deepStrictEqual(parseTileGroups('nogroups:'), { nogroups: [] });
   });
 
-  /* IT sees every tile. The point of the override is that nobody has to
-     remember to add them to each new group as it is created. */
-  await it('an admin sees every gate, from that group alone', async () => {
-    graph(() => [ADMIN_GROUP_ID]);
-    const c = ctx();
-    await getAccess(c, reqAs('it-admin@gagamuller.com'));
-    assert.strictEqual(c.res.body.admin, true);
-    ['compliance', 'smt', 'onboarding', 'standard'].concat(Object.keys(TILE_GROUPS))
-      .forEach(k => assert.strictEqual(c.res.body[k], true, k + ' was not granted to an admin'));
+  /* IT and the leadership team see every tile. The point of the override is
+     that nobody has to remember to add them to each new group. EVERY group in
+     the list has to work on its own - one of them silently doing nothing is
+     precisely the failure that would go unnoticed. */
+  await it('each full-view group grants every gate on its own', async () => {
+    for (const g of FULL_VIEW_GROUP_IDS) {
+      graph(() => [g]);
+      const c = ctx();
+      await getAccess(c, reqAs('full-' + g + '@gagamuller.com'));
+      assert.strictEqual(c.res.body.fullView, true, g + ' did not grant the full view');
+      ['compliance', 'smt', 'onboarding', 'standard'].concat(Object.keys(TILE_GROUPS))
+        .forEach(k => assert.strictEqual(c.res.body[k], true, g + ' did not grant ' + k));
+    }
   });
 
-  await it('a non-admin is not made one by any other group', async () => {
+  await it('no other group confers the full view', async () => {
     graph(() => [GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID].concat(STANDARD_GROUP_IDS));
     const c = ctx();
-    await getAccess(c, reqAs('not-an-admin@gagamuller.com'));
-    assert.strictEqual(c.res.body.admin, false);
+    await getAccess(c, reqAs('not-full-view@gagamuller.com'));
+    assert.strictEqual(c.res.body.fullView, false);
     /* and the gates it did not earn stay shut */
     Object.keys(TILE_GROUPS).forEach(k =>
-      assert.strictEqual(c.res.body[k], false, k + ' opened for a non-admin'));
+      assert.strictEqual(c.res.body[k], false, k + ' opened without its group'));
   });
 
   /* The override is the one thing here that grants everything, so the case
      where its id is absent has to be certain rather than assumed. */
-  await it('an unset admin group matches nobody', async () => {
+  await it('an unset full-view setting matches nobody', async () => {
     const path = require('path');
     const mod = path.join(__dirname, '..', 'shared', 'authorise.js');
-    const before = process.env.ADMIN_GROUP_ID;
-    process.env.ADMIN_GROUP_ID = '';
+    const keep = { f: process.env.FULL_VIEW_GROUP_IDS, a: process.env.ADMIN_GROUP_ID };
+    process.env.FULL_VIEW_GROUP_IDS = '';
+    delete process.env.ADMIN_GROUP_ID;
     delete require.cache[require.resolve(mod)];
     const fresh = require(mod);
-    assert.strictEqual(fresh.ADMIN_GROUP_ID, '',
-      'clearing the setting fell back to a default - the admin override could not be turned off');
-    if (before === undefined) delete process.env.ADMIN_GROUP_ID; else process.env.ADMIN_GROUP_ID = before;
+    assert.deepStrictEqual(fresh.FULL_VIEW_GROUP_IDS, [],
+      'clearing the setting fell back to a default - the override could not be turned off');
+    process.env.FULL_VIEW_GROUP_IDS = keep.f;
+    if (keep.a === undefined) delete process.env.ADMIN_GROUP_ID; else process.env.ADMIN_GROUP_ID = keep.a;
+    delete require.cache[require.resolve(mod)];
+    require(mod);
+  });
+
+  /* The old single-value setting is still on the Function App. It has to keep
+     working until it is replaced, or the deploy takes IT's view away. */
+  await it('the old ADMIN_GROUP_ID setting still works', async () => {
+    const path = require('path');
+    const mod = path.join(__dirname, '..', 'shared', 'authorise.js');
+    const keep = process.env.FULL_VIEW_GROUP_IDS;
+    delete process.env.FULL_VIEW_GROUP_IDS;
+    process.env.ADMIN_GROUP_ID = 'eeeeeeee-0000-0000-0000-00000000000e';
+    delete require.cache[require.resolve(mod)];
+    const fresh = require(mod);
+    assert.deepStrictEqual(fresh.FULL_VIEW_GROUP_IDS, ['eeeeeeee-0000-0000-0000-00000000000e']);
+    process.env.FULL_VIEW_GROUP_IDS = keep;
+    delete process.env.ADMIN_GROUP_ID;
     delete require.cache[require.resolve(mod)];
     require(mod);
   });

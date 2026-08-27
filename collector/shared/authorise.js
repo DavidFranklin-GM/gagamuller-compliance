@@ -35,7 +35,10 @@ const ONBOARDING_GROUP_ID = process.env.ONBOARDING_GROUP_ID || '342ab58a-1967-48
 
 /* The regional staff groups. Membership of ANY of them is what makes somebody
    an ordinary member of staff for the catalogue's purposes, and that is what
-   the everyday tiles are gated on.
+   the everyday tiles are gated on. Functional groups stay out of this list:
+   Finance gets the everyday apps by also being in a regional group, and a
+   functional group here would grant them a second way and hide the day the
+   regional one stopped working.
 
    A LIST, and configurable, because these are dynamic groups keyed on
    user.country and the countries change. There is no group for Pakistan today
@@ -52,26 +55,34 @@ const STANDARD_GROUP_IDS = (process.env.STANDARD_GROUP_IDS ||
   ].join(',')).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 
 /**
- * IT administrators, who see every tile.
+ * The groups that see every tile: IT administrators and senior leadership.
  *
- * A deliberate override rather than membership of all eight groups: keeping IT
- * in each group as it is created is the sort of housekeeping that gets missed,
- * and it would also put them in groups that mean something else - being in
- * GM-Portal-SMT should mean you are an SMT tester, not that you administer the
- * estate.
+ * A deliberate override rather than membership of every group: keeping these
+ * people in each group as it is created is the sort of housekeeping that gets
+ * missed, and it would also put them in groups that mean something else -
+ * being in GM-Portal-SMT should mean you are an SMT tester, not that you
+ * administer the estate or sit on the leadership team.
+ *
+ * A LIST, because it is already two groups with different reasons for being
+ * there: GM-IT-Admin administers the estate, GM-SLT-Users simply needs to see
+ * all of it. Calling the answer `admin` for both would have been wrong.
  *
  * It is an override on VISIBILITY only. Every app still enforces its own
  * authorisation: the tile appears, and the app decides. Nothing here grants
  * anybody data.
  *
  * NO DEFAULT, unlike the gates above, and the difference is functional rather
- * than stylistic. With a default in the source, setting ADMIN_GROUP_ID="" falls
+ * than stylistic. With a default in the source, clearing the setting falls
  * straight back to it - so the one switch that grants everything could not be
- * turned off without a release. Unset now means nobody, which is the state this
+ * turned off without a release. Unset means nobody, which is the state this
  * should fail to. A test asserts it, because that is not obvious from reading
- * the line. The id lives in the app settings beside the other groups.
+ * the line. The ids live in the app settings beside the other groups.
+ *
+ * ADMIN_GROUP_ID is still read as a fallback so the setting that is already on
+ * the Function App keeps working until FULL_VIEW_GROUP_IDS replaces it.
  */
-const ADMIN_GROUP_ID = (process.env.ADMIN_GROUP_ID || '').trim();
+const FULL_VIEW_GROUP_IDS = (process.env.FULL_VIEW_GROUP_IDS || process.env.ADMIN_GROUP_ID || '')
+  .split(',').map(function (x) { return x.trim(); }).filter(Boolean);
 
 /**
  * Extra gates, as configuration rather than code.
@@ -323,4 +334,4 @@ async function requireCompliance(context, req) {
 
 module.exports = { requireCompliance, principal, isMember, inGroups, MembershipCheckError,
                    GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
-                   TILE_GROUPS, parseTileGroups, ADMIN_GROUP_ID };
+                   TILE_GROUPS, parseTileGroups, FULL_VIEW_GROUP_IDS };
