@@ -52,6 +52,28 @@ const STANDARD_GROUP_IDS = (process.env.STANDARD_GROUP_IDS ||
   ].join(',')).split(',').map(function (s) { return s.trim(); }).filter(Boolean);
 
 /**
+ * IT administrators, who see every tile.
+ *
+ * A deliberate override rather than membership of all eight groups: keeping IT
+ * in each group as it is created is the sort of housekeeping that gets missed,
+ * and it would also put them in groups that mean something else - being in
+ * GM-Portal-SMT should mean you are an SMT tester, not that you administer the
+ * estate.
+ *
+ * It is an override on VISIBILITY only. Every app still enforces its own
+ * authorisation: the tile appears, and the app decides. Nothing here grants
+ * anybody data.
+ *
+ * NO DEFAULT, unlike the gates above, and the difference is functional rather
+ * than stylistic. With a default in the source, setting ADMIN_GROUP_ID="" falls
+ * straight back to it - so the one switch that grants everything could not be
+ * turned off without a release. Unset now means nobody, which is the state this
+ * should fail to. A test asserts it, because that is not obvious from reading
+ * the line. The id lives in the app settings beside the other groups.
+ */
+const ADMIN_GROUP_ID = (process.env.ADMIN_GROUP_ID || '').trim();
+
+/**
  * Extra gates, as configuration rather than code.
  *
  * Every tile added to the hub so far has meant editing this file, GetAccess and
@@ -301,4 +323,4 @@ async function requireCompliance(context, req) {
 
 module.exports = { requireCompliance, principal, isMember, inGroups, MembershipCheckError,
                    GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
-                   TILE_GROUPS, parseTileGroups };
+                   TILE_GROUPS, parseTileGroups, ADMIN_GROUP_ID };
