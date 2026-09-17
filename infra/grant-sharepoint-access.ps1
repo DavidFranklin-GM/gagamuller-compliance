@@ -45,10 +45,10 @@ foreach ($m in 'Microsoft.Graph.Authentication','Microsoft.Graph.Applications') 
 }
 
 Write-Host '1. Resolving the function app managed identity...' -ForegroundColor Cyan
-$miObjectId = az functionapp identity show `
-  --name $FunctionAppName --resource-group $ResourceGroup --query principalId -o tsv
+$miObjectId = ([string](az functionapp identity show `
+  --name $FunctionAppName --resource-group $ResourceGroup --query principalId -o tsv)).Trim()
 if (-not $miObjectId) { throw "No system-assigned identity on $FunctionAppName." }
-$miAppId = az ad sp show --id $miObjectId --query appId -o tsv
+$miAppId = ([string](az ad sp show --id $miObjectId --query appId -o tsv)).Trim()
 Write-Host "   object id : $miObjectId"
 Write-Host "   app id    : $miAppId"
 
@@ -72,7 +72,7 @@ if ($existing) {
   Write-Host '   granted' -ForegroundColor Green
 }
 
-Write-Host '3. Granting read on the ISMS site only...' -ForegroundColor Cyan
+Write-Host "3. Granting read on $SitePath only..." -ForegroundColor Cyan
 $site = Invoke-MgGraphRequest -Method GET `
   -Uri "https://graph.microsoft.com/v1.0/sites/$($SiteHostname):$($SitePath)"
 Write-Host "   site: $($site.displayName)  [$($site.id)]"
@@ -88,14 +88,29 @@ if ($already) {
 } elseif ($WhatIfOnly) {
   Write-Host "   WOULD GRANT 'read' on this site to $miAppId" -ForegroundColor Yellow
 } else {
+  <#
+    The body is serialised here rather than handed over as a hashtable.
+
+    Invoke-MgGraphRequest serialises a hashtable itself, and on the values az
+    returns it walks into the string's own .Chars indexer instead of treating
+    the string as a primitive, then fails with
+
+      Self referencing loop detected for property 'Value' ...
+      Path 'grantedToIdentities[0].application.id.Chars'
+
+    which reads like a Graph problem and is not one. Converting to JSON first,
+    with the ids cast to plain strings, gives the cmdlet nothing to recurse into.
+  #>
+  $body = @{
+    roles = @('read')
+    grantedToIdentities = @(@{
+      application = @{ id = [string]$miAppId; displayName = [string]$FunctionAppName }
+    })
+  } | ConvertTo-Json -Depth 6 -Compress
+
   Invoke-MgGraphRequest -Method POST `
     -Uri "https://graph.microsoft.com/v1.0/sites/$($site.id)/permissions" `
-    -Body @{
-      roles = @('read')
-      grantedToIdentities = @(@{
-        application = @{ id = $miAppId; displayName = $FunctionAppName }
-      })
-    } | Out-Null
+    -Body $body -ContentType 'application/json' | Out-Null
   Write-Host '   granted read' -ForegroundColor Green
 }
 
@@ -103,4 +118,4 @@ Write-Host ''
 Write-Host 'Verify with:' -ForegroundColor Yellow
 Write-Host "  Invoke-MgGraphRequest -Method GET -Uri `"https://graph.microsoft.com/v1.0/sites/$($site.id)/permissions`""
 Write-Host ''
-Write-Host 'The collector can now read this one library, and write nothing anywhere.' -ForegroundColor Green
+Write-Host 'The collector can now read this one site, and write nothing anywhere.' -ForegroundColor Green
