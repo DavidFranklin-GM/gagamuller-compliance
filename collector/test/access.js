@@ -40,7 +40,7 @@ Module._load = function (request) {
 
 /* TILE_GROUPS is read when the module loads - a missing setting should be a
    startup-shaped problem - so the cases below set it BEFORE the first require. */
-process.env.TILE_GROUPS = 'approvalmax:aaaaaaaa-0000-0000-0000-000000000001;itreporting:';
+process.env.TILE_GROUPS = 'approvalmax:aaaaaaaa-0000-0000-0000-000000000001;itreporting:;itbudget:bbbbbbbb-0000-0000-0000-00000000000b';
 process.env.FULL_VIEW_GROUP_IDS = 'dddddddd-0000-0000-0000-00000000000d,55555555-0000-0000-0000-000000000005';
 
 const authorise = require('../shared/authorise');
@@ -239,8 +239,24 @@ function ctx() {
       await getAccess(c, reqAs('full-' + g + '@gagamuller.com'));
       assert.strictEqual(c.res.body.fullView, true, g + ' did not grant the full view');
       ['compliance', 'smt', 'onboarding', 'standard'].concat(Object.keys(TILE_GROUPS))
+        .filter(k => k !== 'itbudget')
         .forEach(k => assert.strictEqual(c.res.body[k], true, g + ' did not grant ' + k));
     }
+  });
+
+  /* The IT Budget report is for three named people. IT and the leadership team
+     see everything else, but not this - and its own group still opens it. */
+  await it('the full view does not open a private tile; its own group does', async () => {
+    for (const g of FULL_VIEW_GROUP_IDS) {
+      graph(() => [g]);
+      const c = ctx();
+      await getAccess(c, reqAs('full-' + g + '@gagamuller.com'));
+      assert.strictEqual(c.res.body.itbudget, false, g + ' opened the private itbudget tile');
+    }
+    graph(() => [TILE_GROUPS.itbudget[0]]);
+    const c = ctx();
+    await getAccess(c, reqAs('budget-holder@gagamuller.com'));
+    assert.strictEqual(c.res.body.itbudget, true, 'GM-ITBudget-Users did not open its own tile');
   });
 
   await it('no other group confers the full view', async () => {
