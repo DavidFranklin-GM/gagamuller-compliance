@@ -23,6 +23,10 @@
 const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID,
         STANDARD_GROUP_IDS, TILE_GROUPS, FULL_VIEW_GROUP_IDS } = require('../shared/authorise');
 
+/* Tiles the full view does not open. The IT Budget report is for three named
+   people (GM-ITBudget-Users), not for all of IT and the leadership team. */
+const PRIVATE_TILES = ['itbudget'];
+
 /* Every id this endpoint has an opinion about, asked in one round trip. */
 const EXTRA_IDS = Object.keys(TILE_GROUPS)
   .reduce(function (all, name) { return all.concat(TILE_GROUPS[name]); }, []);
@@ -90,12 +94,14 @@ module.exports = async function (context, req) {
   /* IT and the leadership team see everything. Applied AFTER the individual
      gates so it cannot be undone by one of them, and `some` over a filtered
      list so an unset setting can never match. Visibility only - every app still
-     decides for itself who may read its data. */
+     decides for itself who may read its data.
+     PRIVATE_TILES are the exception: named people only, so membership of IT or
+     the leadership team is not enough to be offered them. */
   const fullView = FULL_VIEW_GROUP_IDS.some(function (g) { return member.includes(g); });
   context.res.body.fullView = fullView;
   if (fullView) {
     Object.keys(context.res.body).forEach(function (k) {
-      if (context.res.body[k] === false) context.res.body[k] = true;
+      if (context.res.body[k] === false && PRIVATE_TILES.indexOf(k) < 0) context.res.body[k] = true;
     });
   }
 };
