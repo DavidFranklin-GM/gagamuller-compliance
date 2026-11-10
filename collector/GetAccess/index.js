@@ -24,8 +24,9 @@ const { principal, inGroups, GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID,
         STANDARD_GROUP_IDS, TILE_GROUPS, FULL_VIEW_GROUP_IDS } = require('../shared/authorise');
 
 /* Tiles the full view does not open. The IT Budget report is for three named
-   people (GM-ITBudget-Users), not for all of IT and the leadership team. */
-const PRIVATE_TILES = ['itbudget'];
+   people (GM-ITBudget-Users), and the Application Delivery Report, with its
+   security findings, is for GM-App-Dev - not for all of IT and the leadership team. */
+const PRIVATE_TILES = ['itbudget', 'appdelivery'];
 
 /* Every id this endpoint has an opinion about, asked in one round trip. */
 const EXTRA_IDS = Object.keys(TILE_GROUPS)
