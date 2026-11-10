@@ -195,6 +195,9 @@ resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
       http20Enabled: true
       netFrameworkVersion: 'v8.0'
       nodeVersion: '~24'
+      /* Node 24 on Windows ships only as 64-bit. A 32-bit worker (the Consumption
+         default) finds no Node 24, falls back to an ancient Node and fails to start. */
+      use32BitWorkerProcess: false
       appSettings: [
         { name: 'FUNCTIONS_EXTENSION_VERSION', value: '~4' }
         { name: 'FUNCTIONS_WORKER_RUNTIME', value: 'node' }
