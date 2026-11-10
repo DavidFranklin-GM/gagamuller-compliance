@@ -194,11 +194,11 @@ resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
       ftpsState: 'Disabled'
       http20Enabled: true
       netFrameworkVersion: 'v8.0'
-      nodeVersion: '~22'
+      nodeVersion: '~24'
       appSettings: [
         { name: 'FUNCTIONS_EXTENSION_VERSION', value: '~4' }
         { name: 'FUNCTIONS_WORKER_RUNTIME', value: 'node' }
-        { name: 'WEBSITE_NODE_DEFAULT_VERSION', value: '~22' }
+        { name: 'WEBSITE_NODE_DEFAULT_VERSION', value: '~24' }
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: insights.properties.ConnectionString }
 
         /* Identity-based host storage: no AzureWebJobsStorage connection string. */
