@@ -40,7 +40,7 @@ permissions:
 
 env:
   FUNCTION_APP: func-gm-compliance-prod
-  NODE_VERSION: '22'     # matches nodeVersion in infra/main.bicep
+  NODE_VERSION: '24'     # matches nodeVersion in infra/main.bicep; checked against the live app before deploying
 
 jobs:
   verify:
@@ -115,6 +115,29 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      # The app's Node version is a setting on the app, not part of the package, so
+      # nothing here changes it - and main.bicep is not redeployed by this workflow.
+      # That is how the app kept running end-of-life Node 20 for months after this
+      # file and main.bicep moved to 22. Stop before deploying code built and tested
+      # on one Node version onto a host running another; fix the app setting (or
+      # redeploy main.bicep), then re-run.
+      # Node 24 on Windows is 64-bit only: on a 32-bit worker the host finds no
+      # Node 24, falls back to an ancient Node and does not start at all.
+      - name: Confirm the app runs the Node version this was built for
+        run: |
+          live=$(az functionapp config appsettings list -g rg-compliance -n "$FUNCTION_APP" \
+            --query "[?name=='WEBSITE_NODE_DEFAULT_VERSION'].value" -o tsv)
+          bits32=$(az functionapp config show -g rg-compliance -n "$FUNCTION_APP" --query use32BitWorkerProcess -o tsv)
+          echo "WEBSITE_NODE_DEFAULT_VERSION on $FUNCTION_APP: ${live:-unset}; 32-bit worker: $bits32; built with Node $NODE_VERSION"
+          if [ "$live" != "~$NODE_VERSION" ]; then
+            echo "::error::$FUNCTION_APP runs Node ${live:-unset}, but this deploy was built and tested on Node $NODE_VERSION. Set WEBSITE_NODE_DEFAULT_VERSION=~$NODE_VERSION on the app, then re-run."
+            exit 1
+          fi
+          if [ "$bits32" != "false" ]; then
+            echo "::error::$FUNCTION_APP uses a 32-bit worker; Node $NODE_VERSION needs 64-bit. Set use32BitWorkerProcess=false, then re-run."
+            exit 1
+          fi
 
       - uses: Azure/functions-action@v1
         with:
