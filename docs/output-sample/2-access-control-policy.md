@@ -9,11 +9,11 @@
 | **Owner** | Information Security Manager |
 | **Approver** | Managing Director |
 | **Review cadence** | annual |
-| **Status** | UNSUPPORTED |
+| **Status** | UNKNOWN |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
 | **Generated** | 25 July 2026 |
 
-> **This document is not currently valid as audit evidence.** Approved and in date, but 1 claim(s) it makes are not currently backed by a completed review.
+> **This document is not currently valid as audit evidence.** Held in the ISMS Library at 01-Policies/GML-IT-PO-00019 - Access Control Policy.docx, but no document register snapshot has been collected yet.
 
 ## 1. Purpose
 

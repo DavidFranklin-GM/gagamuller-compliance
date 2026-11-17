@@ -13,7 +13,7 @@
 | **Approved** | Not yet approved |
 | **Generated** | 25 July 2026 |
 
-> **This document is not currently valid as audit evidence.** Held in the ISMS Library at 02-Procedures/01 - Control of Documented Information.docx, but no document register snapshot has been collected yet.
+> **This document is not currently valid as audit evidence.** Held in the ISMS Library at 02-Procedures/GML-IT-PR-00016 - Control of Documented Information Procedure.docx, but no document register snapshot has been collected yet.
 
 ## 1. Purpose
 

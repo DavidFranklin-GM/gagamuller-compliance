@@ -9,9 +9,11 @@
 | **Owner** | Internal Auditor |
 | **Approver** | Managing Director |
 | **Review cadence** | annual |
-| **Status** | CURRENT |
+| **Status** | UNKNOWN |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
 | **Generated** | 25 July 2026 |
+
+> **This document is not currently valid as audit evidence.** Held in the ISMS Library at 02-Procedures/GML-IT-PR-00003 - Internal Audit Procedure.docx, but no document register snapshot has been collected yet.
 
 ## 1. Purpose
 
