@@ -9,9 +9,11 @@
 | **Owner** | IT Manager |
 | **Approver** | Managing Director |
 | **Review cadence** | annual |
-| **Status** | CURRENT |
+| **Status** | UNKNOWN |
 | **Approved** | 26 June 2026 by D. Franklin, IT Director |
 | **Generated** | 25 July 2026 |
+
+> **This document is not currently valid as audit evidence.** Held in the ISMS Library at 02-Procedures/BCMC Testing and plan/GML-IT-MN-00005 - Business Continuity Plan.docx, but no document register snapshot has been collected yet.
 
 ## 1. Purpose
 

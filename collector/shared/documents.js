@@ -27,7 +27,7 @@ const DOCUMENTS = {
   /* ---------- Tier 1: management system core ---------- */
   informationSecurityPolicy: {
     id: 'informationSecurityPolicy',
-    source: { library: 'ISMS Library', path: '01-Policies/07 - Information Security Policy.docx' },
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00018 - Information Security Policy.docx' },
     title: 'Information Security Policy',
     type: 'policy',
     tier: 1,
@@ -42,7 +42,7 @@ const DOCUMENTS = {
 
   ismsScope: {
     id: 'ismsScope',
-    source: { library: 'ISMS Library', path: '05-Section 4-Context of the Organisation/ISMS Scope-4.3.docx' },
+    source: { library: 'ISMS Library', path: '05-Section 4-Context of the Organisation/GML-IT-MN-00002 - ISMS Scope Statement.docx' },
     title: 'ISMS Scope and Context',
     type: 'record',
     tier: 1,
@@ -72,7 +72,7 @@ const DOCUMENTS = {
 
   riskMethodology: {
     id: 'riskMethodology',
-    source: { library: 'ISMS Library', path: '07-Section 6-Planning/MSS_DOC_6.1-Methodology.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00012 - Risk Management Procedure.docx' },
     title: 'Risk Assessment and Treatment Methodology',
     type: 'procedure',
     tier: 1,
@@ -103,7 +103,7 @@ const DOCUMENTS = {
   /* ---------- Tier 2: operational policies ---------- */
   accessControlPolicy: {
     id: 'accessControlPolicy',
-    source: { library: 'ISMS Library', path: '01-Policies/01 - Access Control Policy.docx' },
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00019 - Access Control Policy.docx' },
     title: 'Access Control Policy',
     type: 'policy',
     tier: 2,
@@ -132,7 +132,7 @@ const DOCUMENTS = {
 
   classificationPolicy: {
     id: 'classificationPolicy',
-    source: { library: 'ISMS Library', path: '01-Policies/06 - Information Classification and Handling Policy.docx' },
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00022 - Information Classification and Handling Policy.docx' },
     title: 'Information Classification and Handling Policy',
     type: 'policy',
     tier: 2,
@@ -217,7 +217,7 @@ const DOCUMENTS = {
 
   networkSecurityPolicy: {
     id: 'networkSecurityPolicy',
-    source: { library: 'ISMS Library', path: '01-Policies/12 - Cloud Security Policy.docx' },
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00023 - Cloud Security Policy.docx' },
     title: 'Network and Cloud Security Policy',
     type: 'policy',
     tier: 2,
@@ -232,7 +232,7 @@ const DOCUMENTS = {
 
   backupPolicy: {
     id: 'backupPolicy',
-    source: { library: 'ISMS Library', path: '01-Policies/04 - Back Up Policy.docx' },
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00015 - Backup and Recovery Policy.docx' },
     title: 'Backup and Availability Policy',
     type: 'policy',
     tier: 2,
@@ -247,7 +247,7 @@ const DOCUMENTS = {
 
   supplierSecurityPolicy: {
     id: 'supplierSecurityPolicy',
-    source: { library: 'ISMS Library', path: '01-Policies/14 - Supplier Security Policy.docx' },
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00020 - Supplier Security Policy.docx' },
     title: 'Supplier and Third-Party Security Policy',
     type: 'policy',
     tier: 2,
@@ -290,7 +290,7 @@ const DOCUMENTS = {
 
   incidentResponsePlan: {
     id: 'incidentResponsePlan',
-    source: { library: 'ISMS Library', path: '02-Procedures/15 - Incident Management Procedure.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00002 - Incident Management Procedure.docx' },
     title: 'Information Security Incident Response Plan',
     type: 'procedure',
     tier: 2,
@@ -305,7 +305,7 @@ const DOCUMENTS = {
 
   businessContinuityPlan: {
     id: 'businessContinuityPlan',
-    source: { library: 'ISMS Library', path: '02-Procedures/BCMC Testing and plan/Business Continuity Plan.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/BCMC Testing and plan/GML-IT-MN-00005 - Business Continuity Plan.docx' },
     title: 'Business Continuity and Disaster Recovery Plan',
     type: 'procedure',
     tier: 2,
@@ -320,7 +320,7 @@ const DOCUMENTS = {
 
   privacyPolicy: {
     id: 'privacyPolicy',
-    source: { library: 'ISMS Library', path: '01-Policies/13 - Privacy Policy.docx' },
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00024 - Privacy Policy.docx' },
     title: 'Data Protection and Privacy Policy',
     type: 'policy',
     tier: 2,
@@ -335,7 +335,7 @@ const DOCUMENTS = {
 
   legalRegister: {
     id: 'legalRegister',
-    source: { library: 'ISMS Library', path: '02-Procedures/05 - Legal Requirements Identification and  Compliance.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00013 - Legal and Regulatory Compliance Procedure.docx' },
     title: 'Legal, Regulatory and Contractual Requirements Register',
     type: 'register',
     tier: 2,
@@ -351,7 +351,7 @@ const DOCUMENTS = {
   /* ---------- Tier 3: management system procedures ---------- */
   documentControlProcedure: {
     id: 'documentControlProcedure',
-    source: { library: 'ISMS Library', path: '02-Procedures/01 - Control of Documented Information.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00016 - Control of Documented Information Procedure.docx' },
     title: 'Document and Record Control Procedure',
     type: 'procedure',
     tier: 3,
@@ -366,7 +366,7 @@ const DOCUMENTS = {
 
   internalAuditProcedure: {
     id: 'internalAuditProcedure',
-    source: { library: 'ISMS Library', path: '02-Procedures/02 - Internal Audit.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00003 - Internal Audit Procedure.docx' },
     title: 'Internal Audit Procedure and Programme',
     type: 'procedure',
     tier: 3,
@@ -381,7 +381,7 @@ const DOCUMENTS = {
 
   managementReviewProcedure: {
     id: 'managementReviewProcedure',
-    source: { library: 'ISMS Library', path: '02-Procedures/04 - Management Review.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00004 - Management Review Procedure.docx' },
     title: 'Management Review Procedure',
     type: 'procedure',
     tier: 3,
@@ -396,7 +396,7 @@ const DOCUMENTS = {
 
   improvementProcedure: {
     id: 'improvementProcedure',
-    source: { library: 'ISMS Library', path: '02-Procedures/03 - NC and CA Procedure.docx' },
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00005 - Nonconformity and Corrective Action Procedure.docx' },
     title: 'Nonconformity, Corrective Action and Improvement Procedure',
     type: 'procedure',
     tier: 3,
