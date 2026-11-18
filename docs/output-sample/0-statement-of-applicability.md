@@ -13,10 +13,10 @@ This Statement of Applicability records, for each of the 93 Annex A controls, wh
 | Controls in Annex A | 93 |
 | Applicable | 93 |
 | Excluded (with justification) | 0 |
-| Applicable **and currently evidenced** | 81 |
-| Applicable but not currently evidenced | 12 |
+| Applicable **and currently evidenced** | 56 |
+| Applicable but not currently evidenced | 37 |
 
-**Evidenced: 87% of applicable controls.**
+**Evidenced: 60% of applicable controls.**
 
 This figure counts only controls with evidence that is current: a collector that has run recently, an obligation completed within its cadence, or an approved and in-date document. Controls that are merely *mapped* are excluded from it. That makes the number lower than most tools would report and considerably more useful — it is an estimate of what would survive sampling.
 
@@ -30,11 +30,11 @@ This figure counts only controls with evidence that is current: a collector that
 | A.5.4 | Management responsibilities | Yes | UNEVIDENCED | Management requires all personnel to apply security in line with the policy set. | — |
 | A.5.5 | Contact with authorities | Yes | EVIDENCED | Contacts with relevant authorities, including data protection supervisory authorities, are maintained. | Document: Security Roles, Responsibilities and Authorities |
 | A.5.6 | Contact with special interest groups | Yes | EVIDENCED | Contact is maintained with security forums and vendor advisory channels. | Document: Security Roles, Responsibilities and Authorities |
-| A.5.7 | Threat intelligence | Yes | EVIDENCED | Threat information is collected and analysed, including Microsoft Defender and Entra risk signals. | Automated: signInRisk; Document: Vulnerability and Patch Management Policy |
-| A.5.8 | Information security in project management | Yes | EVIDENCED | Security requirements are addressed in project and change planning. | Document: Secure Development and Change Management Policy |
+| A.5.7 | Threat intelligence | Yes | EVIDENCED | Threat information is collected and analysed, including Microsoft Defender and Entra risk signals. | Automated: signInRisk |
+| A.5.8 | Information security in project management | Yes | UNEVIDENCED | Security requirements are addressed in project and change planning. | — |
 | A.5.9 | Inventory of information and other associated assets | Yes | EVIDENCED | An inventory of information assets, applications and cloud resources is maintained and owned. Azure resources are collected automatically. | Automated: intuneCompliance, azureResources; Review: assetInventoryReview; Document: Asset Management Policy |
-| A.5.10 | Acceptable use of information and other associated assets | Yes | EVIDENCED | Acceptable use rules are documented and accepted by personnel. | Automated: intuneCompliance; Review: assetInventoryReview; Document: Acceptable Use and Remote Working Policy |
-| A.5.11 | Return of assets | Yes | EVIDENCED | Assets are returned on termination or change of employment. | Review: assetInventoryReview; Document: Acceptable Use and Remote Working Policy |
+| A.5.10 | Acceptable use of information and other associated assets | Yes | EVIDENCED | Acceptable use rules are documented and accepted by personnel. | Automated: intuneCompliance; Review: assetInventoryReview |
+| A.5.11 | Return of assets | Yes | EVIDENCED | Assets are returned on termination or change of employment. | Review: assetInventoryReview |
 | A.5.12 | Classification of information | Yes | EVIDENCED | Information is classified according to confidentiality, integrity and availability needs. | Review: assetInventoryReview |
 | A.5.13 | Labelling of information | Yes | UNEVIDENCED | Labelling follows the classification scheme, applied through Microsoft Purview sensitivity labels. | — |
 | A.5.14 | Information transfer | Yes | UNEVIDENCED | Transfer rules cover electronic, physical and verbal transfer, with encryption in transit enforced. | — |
@@ -51,7 +51,7 @@ This figure counts only controls with evidence that is current: a collector that
 | A.5.25 | Assessment and decision on information security events | Yes | EVIDENCED | Events are assessed and classified to decide whether they are incidents. | Review: incidentReview |
 | A.5.26 | Response to information security incidents | Yes | EVIDENCED | Incidents are responded to according to documented procedures. | Review: incidentReview |
 | A.5.27 | Learning from information security incidents | Yes | EVIDENCED | Incidents are reviewed quarterly and the knowledge used to strengthen controls. | Review: incidentReview |
-| A.5.28 | Collection of evidence | Yes | EVIDENCED | Evidence is collected and preserved with integrity. This platform hashes every artefact and stores it under an immutability policy. | Review: incidentReview; Document: Logging and Monitoring Policy |
+| A.5.28 | Collection of evidence | Yes | EVIDENCED | Evidence is collected and preserved with integrity. This platform hashes every artefact and stores it under an immutability policy. | Review: incidentReview |
 | A.5.29 | Information security during disruption | Yes | EVIDENCED | Security is maintained during disruption, not suspended for expediency. | Review: backupRestoreTest, businessContinuityTest |
 | A.5.30 | ICT readiness for business continuity | Yes | EVIDENCED | ICT continuity requirements are defined and exercised at least annually. | Review: backupRestoreTest, businessContinuityTest |
 | A.5.31 | Legal, statutory, regulatory and contractual requirements | Yes | EVIDENCED | Applicable requirements, including GDPR across our operating countries, are identified and kept current. | Review: legalRegisterReview |
@@ -72,63 +72,63 @@ This figure counts only controls with evidence that is current: a collector that
 | A.6.4 | Disciplinary process | Yes | EVIDENCED | A disciplinary process exists for security policy violations and is communicated. | Document: People Security Policy |
 | A.6.5 | Responsibilities after termination or change of employment | Yes | EVIDENCED | Ongoing obligations are defined and communicated on leaving or changing role. | Document: People Security Policy |
 | A.6.6 | Confidentiality or non-disclosure agreements | Yes | EVIDENCED | Confidentiality agreements are in place and reviewed. | Document: People Security Policy |
-| A.6.7 | Remote working | Yes | EVIDENCED | Remote working security is addressed through device compliance and Conditional Access rather than network location. | Document: Acceptable Use and Remote Working Policy |
+| A.6.7 | Remote working | Yes | UNEVIDENCED | Remote working security is addressed through device compliance and Conditional Access rather than network location. | — |
 | A.6.8 | Information security event reporting | Yes | EVIDENCED | Personnel have a defined, low-friction channel to report security events. | Review: incidentReview; Document: People Security Policy |
 
 ## A.7 Physical controls
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.7.1 | Physical security perimeters | Yes | EVIDENCED | Physical perimeters are provided by the serviced office operator and by Microsoft for Azure regions. Reliance is evidenced through their certifications. | Document: Physical and Environmental Security Policy |
-| A.7.2 | Physical entry | Yes | EVIDENCED | Entry controls are operated by the office provider; access lists are reviewed. | Document: Physical and Environmental Security Policy |
-| A.7.3 | Securing offices, rooms and facilities | Yes | EVIDENCED | Offices are secured by the building operator. No production systems are hosted on premises. | Document: Physical and Environmental Security Policy |
-| A.7.4 | Physical security monitoring | Yes | EVIDENCED | Monitoring is operated by the office provider and by Microsoft for data centres. | Document: Physical and Environmental Security Policy |
-| A.7.5 | Protecting against physical and environmental threats | Yes | EVIDENCED | Environmental protection is inherited from the office provider and Azure region design. | Document: Physical and Environmental Security Policy |
-| A.7.6 | Working in secure areas | Yes | EVIDENCED | No designated secure areas are operated by GagaMuller; the control is satisfied by the absence of on-premises production facilities and by provider controls. | Document: Physical and Environmental Security Policy |
-| A.7.7 | Clear desk and clear screen | Yes | EVIDENCED | Clear desk and screen requirements apply to all locations including home working; screen lock is enforced by Intune policy. | Document: Acceptable Use and Remote Working Policy |
-| A.7.8 | Equipment siting and protection | Yes | EVIDENCED | End-user equipment protection is addressed through the acceptable use and remote working policies. | Document: Acceptable Use and Remote Working Policy |
-| A.7.9 | Security of assets off-premises | Yes | EVIDENCED | Laptops off-premises are protected by disk encryption, compliance policy and remote wipe. | Document: Acceptable Use and Remote Working Policy |
-| A.7.10 | Storage media | Yes | EVIDENCED | Removable media use is restricted by endpoint policy; storage is cloud-based by default. | Document: Acceptable Use and Remote Working Policy |
-| A.7.11 | Supporting utilities | Yes | EVIDENCED | Power and cooling resilience is inherited from the office provider and Azure. | Document: Physical and Environmental Security Policy |
-| A.7.12 | Cabling security | Yes | EVIDENCED | Cabling is managed by the office provider. No GagaMuller-operated network infrastructure carries production data. | Document: Physical and Environmental Security Policy |
-| A.7.13 | Equipment maintenance | Yes | EVIDENCED | End-user device maintenance follows vendor support; no owned production hardware exists. | Document: Physical and Environmental Security Policy |
+| A.7.1 | Physical security perimeters | Yes | UNEVIDENCED | Physical perimeters are provided by the serviced office operator and by Microsoft for Azure regions. Reliance is evidenced through their certifications. | — |
+| A.7.2 | Physical entry | Yes | UNEVIDENCED | Entry controls are operated by the office provider; access lists are reviewed. | — |
+| A.7.3 | Securing offices, rooms and facilities | Yes | UNEVIDENCED | Offices are secured by the building operator. No production systems are hosted on premises. | — |
+| A.7.4 | Physical security monitoring | Yes | UNEVIDENCED | Monitoring is operated by the office provider and by Microsoft for data centres. | — |
+| A.7.5 | Protecting against physical and environmental threats | Yes | UNEVIDENCED | Environmental protection is inherited from the office provider and Azure region design. | — |
+| A.7.6 | Working in secure areas | Yes | UNEVIDENCED | No designated secure areas are operated by GagaMuller; the control is satisfied by the absence of on-premises production facilities and by provider controls. | — |
+| A.7.7 | Clear desk and clear screen | Yes | UNEVIDENCED | Clear desk and screen requirements apply to all locations including home working; screen lock is enforced by Intune policy. | — |
+| A.7.8 | Equipment siting and protection | Yes | UNEVIDENCED | End-user equipment protection is addressed through the acceptable use and remote working policies. | — |
+| A.7.9 | Security of assets off-premises | Yes | UNEVIDENCED | Laptops off-premises are protected by disk encryption, compliance policy and remote wipe. | — |
+| A.7.10 | Storage media | Yes | UNEVIDENCED | Removable media use is restricted by endpoint policy; storage is cloud-based by default. | — |
+| A.7.11 | Supporting utilities | Yes | UNEVIDENCED | Power and cooling resilience is inherited from the office provider and Azure. | — |
+| A.7.12 | Cabling security | Yes | UNEVIDENCED | Cabling is managed by the office provider. No GagaMuller-operated network infrastructure carries production data. | — |
+| A.7.13 | Equipment maintenance | Yes | UNEVIDENCED | End-user device maintenance follows vendor support; no owned production hardware exists. | — |
 | A.7.14 | Secure disposal or re-use of equipment | Yes | EVIDENCED | Devices are wiped before disposal or reissue, with certificates of destruction retained where a third party disposes of them. | Document: Asset Management Policy |
 
 ## A.8 Technological controls
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.8.1 | User endpoint devices | Yes | EVIDENCED | Endpoints are enrolled in Intune with compliance policy; state is collected automatically. | Automated: intuneCompliance; Document: Acceptable Use and Remote Working Policy |
+| A.8.1 | User endpoint devices | Yes | EVIDENCED | Endpoints are enrolled in Intune with compliance policy; state is collected automatically. | Automated: intuneCompliance |
 | A.8.2 | Privileged access rights | Yes | EVIDENCED | Privileged roles are restricted, reviewed quarterly and collected automatically from Entra ID. | Automated: entraUsers, entraPrivilegedRoles, conditionalAccess; Review: privilegedAccessReview, conditionalAccessExemptionReview |
 | A.8.3 | Information access restriction | Yes | EVIDENCED | Access to information is restricted per the access control policy and enforced at the application gateway. | Automated: conditionalAccess |
 | A.8.4 | Access to source code | Yes | UNEVIDENCED | Repository access is restricted, with branch protection and review required before merge. | — |
 | A.8.5 | Secure authentication | Yes | EVIDENCED | Authentication is centralised in Entra ID with MFA and phishing-resistant methods; registration state is collected automatically. | Automated: entraMfa, conditionalAccess; Review: conditionalAccessExemptionReview |
 | A.8.6 | Capacity management | Yes | UNEVIDENCED | Capacity is monitored; hosting scales on demand and is reviewed against usage. | — |
-| A.8.7 | Protection against malware | Yes | EVIDENCED | Defender for Endpoint is deployed and its state forms part of device compliance. | Automated: intuneCompliance; Document: Vulnerability and Patch Management Policy |
-| A.8.8 | Management of technical vulnerabilities | Yes | EVIDENCED | Vulnerabilities are identified through dependency scanning, static analysis and periodic penetration testing, then remediated on a risk basis. | Automated: intuneCompliance; Review: vulnerabilityAssessment; Document: Vulnerability and Patch Management Policy |
+| A.8.7 | Protection against malware | Yes | EVIDENCED | Defender for Endpoint is deployed and its state forms part of device compliance. | Automated: intuneCompliance |
+| A.8.8 | Management of technical vulnerabilities | Yes | EVIDENCED | Vulnerabilities are identified through dependency scanning, static analysis and periodic penetration testing, then remediated on a risk basis. | Automated: intuneCompliance; Review: vulnerabilityAssessment |
 | A.8.9 | Configuration management | Yes | EVIDENCED | Infrastructure is defined as code and application configuration is version controlled; drift is detectable by comparison with collected evidence. | Automated: intuneCompliance, azureResources; Document: Asset Management Policy |
 | A.8.10 | Information deletion | Yes | EVIDENCED | Information is deleted when no longer required, subject to documented retention periods. | Review: assetInventoryReview |
 | A.8.11 | Data masking | Yes | UNEVIDENCED | Personal data exposure is minimised in application interfaces and evidence artefacts. | — |
 | A.8.12 | Data leakage prevention | Yes | UNEVIDENCED | DLP policies apply in Microsoft 365; applications are reviewed for unintended data exposure. | — |
 | A.8.13 | Information backup | Yes | EVIDENCED | Backups are taken per the backup policy and restoration is tested quarterly. | Review: backupRestoreTest |
 | A.8.14 | Redundancy of information processing facilities | Yes | EVIDENCED | Redundancy is provided by zone-redundant Azure services in line with availability requirements. | Review: businessContinuityTest |
-| A.8.15 | Logging | Yes | EVIDENCED | Security-relevant events are logged, including sign-in and audit logs retained in Entra ID and Application Insights. | Automated: signInRisk; Document: Logging and Monitoring Policy |
-| A.8.16 | Monitoring activities | Yes | EVIDENCED | Anomalous activity is monitored through Entra ID Protection risk detections, collected automatically. | Automated: signInRisk; Document: Logging and Monitoring Policy |
-| A.8.17 | Clock synchronization | Yes | EVIDENCED | Clocks are synchronised by the platform, ensuring log and evidence timestamps are comparable. | Document: Logging and Monitoring Policy |
+| A.8.15 | Logging | Yes | EVIDENCED | Security-relevant events are logged, including sign-in and audit logs retained in Entra ID and Application Insights. | Automated: signInRisk |
+| A.8.16 | Monitoring activities | Yes | EVIDENCED | Anomalous activity is monitored through Entra ID Protection risk detections, collected automatically. | Automated: signInRisk |
+| A.8.17 | Clock synchronization | Yes | UNEVIDENCED | Clocks are synchronised by the platform, ensuring log and evidence timestamps are comparable. | — |
 | A.8.18 | Use of privileged utility programs | Yes | UNEVIDENCED | Privileged utilities are restricted by endpoint policy and administrative role. | — |
-| A.8.19 | Installation of software on operational systems | Yes | EVIDENCED | Software installation is controlled through Intune; production deployment is via pipeline only. | Document: Acceptable Use and Remote Working Policy |
+| A.8.19 | Installation of software on operational systems | Yes | UNEVIDENCED | Software installation is controlled through Intune; production deployment is via pipeline only. | — |
 | A.8.20 | Networks security | Yes | EVIDENCED | Network security is provided by platform controls: TLS enforcement, HTTPS-only, and identity-based rather than network-based access control. | Automated: azureResources |
 | A.8.21 | Security of network services | Yes | EVIDENCED | Security features of platform network services are identified and enabled. | Automated: azureResources |
 | A.8.22 | Segregation of networks | Yes | UNEVIDENCED | Segregation is achieved by tenancy and identity boundaries rather than network segmentation, appropriate to a fully cloud-hosted estate. | — |
-| A.8.23 | Web filtering | Yes | EVIDENCED | Access to malicious sites is restricted through Defender for Endpoint web protection. | Document: Vulnerability and Patch Management Policy |
-| A.8.24 | Use of cryptography | Yes | EVIDENCED | A cryptography policy defines TLS 1.2 minimum in transit and platform encryption at rest; keys are managed by Azure. | Automated: secretExpiry; Document: Cryptography Policy |
-| A.8.25 | Secure development life cycle | Yes | EVIDENCED | Secure development rules apply across the application estate, with review before merge. | Document: Secure Development and Change Management Policy |
-| A.8.26 | Application security requirements | Yes | EVIDENCED | Security requirements are defined for applications, informed by OWASP ASVS. | Document: Secure Development and Change Management Policy |
-| A.8.27 | Secure system architecture and engineering principles | Yes | EVIDENCED | Secure design principles are applied, including least privilege and no stored secrets where managed identity is available. | Document: Secure Development and Change Management Policy |
-| A.8.28 | Secure coding | Yes | EVIDENCED | Secure coding practices are applied and verified by static analysis in the pipeline. | Document: Secure Development and Change Management Policy |
-| A.8.29 | Security testing in development and acceptance | Yes | EVIDENCED | Security testing is performed before release, including dependency and secret scanning. | Review: vulnerabilityAssessment; Document: Secure Development and Change Management Policy |
-| A.8.30 | Outsourced development | Yes | EVIDENCED | Where development is outsourced, the same security requirements and review gates apply. | Document: Secure Development and Change Management Policy |
-| A.8.31 | Separation of development, test and production environments | Yes | EVIDENCED | Environments are separated, with production deployment gated by pipeline. | Review: vulnerabilityAssessment; Document: Secure Development and Change Management Policy |
-| A.8.32 | Change management | Yes | EVIDENCED | Changes follow a documented process with review, approval and traceability to source control. | Document: Secure Development and Change Management Policy |
-| A.8.33 | Test information | Yes | EVIDENCED | Production personal data is not used as test data; test data is synthetic or masked. | Document: Secure Development and Change Management Policy |
+| A.8.23 | Web filtering | Yes | UNEVIDENCED | Access to malicious sites is restricted through Defender for Endpoint web protection. | — |
+| A.8.24 | Use of cryptography | Yes | EVIDENCED | A cryptography policy defines TLS 1.2 minimum in transit and platform encryption at rest; keys are managed by Azure. | Automated: secretExpiry |
+| A.8.25 | Secure development life cycle | Yes | UNEVIDENCED | Secure development rules apply across the application estate, with review before merge. | — |
+| A.8.26 | Application security requirements | Yes | UNEVIDENCED | Security requirements are defined for applications, informed by OWASP ASVS. | — |
+| A.8.27 | Secure system architecture and engineering principles | Yes | UNEVIDENCED | Secure design principles are applied, including least privilege and no stored secrets where managed identity is available. | — |
+| A.8.28 | Secure coding | Yes | UNEVIDENCED | Secure coding practices are applied and verified by static analysis in the pipeline. | — |
+| A.8.29 | Security testing in development and acceptance | Yes | EVIDENCED | Security testing is performed before release, including dependency and secret scanning. | Review: vulnerabilityAssessment |
+| A.8.30 | Outsourced development | Yes | UNEVIDENCED | Where development is outsourced, the same security requirements and review gates apply. | — |
+| A.8.31 | Separation of development, test and production environments | Yes | EVIDENCED | Environments are separated, with production deployment gated by pipeline. | Review: vulnerabilityAssessment |
+| A.8.32 | Change management | Yes | UNEVIDENCED | Changes follow a documented process with review, approval and traceability to source control. | — |
+| A.8.33 | Test information | Yes | UNEVIDENCED | Production personal data is not used as test data; test data is synthetic or masked. | — |
 | A.8.34 | Protection of information systems during audit testing | Yes | UNEVIDENCED | Audit and assessment activity against live systems is agreed, scoped and authorised in advance. | — |
