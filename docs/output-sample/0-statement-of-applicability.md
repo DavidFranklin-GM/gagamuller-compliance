@@ -13,10 +13,10 @@ This Statement of Applicability records, for each of the 93 Annex A controls, wh
 | Controls in Annex A | 93 |
 | Applicable | 93 |
 | Excluded (with justification) | 0 |
-| Applicable **and currently evidenced** | 56 |
-| Applicable but not currently evidenced | 37 |
+| Applicable **and currently evidenced** | 50 |
+| Applicable but not currently evidenced | 43 |
 
-**Evidenced: 60% of applicable controls.**
+**Evidenced: 54% of applicable controls.**
 
 This figure counts only controls with evidence that is current: a collector that has run recently, an obligation completed within its cadence, or an approved and in-date document. Controls that are merely *mapped* are excluded from it. That makes the number lower than most tools would report and considerably more useful — it is an estimate of what would survive sampling.
 
@@ -32,7 +32,7 @@ This figure counts only controls with evidence that is current: a collector that
 | A.5.6 | Contact with special interest groups | Yes | EVIDENCED | Contact is maintained with security forums and vendor advisory channels. | Document: Security Roles, Responsibilities and Authorities |
 | A.5.7 | Threat intelligence | Yes | EVIDENCED | Threat information is collected and analysed, including Microsoft Defender and Entra risk signals. | Automated: signInRisk |
 | A.5.8 | Information security in project management | Yes | UNEVIDENCED | Security requirements are addressed in project and change planning. | — |
-| A.5.9 | Inventory of information and other associated assets | Yes | EVIDENCED | An inventory of information assets, applications and cloud resources is maintained and owned. Azure resources are collected automatically. | Automated: intuneCompliance, azureResources; Review: assetInventoryReview; Document: Asset Management Policy |
+| A.5.9 | Inventory of information and other associated assets | Yes | EVIDENCED | An inventory of information assets, applications and cloud resources is maintained and owned. Azure resources are collected automatically. | Automated: intuneCompliance, azureResources; Review: assetInventoryReview |
 | A.5.10 | Acceptable use of information and other associated assets | Yes | EVIDENCED | Acceptable use rules are documented and accepted by personnel. | Automated: intuneCompliance; Review: assetInventoryReview |
 | A.5.11 | Return of assets | Yes | EVIDENCED | Assets are returned on termination or change of employment. | Review: assetInventoryReview |
 | A.5.12 | Classification of information | Yes | EVIDENCED | Information is classified according to confidentiality, integrity and availability needs. | Review: assetInventoryReview |
@@ -66,14 +66,14 @@ This figure counts only controls with evidence that is current: a collector that
 
 | Control | Title | Applicable | Status | Implementation | Evidence |
 |---|---|---|---|---|---|
-| A.6.1 | Screening | Yes | EVIDENCED | Background verification is carried out before employment, proportionate to the role and lawful in each jurisdiction. | Document: People Security Policy |
-| A.6.2 | Terms and conditions of employment | Yes | EVIDENCED | Employment terms state information security responsibilities. | Document: People Security Policy |
-| A.6.3 | Information security awareness, education and training | Yes | EVIDENCED | Awareness training is delivered on induction and at least annually, with phishing simulation. | Review: securityAwarenessTraining; Document: People Security Policy |
-| A.6.4 | Disciplinary process | Yes | EVIDENCED | A disciplinary process exists for security policy violations and is communicated. | Document: People Security Policy |
-| A.6.5 | Responsibilities after termination or change of employment | Yes | EVIDENCED | Ongoing obligations are defined and communicated on leaving or changing role. | Document: People Security Policy |
-| A.6.6 | Confidentiality or non-disclosure agreements | Yes | EVIDENCED | Confidentiality agreements are in place and reviewed. | Document: People Security Policy |
+| A.6.1 | Screening | Yes | UNEVIDENCED | Background verification is carried out before employment, proportionate to the role and lawful in each jurisdiction. | — |
+| A.6.2 | Terms and conditions of employment | Yes | UNEVIDENCED | Employment terms state information security responsibilities. | — |
+| A.6.3 | Information security awareness, education and training | Yes | EVIDENCED | Awareness training is delivered on induction and at least annually, with phishing simulation. | Review: securityAwarenessTraining |
+| A.6.4 | Disciplinary process | Yes | UNEVIDENCED | A disciplinary process exists for security policy violations and is communicated. | — |
+| A.6.5 | Responsibilities after termination or change of employment | Yes | UNEVIDENCED | Ongoing obligations are defined and communicated on leaving or changing role. | — |
+| A.6.6 | Confidentiality or non-disclosure agreements | Yes | UNEVIDENCED | Confidentiality agreements are in place and reviewed. | — |
 | A.6.7 | Remote working | Yes | UNEVIDENCED | Remote working security is addressed through device compliance and Conditional Access rather than network location. | — |
-| A.6.8 | Information security event reporting | Yes | EVIDENCED | Personnel have a defined, low-friction channel to report security events. | Review: incidentReview; Document: People Security Policy |
+| A.6.8 | Information security event reporting | Yes | EVIDENCED | Personnel have a defined, low-friction channel to report security events. | Review: incidentReview |
 
 ## A.7 Physical controls
 
@@ -92,7 +92,7 @@ This figure counts only controls with evidence that is current: a collector that
 | A.7.11 | Supporting utilities | Yes | UNEVIDENCED | Power and cooling resilience is inherited from the office provider and Azure. | — |
 | A.7.12 | Cabling security | Yes | UNEVIDENCED | Cabling is managed by the office provider. No GagaMuller-operated network infrastructure carries production data. | — |
 | A.7.13 | Equipment maintenance | Yes | UNEVIDENCED | End-user device maintenance follows vendor support; no owned production hardware exists. | — |
-| A.7.14 | Secure disposal or re-use of equipment | Yes | EVIDENCED | Devices are wiped before disposal or reissue, with certificates of destruction retained where a third party disposes of them. | Document: Asset Management Policy |
+| A.7.14 | Secure disposal or re-use of equipment | Yes | UNEVIDENCED | Devices are wiped before disposal or reissue, with certificates of destruction retained where a third party disposes of them. | — |
 
 ## A.8 Technological controls
 
@@ -106,7 +106,7 @@ This figure counts only controls with evidence that is current: a collector that
 | A.8.6 | Capacity management | Yes | UNEVIDENCED | Capacity is monitored; hosting scales on demand and is reviewed against usage. | — |
 | A.8.7 | Protection against malware | Yes | EVIDENCED | Defender for Endpoint is deployed and its state forms part of device compliance. | Automated: intuneCompliance |
 | A.8.8 | Management of technical vulnerabilities | Yes | EVIDENCED | Vulnerabilities are identified through dependency scanning, static analysis and periodic penetration testing, then remediated on a risk basis. | Automated: intuneCompliance; Review: vulnerabilityAssessment |
-| A.8.9 | Configuration management | Yes | EVIDENCED | Infrastructure is defined as code and application configuration is version controlled; drift is detectable by comparison with collected evidence. | Automated: intuneCompliance, azureResources; Document: Asset Management Policy |
+| A.8.9 | Configuration management | Yes | EVIDENCED | Infrastructure is defined as code and application configuration is version controlled; drift is detectable by comparison with collected evidence. | Automated: intuneCompliance, azureResources |
 | A.8.10 | Information deletion | Yes | EVIDENCED | Information is deleted when no longer required, subject to documented retention periods. | Review: assetInventoryReview |
 | A.8.11 | Data masking | Yes | UNEVIDENCED | Personal data exposure is minimised in application interfaces and evidence artefacts. | — |
 | A.8.12 | Data leakage prevention | Yes | UNEVIDENCED | DLP policies apply in Microsoft 365; applications are reviewed for unintended data exposure. | — |

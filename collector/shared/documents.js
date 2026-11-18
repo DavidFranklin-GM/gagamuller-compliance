@@ -148,6 +148,7 @@ const DOCUMENTS = {
 
   assetManagementPolicy: {
     id: 'assetManagementPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00035 - Asset Management Policy.docx' },
     title: 'Asset Management Policy',
     type: 'policy',
     tier: 2,
@@ -267,6 +268,7 @@ const DOCUMENTS = {
 
   hrSecurityPolicy: {
     id: 'hrSecurityPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00034 - People Security Policy.docx' },
     title: 'People Security Policy',
     type: 'policy',
     tier: 2,

@@ -6,7 +6,7 @@
 
 | Framework | Scope | Evidenced | Not evidenced | Readiness |
 |---|---|---|---|---|
-| ISO 27001 Annex A | 93 | 56 | 37 | **60%** |
+| ISO 27001 Annex A | 93 | 50 | 43 | **54%** |
 | ISO 27001 clauses 4–10 | 23 | 14 | 9 | **61%** |
 | ISO 9001:2015 | 28 | 15 | 13 | **54%** |
 | SOC 2 (in-scope criteria) | 38 | 30 | 8 | **79%** |
@@ -23,7 +23,7 @@ A SOC 2 Type II opinion covers whether controls *operated* across a period. That
 
 ## What is not yet evidenced
 
-54 controls would not survive sampling today.
+60 controls would not survive sampling today.
 
 | Control | Title | Why |
 |---|---|---|
@@ -33,6 +33,11 @@ A SOC 2 Type II opinion covers whether controls *operated* across a period. That
 | ISO 27001 A.5.14 | Information transfer | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.5.35 | Independent review of information security | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.5.37 | Documented operating procedures | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
+| ISO 27001 A.6.1 | Screening | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
+| ISO 27001 A.6.2 | Terms and conditions of employment | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
+| ISO 27001 A.6.4 | Disciplinary process | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
+| ISO 27001 A.6.5 | Responsibilities after termination or change of employment | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
+| ISO 27001 A.6.6 | Confidentiality or non-disclosure agreements | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.6.7 | Remote working | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.7.1 | Physical security perimeters | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.7.2 | Physical entry | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
@@ -47,6 +52,7 @@ A SOC 2 Type II opinion covers whether controls *operated* across a period. That
 | ISO 27001 A.7.11 | Supporting utilities | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.7.12 | Cabling security | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.7.13 | Equipment maintenance | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
+| ISO 27001 A.7.14 | Secure disposal or re-use of equipment | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.8.4 | Access to source code | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.8.6 | Capacity management | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
 | ISO 27001 A.8.11 | Data masking | Mapped, but no collector has run recently, no obligation is currently satisfied, and no supporting document is approved and in date. |
