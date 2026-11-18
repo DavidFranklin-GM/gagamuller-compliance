@@ -118,6 +118,7 @@ const DOCUMENTS = {
 
   acceptableUsePolicy: {
     id: 'acceptableUsePolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00028 - Acceptable Use Policy.docx' },
     title: 'Acceptable Use and Remote Working Policy',
     type: 'policy',
     tier: 2,
@@ -161,6 +162,7 @@ const DOCUMENTS = {
 
   cryptographyPolicy: {
     id: 'cryptographyPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00032 - Cryptographic Controls Policy.docx' },
     title: 'Cryptography Policy',
     type: 'policy',
     tier: 2,
@@ -175,6 +177,7 @@ const DOCUMENTS = {
 
   secureDevelopmentPolicy: {
     id: 'secureDevelopmentPolicy',
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00011 - Software Development Procedure.docx' },
     title: 'Secure Development and Change Management Policy',
     type: 'policy',
     tier: 2,
@@ -189,6 +192,7 @@ const DOCUMENTS = {
 
   vulnerabilityManagementPolicy: {
     id: 'vulnerabilityManagementPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00031 - Technical Vulnerability Management Policy.docx' },
     title: 'Vulnerability and Patch Management Policy',
     type: 'policy',
     tier: 2,
@@ -203,6 +207,7 @@ const DOCUMENTS = {
 
   loggingMonitoringPolicy: {
     id: 'loggingMonitoringPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00030 - Logging and Monitoring Policy.docx' },
     title: 'Logging and Monitoring Policy',
     type: 'policy',
     tier: 2,
@@ -276,6 +281,7 @@ const DOCUMENTS = {
 
   physicalSecurityPolicy: {
     id: 'physicalSecurityPolicy',
+    source: { library: 'ISMS Library', path: '01-Policies/GML-IT-PO-00029 - Physical Security Policy.docx' },
     title: 'Physical and Environmental Security Policy',
     type: 'policy',
     tier: 2,
@@ -411,6 +417,7 @@ const DOCUMENTS = {
 
   communicationPlan: {
     id: 'communicationPlan',
+    source: { library: 'ISMS Library', path: '02-Procedures/GML-IT-PR-00017 - Communication Procedure.docx' },
     title: 'Communication Plan',
     type: 'record',
     tier: 3,
