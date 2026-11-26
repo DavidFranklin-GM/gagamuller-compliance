@@ -51,4 +51,31 @@ function pick(row, aliases) {
   return "";
 }
 
-module.exports = { parseCsv, pick };
+const pad = n => String(n).padStart(2, "0");
+
+/** Date in various shapes -> ISO yyyy-mm-dd (ISO or dd/mm/yyyy, else Date parse); "" if unparseable. */
+function isoDate(v) {
+  if (v == null || v === "") return "";
+  const s = String(v).trim();
+  let m = s.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (m) return m[1];
+  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if (m) return `${m[3].length === 2 ? "20" + m[3] : m[3]}-${pad(m[2])}-${pad(m[1])}`;
+  const d = new Date(s);
+  return isNaN(d) ? "" : d.toISOString().slice(0, 10);
+}
+
+/** Date in various shapes -> "MM-DD" so the birth year never leaves the server; "" if unparseable or out of range. */
+function monthDay(v) {
+  if (v == null || v === "") return "";
+  const s = String(v).trim();
+  let mm, dd, m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) { mm = m[2]; dd = m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/))) { mm = m[2]; dd = m[1]; }
+  else if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})$/))) { mm = m[1]; dd = m[2]; }
+  else { const d = new Date(s); if (isNaN(d)) return ""; mm = d.getUTCMonth() + 1; dd = d.getUTCDate(); }
+  mm = pad(mm); dd = pad(dd);
+  return /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(`${mm}-${dd}`) ? `${mm}-${dd}` : "";
+}
+
+module.exports = { parseCsv, pick, isoDate, monthDay };
