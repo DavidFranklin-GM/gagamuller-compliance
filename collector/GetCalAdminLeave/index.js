@@ -27,6 +27,7 @@ module.exports = async function (context, req) {
 
   // Settings are read per request so they can change without a restart.
   const upn = String(who.userDetails).toLowerCase();
+  // CAL_ADMIN_ALLOW='' (empty) falls back to the three default names; ',' is the way to name nobody.
   let admin = list(process.env.CAL_ADMIN_ALLOW || DEFAULT_ALLOW).map(s => s.toLowerCase()).includes(upn);
   if (!admin) {
     const ids = list(process.env.CAL_ADMIN_GROUP_IDS);

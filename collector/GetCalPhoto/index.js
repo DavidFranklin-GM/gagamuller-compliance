@@ -28,7 +28,7 @@ module.exports = async function (context, req) {
   }
 
   try {
-    const r = await fetch(`${BASE}/users/${encodeURIComponent(id)}/photos/48x48/$value`, { headers: { Authorization: 'Bearer ' + (await token()) } });
+    const r = await fetch(`${BASE}/users/${encodeURIComponent(id)}/photos/48x48/$value`, { headers: { Authorization: 'Bearer ' + (await token()) }, signal: AbortSignal.timeout(10000) });
     if (!r.ok) {
       // A 404 just means no photo; any other failure also degrades to initials.
       if (r.status !== 404) context.log.error(`cal/photo: graph ${r.status} [${context.invocationId}]`);

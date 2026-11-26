@@ -54,7 +54,7 @@ globalThis.fetch = async function (url, opts) {
   }
   if (/\/calendarView\?/.test(String(url))) {
     graphCalls.push({ url: String(url), headers: opts && opts.headers });
-    const g = await graphEvents(String(url));
+    const g = await Promise.race([graphEvents(String(url)), new Promise((_, rej) => opts && opts.signal && opts.signal.addEventListener('abort', () => rej(new Error('aborted'))))]);
     return { ok: g.status < 400, status: g.status, text: async () => JSON.stringify(g.body), json: async () => g.body };
   }
   if (/\/checkMemberGroups$/.test(String(url))) {
@@ -78,7 +78,7 @@ const photo = require('../GetCalPhoto/index');
 const calcache = require('../shared/calcache');
 
 const reqAs = upn => ({ headers: { 'x-ms-client-principal': Buffer.from(JSON.stringify({ identityProvider: 'aad', userId: 'uid:' + upn, userDetails: upn })).toString('base64') } });
-const ctx = () => ({ res: null, log: Object.assign(function () {}, { error() {}, warn() {} }) });
+const ctx = () => ({ res: null, log: Object.assign(function () {}, { error() {}, warn() {}, info() {} }) });
 async function call(fn, who) { const c = ctx(); await fn(c, reqAs(who)); return c.res; }
 const parse = r => (typeof r.body === 'string' ? JSON.parse(r.body) : r.body);
 let n = 0;
@@ -201,7 +201,7 @@ const it = async (name, f) => { calcache._reset(); reads = []; rosterCalls.lengt
     assert.strictEqual(reads.length, 2);
   });
 
-  const ev = (subject, s, e, x) => Object.assign({ subject, start: { date: s }, end: { date: e }, isAllDay: true, isCancelled: false }, x);
+  const ev = (subject, s, e, x) => Object.assign({ subject, start: { dateTime: s + 'T00:00:00.0000000', timeZone: 'UTC' }, end: { dateTime: e + 'T00:00:00.0000000', timeZone: 'UTC' }, isAllDay: true, isCancelled: false }, x);
   const NOW = () => new Date('2026-11-26T12:00:00Z');
   const mbOf = u => decodeURIComponent(/users\/([^/]+)\/calendarView/.exec(u)[1]);
 
@@ -241,6 +241,26 @@ const it = async (name, f) => { calcache._reset(); reads = []; rosterCalls.lengt
     assert.ok(c.url.endsWith('&$select=subject,start,end,isAllDay,isCancelled,type&$top=100'));
     assert.strictEqual(c.headers.Prefer, 'outlook.timezone="UTC"');
     assert.ok(/^Bearer /.test(c.headers.Authorization));
+  });
+
+  await it('events: legacy {date} shape still accepted; Graph dateTime end is exclusive', async () => {
+    events._setNow(NOW);
+    graphEvents = async u => ({ status: 200, body: { value: mbOf(u).startsWith('calendar-dublin') ? [
+      { subject: 'Xmas', start: { dateTime: '2026-12-24T00:00:00.0000000', timeZone: 'UTC' }, end: { dateTime: '2026-12-26T00:00:00.0000000', timeZone: 'UTC' }, isAllDay: true },
+      { subject: 'Old', start: { date: '2026-12-30' }, end: { date: '2026-12-31' }, isAllDay: true }] : [] } });
+    const b = parse(await call(events, member()));
+    assert.deepStrictEqual(b.events.filter(e => e.type === 'company_event').map(e => e.date), ['2026-12-24', '2026-12-25', '2026-12-30']);
+  });
+
+  await it('events: a mailbox that never answers times out -> error, holidays kept', async () => {
+    events._setNow(NOW); events._setTimeoutMs(20);
+    const keepAlive = setTimeout(() => {}, 2000); // AbortSignal.timeout is unref'd
+    graphEvents = () => new Promise(() => {});
+    try {
+      const b = parse(await call(events, member()));
+      assert.strictEqual(b.mailboxState, 'error');
+      assert.ok(b.holidays > 0);
+    } finally { events._setTimeoutMs(10000); clearTimeout(keepAlive); }
   });
 
   await it('events: nextLink is followed, capped at 20 pages', async () => {
@@ -387,6 +407,19 @@ const it = async (name, f) => { calcache._reset(); reads = []; rosterCalls.lengt
     assert.strictEqual(parse(r).people[0].managerMail, '');
     assert.strictEqual(rosterCalls.length, 2);
     assert.ok(!rosterCalls[1].url.includes('$expand'));
+  });
+
+  await it('roster: a 429 on $expand is 503, not retried without $expand, not cached', async () => {
+    rosterReply = async () => ({ status: 429, body: {} });
+    assert.strictEqual((await call(roster, member())).status, 503);
+    assert.strictEqual(rosterCalls.length, 1);
+  });
+
+  await it('roster: a load that never finishes is 503 after the timeout', async () => {
+    require('../shared/calroster')._setLoadTimeoutMs(20);
+    rosterReply = () => new Promise(() => {});
+    try { assert.strictEqual((await call(roster, member())).status, 503); }
+    finally { require('../shared/calroster')._setLoadTimeoutMs(15000); }
   });
 
   await it('roster: follows nextLink across pages', async () => {

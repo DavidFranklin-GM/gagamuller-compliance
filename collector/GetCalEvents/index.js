@@ -25,6 +25,7 @@ const MAILBOXES = [
 ];
 
 let now = () => new Date();
+let timeoutMs = 10000;
 
 // type,country,name,date with no quoted commas, exactly as the live parser.
 function holidays() {
@@ -42,8 +43,8 @@ function holidays() {
 // Graph all-day events end on the day AFTER their last day, so emit one row per
 // covered day to make multi-day events render like holidays do.
 function expandAllDay(ev, region) {
-  const s = String((ev.start && ev.start.date) || '').slice(0, 10);
-  let e = String((ev.end && ev.end.date) || '').slice(0, 10);
+  const s = String((ev.start && (ev.start.dateTime || ev.start.date)) || '').slice(0, 10);
+  let e = String((ev.end && (ev.end.dateTime || ev.end.date)) || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(e)) e = s;
   const name = String(ev.subject || '').trim() || 'Company event';
@@ -63,7 +64,7 @@ async function readMailbox(mailbox, region, startIso, endIso) {
     + `&$select=subject,start,end,isAllDay,isCancelled,type&$top=${TOP}`;
   const out = [];
   for (let pages = 0; url && pages < MAX_PAGES; pages++) {
-    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + (await token()), Prefer: 'outlook.timezone="UTC"' } });
+    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + (await token()), Prefer: 'outlook.timezone="UTC"' }, signal: AbortSignal.timeout(timeoutMs) });
     if (!r.ok) throw new Error(`Graph ${r.status}`);
     const j = await r.json();
     for (const ev of (j.value || [])) {
@@ -87,7 +88,7 @@ async function load(log) {
   const results = await Promise.allSettled(MAILBOXES.map(m => readMailbox(m.mailbox, m.region, iso(start), iso(end))));
   const company = [];
   results.forEach((r, i) => {
-    if (r.status === 'fulfilled') company.push(...r.value);
+    if (r.status === 'fulfilled') { company.push(...r.value); log.info(`cal/events: ${MAILBOXES[i].mailbox} produced ${r.value.length} company-event rows`); }
     else log.error(`cal/events: ${MAILBOXES[i].mailbox} failed: ${r.reason && r.reason.message}`);
   });
   const failed = results.some(r => r.status === 'rejected');
@@ -121,3 +122,4 @@ module.exports = async function (context, req) {
 
 // Tests pin the clock; production never calls this.
 module.exports._setNow = fn => { now = fn; };
+module.exports._setTimeoutMs = n => { timeoutMs = n; };

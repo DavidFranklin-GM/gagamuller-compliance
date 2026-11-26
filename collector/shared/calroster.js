@@ -16,6 +16,7 @@ const SELECT = 'id,employeeId,displayName,mail,userPrincipalName,jobTitle,depart
 const BASE = `/groups/${GROUP}/transitiveMembers/microsoft.graph.user?$select=${SELECT}&$top=999`;
 const EXPAND = '&$expand=manager($select=id,displayName,mail,userPrincipalName)';
 
+let loadTimeoutMs = 15000;
 const mailOf = u => String(u.mail || u.userPrincipalName || '').toLowerCase();
 
 function person(u) {
@@ -41,7 +42,11 @@ async function load() {
   const opts = { consistencyLevel: 'eventual', max: 999 * MAX_PAGES };
   let users;
   // Some tenants refuse $expand on this endpoint; the roster is still useful without managers.
-  try { users = await getAll(BASE + EXPAND, opts); } catch (e) { users = await getAll(BASE, opts); }
+  // Only a 400 means "refused"; a 429/5xx must fail so a manager-less roster is never cached.
+  try { users = await getAll(BASE + EXPAND, opts); } catch (e) {
+    if (!/Graph 400/.test(String(e && e.message))) throw e;
+    users = await getAll(BASE, opts);
+  }
   if (!users.length) throw new Error('roster group resolved but is empty');
 
   // transitiveMembers returns one row per nesting path: de-dupe by id, then by mail,
@@ -60,6 +65,12 @@ async function load() {
   return { people, at: new Date().toISOString() };
 }
 
-const getRoster = context => cached('roster', TTL_MS, load);
+// getAll is shared and has no timeout of its own, so bound the whole load here.
+const withTimeout = p => {
+  let t;
+  const timer = new Promise((_, rej) => { t = setTimeout(() => rej(new Error('roster load timed out')), loadTimeoutMs); });
+  return Promise.race([p, timer]).finally(() => clearTimeout(t));
+};
+const getRoster = context => cached('roster', TTL_MS, () => withTimeout(load()));
 
-module.exports = { getRoster };
+module.exports = { getRoster, _setLoadTimeoutMs: n => { loadTimeoutMs = n; } };
