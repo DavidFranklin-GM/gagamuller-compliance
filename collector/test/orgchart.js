@@ -1,0 +1,106 @@
+/**
+ * Tests for the org chart endpoints' gate: any tenant MEMBER, guests refused.
+ * Graph is stubbed at fetch and @azure/identity before authorise loads (see
+ * access.js for why). Every case uses a distinct sign-in name because decisions
+ * are cached for five minutes.
+ *
+ * Run: node collector/test/orgchart.js
+ */
+const assert = require('assert');
+const Module = require('module');
+
+const realLoad = Module._load;
+Module._load = function (request) {
+  if (request === '@azure/identity') {
+    return {
+      DefaultAzureCredential: function () {
+        this.getToken = async () => ({ token: 'test-token', expiresOnTimestamp: Date.now() + 3600e3 });
+      }
+    };
+  }
+  return realLoad.apply(this, arguments);
+};
+
+const { requireTenantMember } = require('../shared/authorise');
+
+let passed = 0;
+const it = async (n, f) => { await f(); passed++; console.log(`  ok  ${n}`); };
+
+let calls = 0;
+function graph(respond) {
+  globalThis.fetch = async function (url) {
+    calls++;
+    const u = String(url);
+    const m = /\/users\/([^/?]+)\?\$select=userType$/.exec(u);
+    if (!m) throw new Error('unexpected fetch to ' + u);
+    const r = respond(decodeURIComponent(m[1]));
+    return { ok: r.status === 200, status: r.status, text: async () => '', json: async () => r.body || {} };
+  };
+}
+function reqAs(userDetails) {
+  const p = { identityProvider: 'aad', userId: 'uid:' + userDetails, userDetails };
+  return { headers: { 'x-ms-client-principal': Buffer.from(JSON.stringify(p)).toString('base64') } };
+}
+function ctx() {
+  const c = { res: null };
+  c.log = Object.assign(function () {}, { error: function () {}, warn: function () {} });
+  return c;
+}
+
+(async function () {
+  console.log('\ntenant-member gate\n');
+
+  await it('401 with no principal header', async () => {
+    const c = ctx();
+    assert.strictEqual(await requireTenantMember(c, { headers: {} }), null);
+    assert.strictEqual(c.res.status, 401);
+  });
+
+  await it('403 for a guest', async () => {
+    graph(() => ({ status: 200, body: { userType: 'Guest' } }));
+    const c = ctx();
+    assert.strictEqual(await requireTenantMember(c, reqAs('guest@partner.com')), null);
+    assert.strictEqual(c.res.status, 403);
+    assert.strictEqual(c.res.body.error, 'This view is for GagaMuller staff accounts.');
+    assert.strictEqual(c.res.body.retryable, false);
+  });
+
+  await it('403 when Graph has no such user', async () => {
+    graph(() => ({ status: 404 }));
+    const c = ctx();
+    assert.strictEqual(await requireTenantMember(c, reqAs('ghost@gagamuller.com')), null);
+    assert.strictEqual(c.res.status, 403);
+  });
+
+  await it('admits a member', async () => {
+    graph(() => ({ status: 200, body: { userType: 'Member' } }));
+    const c = ctx();
+    const who = await requireTenantMember(c, reqAs('Member@gagamuller.com'));
+    assert.strictEqual(who.userDetails, 'member@gagamuller.com');
+    assert.strictEqual(c.res, null);
+  });
+
+  await it('503 and retryable when Graph fails; the failure is not cached', async () => {
+    graph(() => ({ status: 500 }));
+    const c = ctx();
+    assert.strictEqual(await requireTenantMember(c, reqAs('flaky@gagamuller.com')), null);
+    assert.strictEqual(c.res.status, 503);
+    assert.strictEqual(c.res.headers['Retry-After'], '5');
+    assert.strictEqual(c.res.body.retryable, true);
+    graph(() => ({ status: 200, body: { userType: 'Member' } }));
+    const c2 = ctx();
+    assert.ok(await requireTenantMember(c2, reqAs('flaky@gagamuller.com')));
+    assert.strictEqual(c2.res, null);
+  });
+
+  await it('second call within 5 minutes makes no Graph request', async () => {
+    graph(() => ({ status: 200, body: { userType: 'Member' } }));
+    await requireTenantMember(ctx(), reqAs('cached@gagamuller.com'));
+    const before = calls;
+    assert.ok(await requireTenantMember(ctx(), reqAs('cached@gagamuller.com')));
+    assert.strictEqual(calls, before);
+  });
+
+  /* Tasks 3 and 4 append their cases above this line. */
+  console.log(`\n${passed} passed`);
+})().catch(e => { console.error(e); process.exit(1); });
