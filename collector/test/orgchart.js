@@ -130,6 +130,77 @@ function ctx() {
     assert.strictEqual(calls, before);
   });
 
+  console.log("--- GET /api/org");
+  const GetOrg = require('../GetOrg/index.js');
+  const orgcache = require('../shared/orgcache');
+  let usersCalls = 0, usersFail = false, gate = 'Member';
+  const U = (name, mail, mgr, extra) => Object.assign({ id: name, displayName: name, mail, manager: mgr ? { mail: mgr } : null }, extra);
+  const USERS = [
+    U('Paddy Ryan', 'paddy@gagamuller.com', null),
+    U('Ann Staff', 'ann@gagamuller.com', 'paddy@gagamuller.com'),
+    U('Outsider', 'out@other.com', 'paddy@gagamuller.com'),
+    U('Dexter Cottam', 'dexter@gagamuller.com', 'paddy@gagamuller.com'),
+    U('Under Dexter', 'ud@gagamuller.com', 'dexter@gagamuller.com')
+  ];
+  function orgGraph() {
+    globalThis.fetch = async function (url) {
+      const u = String(url);
+      if (/\/users\?\$select=id,/.test(u)) {
+        usersCalls++;
+        await new Promise(r => setTimeout(r, 5));
+        if (usersFail) return { ok: false, status: 500, text: async () => '', json: async () => ({}) };
+        return { ok: true, status: 200, text: async () => '', json: async () => ({ value: USERS }) };
+      }
+      if (/\$select=userType$/.test(u)) return { ok: true, status: 200, text: async () => '', json: async () => ({ userType: gate }) };
+      throw new Error('unexpected fetch to ' + u);
+    };
+  }
+  const callOrg = async who => { const c = ctx(); await GetOrg(c, reqAs(who)); return c.res; };
+
+  await it('GetOrg refuses a guest before calling Graph for users', async () => {
+    orgcache._reset(); orgGraph(); usersCalls = 0; gate = 'Guest';
+    const res = await callOrg('g1@partner.com');
+    assert.strictEqual(res.status, 403);
+    assert.strictEqual(usersCalls, 0);
+    gate = 'Member';
+  });
+
+  await it('GetOrg returns the cleaned directory', async () => {
+    orgcache._reset(); orgGraph();
+    const res = await callOrg('m1@gagamuller.com');
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.headers['Cache-Control'], 'no-store');
+    assert.strictEqual(res.headers['Content-Type'], 'application/json');
+    assert.deepStrictEqual(res.body.people.map(p => p.email).sort(), ['ann@gagamuller.com', 'paddy@gagamuller.com']);
+    assert.deepStrictEqual(res.body.ceoEmails, ['paddy@gagamuller.com']);
+    assert.ok(!isNaN(Date.parse(res.body.generatedAt)));
+  });
+
+  await it('two concurrent cold calls make one /users walk', async () => {
+    orgcache._reset(); orgGraph(); usersCalls = 0;
+    const [a, b] = await Promise.all([callOrg('m2@gagamuller.com'), callOrg('m3@gagamuller.com')]);
+    assert.strictEqual(a.status, 200); assert.strictEqual(b.status, 200);
+    assert.strictEqual(usersCalls, 1);
+  });
+
+  await it('a second call within 5 minutes makes no /users request', async () => {
+    orgcache._reset(); orgGraph(); usersCalls = 0;
+    await callOrg('m4@gagamuller.com');
+    await callOrg('m4@gagamuller.com');
+    assert.strictEqual(usersCalls, 1);
+  });
+
+  await it('503 retryable when the walk fails, and the next call retries', async () => {
+    orgcache._reset(); orgGraph(); usersCalls = 0; usersFail = true;
+    const bad = await callOrg('m5@gagamuller.com');
+    assert.strictEqual(bad.status, 503);
+    assert.deepStrictEqual(bad.body, { error: 'Could not load the directory.', retryable: true });
+    usersFail = false;
+    const good = await callOrg('m5@gagamuller.com');
+    assert.strictEqual(good.status, 200);
+    assert.strictEqual(usersCalls, 2);
+  });
+
   /* Tasks 3 and 4 append their cases above this line. */
   console.log(`\n${passed} passed`);
 })().catch(e => { console.error(e); process.exit(1); });
