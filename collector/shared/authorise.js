@@ -157,7 +157,7 @@ function principal(req) {
     const userId = (p.userId || '').trim();
     const userDetails = (p.userDetails || '').trim().toLowerCase();
     if (!userId && !userDetails) return null;
-    return { userId, userDetails, roles: p.userRoles || [] };
+    return { userId, userDetails, roles: p.userRoles || [], identityProvider: p.identityProvider };
   } catch {
     return null;
   }
@@ -344,7 +344,9 @@ const memberDecisions = new Map();
  */
 async function requireTenantMember(context, req) {
   const who = principal(req);
-  if (!who) {
+  /* Entra sign-ins only, and a UPN is required: Graph /users/{x} also resolves
+     object ids, and an empty key would hit the users LIST endpoint. */
+  if (!who || who.identityProvider !== 'aad' || !who.userDetails) {
     context.res = {
       status: 401,
       headers: { 'Content-Type': 'application/json' },

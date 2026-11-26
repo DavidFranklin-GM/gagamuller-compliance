@@ -14,7 +14,7 @@ Module._load = function (request) {
   if (request === '@azure/identity') {
     return {
       DefaultAzureCredential: function () {
-        this.getToken = async () => ({ token: 'test-token', expiresOnTimestamp: Date.now() + 3600e3 });
+        this.getToken = async () => { if (global.__tokenFails) throw new Error('no token'); return { token: 'test-token', expiresOnTimestamp: Date.now() + 3600e3 }; };
       }
     };
   }
@@ -37,8 +37,8 @@ function graph(respond) {
     return { ok: r.status === 200, status: r.status, text: async () => '', json: async () => r.body || {} };
   };
 }
-function reqAs(userDetails) {
-  const p = { identityProvider: 'aad', userId: 'uid:' + userDetails, userDetails };
+function reqAs(userDetails, extra) {
+  const p = Object.assign({ identityProvider: 'aad', userId: 'uid:' + userDetails, userDetails }, extra);
   return { headers: { 'x-ms-client-principal': Buffer.from(JSON.stringify(p)).toString('base64') } };
 }
 function ctx() {
@@ -54,6 +54,35 @@ function ctx() {
     const c = ctx();
     assert.strictEqual(await requireTenantMember(c, { headers: {} }), null);
     assert.strictEqual(c.res.status, 401);
+  });
+
+  await it('401 with a userId but no userDetails, and no Graph request', async () => {
+    graph(() => { throw new Error('must not reach Graph'); });
+    const before = calls;
+    const c = ctx();
+    assert.strictEqual(await requireTenantMember(c, reqAs('', { userId: 'abc' })), null);
+    assert.strictEqual(c.res.status, 401);
+    assert.strictEqual(calls, before);
+  });
+
+  await it('401 for a non-Entra sign-in, and no Graph request', async () => {
+    graph(() => { throw new Error('must not reach Graph'); });
+    const before = calls;
+    const c = ctx();
+    const guid = '11111111-2222-3333-4444-555555555555';
+    assert.strictEqual(await requireTenantMember(c, reqAs(guid, { identityProvider: 'github' })), null);
+    assert.strictEqual(c.res.status, 401);
+    assert.strictEqual(calls, before);
+  });
+
+  await it('503 when the Graph token cannot be acquired; not cached', async () => {
+    graph(() => ({ status: 200, body: { userType: 'Member' } }));
+    global.__tokenFails = true;
+    const c = ctx();
+    assert.strictEqual(await requireTenantMember(c, reqAs('notoken@gagamuller.com')), null);
+    assert.strictEqual(c.res.status, 503);
+    global.__tokenFails = false;
+    assert.ok(await requireTenantMember(ctx(), reqAs('notoken@gagamuller.com')));
   });
 
   await it('403 for a guest', async () => {
