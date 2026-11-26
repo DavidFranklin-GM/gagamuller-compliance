@@ -201,6 +201,69 @@ function ctx() {
     assert.strictEqual(usersCalls, 2);
   });
 
+  console.log('--- GET /api/org/photo');
+  const GetOrgPhoto = require('../GetOrgPhoto/index.js');
+  let photoCalls = 0, photoStatus = 200;
+  function photoGraph() {
+    const base = globalThis.fetch;
+    globalThis.fetch = async function (url) {
+      const u = String(url);
+      if (/\/photos\/96x96\/\$value$/.test(u)) {
+        photoCalls++;
+        if (photoStatus !== 200) return { ok: false, status: photoStatus };
+        return { ok: true, status: 200, headers: { get: () => 'image/png' }, arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer };
+      }
+      return base(url);
+    };
+  }
+  const callPhoto = async (who, id) => { const c = ctx(); await GetOrgPhoto(c, Object.assign(reqAs(who), { query: id === undefined ? {} : { id } })); return c.res; };
+  const photoSetup = () => { orgcache._reset(); orgGraph(); photoGraph(); photoCalls = 0; photoStatus = 200; };
+
+  await it('photo refuses a guest and makes no photo request', async () => {
+    photoSetup(); gate = 'Guest';
+    const res = await callPhoto('pg@partner.com', 'Ann Staff');
+    gate = 'Member';
+    assert.strictEqual(res.status, 403);
+    assert.strictEqual(photoCalls, 0);
+  });
+
+  await it('photo 404s ids outside the directory (hidden, unknown, missing) without calling Graph', async () => {
+    photoSetup();
+    for (const id of ['Outsider', 'nobody', '', undefined]) {
+      const res = await callPhoto('pm1@gagamuller.com', id);
+      assert.strictEqual(res.status, 404);
+      assert.deepStrictEqual(res.body, { error: 'Unknown person.' });
+    }
+    assert.strictEqual(photoCalls, 0);
+  });
+
+  await it('photo 204 when Graph 404s, and on other Graph errors', async () => {
+    photoSetup(); photoStatus = 404;
+    assert.strictEqual((await callPhoto('pm2@gagamuller.com', 'Ann Staff')).status, 204);
+    photoStatus = 500;
+    assert.strictEqual((await callPhoto('pm2@gagamuller.com', 'Ann Staff')).status, 204);
+  });
+
+  await it('photo 200 with private cache header', async () => {
+    photoSetup();
+    const res = await callPhoto('pm3@gagamuller.com', 'Ann Staff');
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.isRaw, true);
+    assert.strictEqual(res.headers['Content-Type'], 'image/png');
+    assert.strictEqual(res.headers['Cache-Control'], 'private, max-age=3600');
+    assert.strictEqual(res.headers['X-Content-Type-Options'], 'nosniff');
+    assert.deepStrictEqual([...res.body], [1, 2, 3]);
+  });
+
+  await it('photo 503 retryable when the directory cannot load', async () => {
+    photoSetup(); usersFail = true;
+    const res = await callPhoto('pm4@gagamuller.com', 'Ann Staff');
+    usersFail = false;
+    assert.strictEqual(res.status, 503);
+    assert.strictEqual(res.headers['Retry-After'], '5');
+    assert.strictEqual(photoCalls, 0);
+  });
+
   /* Tasks 3 and 4 append their cases above this line. */
   console.log(`\n${passed} passed`);
 })().catch(e => { console.error(e); process.exit(1); });
