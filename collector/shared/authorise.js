@@ -157,7 +157,7 @@ function principal(req) {
     const userId = (p.userId || '').trim();
     const userDetails = (p.userDetails || '').trim().toLowerCase();
     if (!userId && !userDetails) return null;
-    return { userId, userDetails, roles: p.userRoles || [] };
+    return { userId, userDetails, roles: p.userRoles || [], identityProvider: p.identityProvider };
   } catch {
     return null;
   }
@@ -332,6 +332,81 @@ async function requireCompliance(context, req) {
   return who;
 }
 
-module.exports = { requireCompliance, principal, isMember, inGroups, MembershipCheckError,
+/* Separate from `decisions`: that one answers "in the compliance group", this
+   one answers "is a tenant member rather than a guest". Keyed by userDetails. */
+const memberDecisions = new Map();
+
+/**
+ * Gate for views open to every tenant MEMBER (the org chart). Guests are refused.
+ * Same contract as requireCompliance: the principal when allowed, else null with
+ * context.res already written. Only definitive answers are cached (member, not
+ * member, Graph 404); a failure is never cached.
+ */
+async function requireTenantMember(context, req) {
+  const who = principal(req);
+  /* Entra sign-ins only, and a UPN is required: Graph /users/{x} also resolves
+     object ids, and an empty key would hit the users LIST endpoint. */
+  if (!who || who.identityProvider !== 'aad' || !who.userDetails) {
+    context.res = {
+      status: 401,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      body: { error: 'Authentication required.' }
+    };
+    return null;
+  }
+
+  const key = who.userDetails;
+  let isStaff;
+  const cached = memberDecisions.get(key);
+  if (cached && Date.now() < cached.expiresAt) {
+    isStaff = cached.isStaff;
+  } else {
+    try {
+      const token = await graphToken();
+      if (!token) throw new MembershipCheckError('no Graph token');
+      const r = await fetch(
+        `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(key)}?$select=userType,accountEnabled`,
+        { headers: { Authorization: 'Bearer ' + token } }
+      );
+      if (r.status === 404) {
+        isStaff = false;
+      } else if (!r.ok) {
+        const body = await r.text().catch(() => '');
+        context.log.error(`authorise: Graph ${r.status} - ${body.slice(0, 200)}`);
+        throw new MembershipCheckError(`Graph returned ${r.status}`);
+      } else {
+        const u = await r.json();
+        /* A disabled account keeps userType Member, so a leaver's live session must be refused here. */
+        isStaff = u.userType === 'Member' && u.accountEnabled !== false;
+      }
+      memberDecisions.set(key, { isStaff, expiresAt: Date.now() + CACHE_TTL_MS });
+    } catch (e) {
+      context.log.error(`authorise: ${e && e.message}`);
+      context.res = {
+        status: 503,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '5' },
+        body: {
+          error: 'Could not verify your access just now.',
+          detail: 'This is a temporary problem checking your account, not a decision about your permissions. Try again in a moment.',
+          retryable: true
+        }
+      };
+      return null;
+    }
+  }
+
+  if (!isStaff) {
+    context.log(`authorise: tenant-member denied ${key}`);
+    context.res = {
+      status: 403,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      body: { error: 'This view is for GagaMuller staff accounts.', retryable: false }
+    };
+    return null;
+  }
+  return who;
+}
+
+module.exports = { requireCompliance, requireTenantMember, principal, isMember, inGroups, MembershipCheckError,
                    GROUP_ID, SMT_GROUP_ID, ONBOARDING_GROUP_ID, STANDARD_GROUP_IDS,
                    TILE_GROUPS, parseTileGroups, FULL_VIEW_GROUP_IDS };
