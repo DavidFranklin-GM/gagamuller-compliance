@@ -9,6 +9,7 @@
 const assert = require('assert');
 const Module = require('module');
 
+const graphCalls = [];
 const blobs = {};        // name -> text, or an Error to throw
 let reads = [];
 const realLoad = Module._load;
@@ -34,7 +35,13 @@ Module._load = function (request) {
   return realLoad.apply(this, arguments);
 };
 
-globalThis.fetch = async function (url) {
+let graphEvents = null;   // (url) => { status, body } for calendarView calls
+globalThis.fetch = async function (url, opts) {
+  if (/\/calendarView\?/.test(String(url))) {
+    graphCalls.push({ url: String(url), headers: opts && opts.headers });
+    const g = await graphEvents(String(url));
+    return { ok: g.status < 400, status: g.status, text: async () => JSON.stringify(g.body), json: async () => g.body };
+  }
   const m = /\/users\/([^/?]+)\?\$select=userType,accountEnabled$/.exec(String(url));
   if (!m) throw new Error('unexpected fetch ' + url);
   const guest = decodeURIComponent(m[1]).startsWith('guest');
@@ -44,6 +51,7 @@ globalThis.fetch = async function (url) {
 const birthdays = require('../GetCalBirthdays/index');
 const leave = require('../GetCalLeave/index');
 const wfh = require('../GetCalWfh/index');
+const events = require('../GetCalEvents/index');
 const calcache = require('../shared/calcache');
 
 const reqAs = upn => ({ headers: { 'x-ms-client-principal': Buffer.from(JSON.stringify({ identityProvider: 'aad', userId: 'uid:' + upn, userDetails: upn })).toString('base64') } });
@@ -168,6 +176,79 @@ const it = async (name, f) => { calcache._reset(); reads = []; for (const k of O
     blobs['work_from_home_week_override.csv'] = '';
     await call(wfh, member()); await call(wfh, member());
     assert.strictEqual(reads.length, 2);
+  });
+
+  const ev = (subject, s, e, x) => Object.assign({ subject, start: { date: s }, end: { date: e }, isAllDay: true, isCancelled: false }, x);
+  const NOW = () => new Date('2026-11-26T12:00:00Z');
+  const mbOf = u => decodeURIComponent(/users\/([^/]+)\/calendarView/.exec(u)[1]);
+
+  await it('events: every mailbox 403 -> 200 with holidays and mailboxState error', async () => {
+    events._setNow(NOW); graphCalls.length = 0;
+    graphEvents = async () => ({ status: 403, body: { error: 'denied' } });
+    const r = await call(events, member());
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.headers['Cache-Control'], 'private, max-age=60');
+    const b = parse(r);
+    assert.strictEqual(b.mailboxState, 'error');
+    assert.ok(b.holidays > 0 && b.events.length === b.holidays);
+    assert.strictEqual(b.companyEvents, 0);
+  });
+
+  await it('events: error result is not cached, so a later grant shows at once', async () => {
+    events._setNow(NOW);
+    graphEvents = async () => ({ status: 403, body: {} });
+    assert.strictEqual(parse(await call(events, member())).mailboxState, 'error');
+    graphEvents = async () => ({ status: 200, body: { value: [ev('Away day', '2026-12-01', '2026-12-02')] } });
+    assert.strictEqual(parse(await call(events, member())).mailboxState, 'live');
+  });
+
+  await it('events: all-day expanded per day; cancelled and timed skipped; query as live', async () => {
+    events._setNow(NOW); graphCalls.length = 0;
+    graphEvents = async u => ({ status: 200, body: { value: mbOf(u).startsWith('calendar-dublin') ? [
+      ev('Offsite', '2026-12-01', '2026-12-04'),
+      ev('Cancelled thing', '2026-12-05', '2026-12-06', { isCancelled: true }),
+      ev('Timed', '2026-12-07', '2026-12-08', { isAllDay: false })] : [] } });
+    const b = parse(await call(events, member()));
+    assert.strictEqual(b.mailboxState, 'live');
+    assert.deepStrictEqual(b.events.filter(e => e.type === 'company_event'), ['2026-12-01', '2026-12-02', '2026-12-03'].map(date => ({ type: 'company_event', region: 'IE', name: 'Offsite', date })));
+    assert.strictEqual(b.companyEvents, 3);
+    assert.deepStrictEqual(graphCalls.map(c => mbOf(c.url)), ['dublin', 'london', 'canada', 'helsinki', 'us'].map(x => `calendar-${x}@gagamuller.com`));
+    const c = graphCalls[0];
+    assert.ok(c.url.includes('startDateTime=2026-11-26T00:00:00Z&endDateTime=2031-11-26T00:00:00Z'));
+    assert.ok(c.url.endsWith('&$select=subject,start,end,isAllDay,isCancelled,type&$top=100'));
+    assert.strictEqual(c.headers.Prefer, 'outlook.timezone="UTC"');
+    assert.ok(/^Bearer /.test(c.headers.Authorization));
+  });
+
+  await it('events: nextLink is followed, capped at 20 pages', async () => {
+    events._setNow(NOW);
+    let pages = 0;
+    graphEvents = async u => {
+      if (!mbOf(u).startsWith('calendar-us')) return { status: 200, body: { value: [] } };
+      pages++;
+      return { status: 200, body: { value: [ev('P' + pages, '2026-12-01', '2026-12-02')], '@odata.nextLink': 'https://graph.microsoft.com/v1.0/users/calendar-us%40gagamuller.com/calendarView?page=' + pages } };
+    };
+    const b = parse(await call(events, member()));
+    assert.strictEqual(pages, 20);
+    assert.strictEqual(b.companyEvents, 20);
+  });
+
+  await it('events: one mailbox failing keeps the others but reports error', async () => {
+    events._setNow(NOW);
+    graphEvents = async u => mbOf(u).startsWith('calendar-london') ? { status: 403, body: {} }
+      : { status: 200, body: { value: mbOf(u).startsWith('calendar-us') ? [ev('Town hall', '2026-12-09', '2026-12-10')] : [] } };
+    const b = parse(await call(events, member()));
+    assert.strictEqual(b.mailboxState, 'error');
+    assert.strictEqual(b.companyEvents, 1);
+  });
+
+  await it('events: guest gets 403 without touching Graph; good result cached 30 min', async () => {
+    events._setNow(NOW); graphCalls.length = 0;
+    graphEvents = async () => ({ status: 200, body: { value: [] } });
+    assert.strictEqual((await call(events, 'guest-b@example.test')).status, 403);
+    assert.strictEqual(graphCalls.length, 0);
+    await call(events, member()); await call(events, member());
+    assert.strictEqual(graphCalls.length, 5);
   });
 
   console.log(`\n${passed} passed\n`);
