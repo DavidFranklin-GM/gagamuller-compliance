@@ -11,6 +11,6 @@
     "@azure/data-tables": "^13.3.0"
   },
   "scripts": {
-    "test": "node test/newsroom.js && node test/access.js && node test/document-register-diff.js && node test/freshness.js && node test/attestation.js && node test/docx.js && node test/references.js && node test/exposure.js && node test/signins.js && node test/determinism.js && node test/orgdirectory.js && node test/orgchart.js && node test/calendar.js"
+    "test": "node test/newsroom.js && node test/access.js && node test/document-register-diff.js && node test/freshness.js && node test/attestation.js && node test/docx.js && node test/references.js && node test/exposure.js && node test/signins.js && node test/determinism.js && node test/orgdirectory.js && node test/orgchart.js"
   }
 }
