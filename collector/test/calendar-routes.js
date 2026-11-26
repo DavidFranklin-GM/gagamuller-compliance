@@ -35,12 +35,19 @@ Module._load = function (request) {
   return realLoad.apply(this, arguments);
 };
 
+let groupCalls = 0;
+let groupsReply = async () => ({ status: 200, body: { value: [] } });
 let graphEvents = null;   // (url) => { status, body } for calendarView calls
 globalThis.fetch = async function (url, opts) {
   if (/\/calendarView\?/.test(String(url))) {
     graphCalls.push({ url: String(url), headers: opts && opts.headers });
     const g = await graphEvents(String(url));
     return { ok: g.status < 400, status: g.status, text: async () => JSON.stringify(g.body), json: async () => g.body };
+  }
+  if (/\/checkMemberGroups$/.test(String(url))) {
+    groupCalls++;
+    const g = await groupsReply();
+    return { ok: g.status < 400, status: g.status, text: async () => '', json: async () => g.body };
   }
   const m = /\/users\/([^/?]+)\?\$select=userType,accountEnabled$/.exec(String(url));
   if (!m) throw new Error('unexpected fetch ' + url);
@@ -52,6 +59,7 @@ const birthdays = require('../GetCalBirthdays/index');
 const leave = require('../GetCalLeave/index');
 const wfh = require('../GetCalWfh/index');
 const events = require('../GetCalEvents/index');
+const adminLeave = require('../GetCalAdminLeave/index');
 const calcache = require('../shared/calcache');
 
 const reqAs = upn => ({ headers: { 'x-ms-client-principal': Buffer.from(JSON.stringify({ identityProvider: 'aad', userId: 'uid:' + upn, userDetails: upn })).toString('base64') } });
@@ -249,6 +257,73 @@ const it = async (name, f) => { calcache._reset(); reads = []; for (const k of O
     assert.strictEqual(graphCalls.length, 0);
     await call(events, member()); await call(events, member());
     assert.strictEqual(graphCalls.length, 5);
+  });
+
+  const CHART = { year: 2026, teams: ['Ops'], people: [{ name: 'Ann Test', team: 'Ops' }, { name: 'Bob Test', team: 'Ops' }], codes: { A: 'Annual', S: 'Sick' } };
+  const setAdmin = (allow, groups) => { for (const [k, v] of [['CAL_ADMIN_ALLOW', allow], ['CAL_ADMIN_GROUP_IDS', groups]]) { if (v === undefined) delete process.env[k]; else process.env[k] = v; } groupCalls = 0; };
+  const asAdmin = async who => { const c = ctx(); await adminLeave(c, reqAs(who)); return c.res; };
+
+  await it('admin-leave: guest gets 403 before any admin check or blob read', async () => {
+    setAdmin('guest-c@example.test', 'g1'); blobs['leave-2026.json'] = JSON.stringify(CHART);
+    assert.strictEqual((await asAdmin('guest-c@example.test')).status, 403);
+    assert.deepStrictEqual(reads, []); assert.strictEqual(groupCalls, 0);
+  });
+
+  await it('admin-leave: allow-listed UPN in another case gets the chart, re-serialised, no-store', async () => {
+    const who = member(); setAdmin(' ' + who.toUpperCase() + ' ,other@example.test');
+    blobs['leave-2026.json'] = '\uFEFF' + JSON.stringify(CHART, null, 2);
+    const r = await asAdmin(who);
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.headers['Cache-Control'], 'no-store');
+    assert.strictEqual(r.headers['Content-Type'], 'application/json');
+    assert.deepStrictEqual(JSON.parse(r.body), CHART);
+    assert.strictEqual(groupCalls, 0);
+  });
+
+  await it('admin-leave: default allow-list applies when the setting is unset', async () => {
+    setAdmin(undefined); blobs['leave-2026.json'] = JSON.stringify(CHART);
+    assert.strictEqual((await asAdmin('david.franklin@gagamuller.com')).status, 200);
+  });
+
+  await it('admin-leave: non-admin with no group setting gets 403 forbidden, no group call, no blob read', async () => {
+    setAdmin('someone.else@example.test'); blobs['leave-2026.json'] = JSON.stringify(CHART);
+    const r = await asAdmin(member());
+    assert.strictEqual(r.status, 403);
+    assert.deepStrictEqual(parse(r), { error: 'forbidden' });
+    assert.strictEqual(groupCalls, 0); assert.deepStrictEqual(reads, []);
+  });
+
+  await it('admin-leave: group member gets 200; non-member gets 403 with no blob read', async () => {
+    setAdmin('x@example.test', 'g1, g2'); blobs['leave-2026.json'] = JSON.stringify(CHART);
+    groupsReply = async () => ({ status: 200, body: { value: ['g2'] } });
+    assert.strictEqual((await asAdmin(member())).status, 200);
+    reads = []; calcache._reset();
+    groupsReply = async () => ({ status: 200, body: { value: [] } });
+    assert.strictEqual((await asAdmin(member())).status, 403);
+    assert.deepStrictEqual(reads, []);
+  });
+
+  await it('admin-leave: group check failing is 503 retryable, never 200, no blob read', async () => {
+    setAdmin('x@example.test', 'g1'); blobs['leave-2026.json'] = JSON.stringify(CHART);
+    groupsReply = async () => ({ status: 500, body: {} });
+    const r = await asAdmin(member());
+    assert.strictEqual(r.status, 503);
+    assert.deepStrictEqual(parse(r), { error: 'Could not verify your access just now.', retryable: true });
+    assert.strictEqual(r.headers['Retry-After'], '5');
+    assert.deepStrictEqual(reads, []);
+  });
+
+  await it('admin-leave: blob failure and invalid JSON are 503; a good load is cached', async () => {
+    const who = member(); setAdmin(who);
+    blobs['leave-2026.json'] = new Error('storage down');
+    assert.strictEqual((await asAdmin(who)).status, 503);
+    blobs['leave-2026.json'] = '<html>not json';
+    const bad = await asAdmin(who);
+    assert.strictEqual(bad.status, 503); assert.strictEqual(bad.headers['Retry-After'], '5');
+    blobs['leave-2026.json'] = JSON.stringify(CHART); reads = [];
+    assert.strictEqual((await asAdmin(who)).status, 200);
+    await asAdmin(who);
+    assert.strictEqual(reads.length, 1);
   });
 
   console.log(`\n${passed} passed\n`);
