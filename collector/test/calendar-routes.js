@@ -38,7 +38,20 @@ Module._load = function (request) {
 let groupCalls = 0;
 let groupsReply = async () => ({ status: 200, body: { value: [] } });
 let graphEvents = null;   // (url) => { status, body } for calendarView calls
+let rosterReply = null;   // (url) => { status, body } for roster calls
+let photoReply = null;    // (url) => { status, type, bytes } for photo calls
+const rosterCalls = [], photoCalls = [];
 globalThis.fetch = async function (url, opts) {
+  if (/\/transitiveMembers\//.test(String(url))) {
+    rosterCalls.push({ url: String(url), headers: opts && opts.headers });
+    const g = await rosterReply(String(url));
+    return { ok: g.status < 400, status: g.status, text: async () => JSON.stringify(g.body), json: async () => g.body };
+  }
+  if (/\/photos\/48x48\/\$value$/.test(String(url))) {
+    photoCalls.push(String(url));
+    const g = await photoReply(String(url));
+    return { ok: g.status < 400, status: g.status, headers: { get: () => g.type || null }, arrayBuffer: async () => Buffer.from(g.bytes || '') };
+  }
   if (/\/calendarView\?/.test(String(url))) {
     graphCalls.push({ url: String(url), headers: opts && opts.headers });
     const g = await graphEvents(String(url));
@@ -60,6 +73,8 @@ const leave = require('../GetCalLeave/index');
 const wfh = require('../GetCalWfh/index');
 const events = require('../GetCalEvents/index');
 const adminLeave = require('../GetCalAdminLeave/index');
+const roster = require('../GetCalRoster/index');
+const photo = require('../GetCalPhoto/index');
 const calcache = require('../shared/calcache');
 
 const reqAs = upn => ({ headers: { 'x-ms-client-principal': Buffer.from(JSON.stringify({ identityProvider: 'aad', userId: 'uid:' + upn, userDetails: upn })).toString('base64') } });
@@ -70,7 +85,7 @@ let n = 0;
 const member = () => `member${++n}@example.test`;   // fresh name each time: gate decisions are cached
 
 let passed = 0;
-const it = async (name, f) => { calcache._reset(); reads = []; for (const k of Object.keys(blobs)) delete blobs[k]; await f(); passed++; console.log(`  ok  ${name}`); };
+const it = async (name, f) => { calcache._reset(); reads = []; rosterCalls.length = 0; photoCalls.length = 0; for (const k of Object.keys(blobs)) delete blobs[k]; await f(); passed++; console.log(`  ok  ${name}`); };
 
 (async function () {
   console.log('\ncalendar routes\n');
@@ -324,6 +339,108 @@ const it = async (name, f) => { calcache._reset(); reads = []; for (const k of O
     assert.strictEqual((await asAdmin(who)).status, 200);
     await asAdmin(who);
     assert.strictEqual(reads.length, 1);
+  });
+
+  // ---- roster and photo ----
+  const gu = (id, o) => Object.assign({ id, displayName: 'P ' + id, mail: id + '@gagamuller.com', accountEnabled: true }, o);
+  const callQ = async (fn, who, query) => { const c = ctx(); await fn(c, Object.assign(reqAs(who), { query })); return c.res; };
+
+  await it('roster: guest gets 403 and Graph is not called', async () => {
+    rosterReply = async () => ({ status: 200, body: { value: [] } });
+    assert.strictEqual((await call(roster, 'guest-r@example.test')).status, 403);
+    assert.strictEqual((await callQ(photo, 'guest-r@example.test', { id: 'u1' })).status, 403);
+    assert.strictEqual(rosterCalls.length, 0);
+  });
+
+  await it('roster: maps, filters to enabled @gagamuller.com, de-dupes by mail, and sends the live query', async () => {
+    rosterReply = async () => ({ status: 200, body: { value: [
+      gu('u1', { employeeId: 'E1', jobTitle: 'Tester', department: 'QA', country: 'Ireland', usageLocation: 'IE', officeLocation: 'Dublin', city: 'Dublin', employeeHireDate: '2020-03-01T00:00:00Z',
+                 manager: { mail: 'Boss@GagaMuller.com' } }),
+      gu('u2', { mail: null, userPrincipalName: 'Upn.Only@GagaMuller.com' }),
+      gu('u3', { accountEnabled: false }),
+      gu('u4', { mail: 'guest@other.test' }),
+      gu('u5', { mail: 'dup@gagamuller.com' }),
+      gu('u5b', { mail: 'dup@gagamuller.com', employeeId: 'E5', manager: { userPrincipalName: 'm@gagamuller.com' } }),
+      gu('u1')     // same id again via a second nesting path
+    ] } });
+    const r = await call(roster, member());
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.headers['Cache-Control'], 'private, max-age=60');
+    const b = parse(r);
+    assert.ok(b.at);
+    assert.deepStrictEqual(b.people.map(p => p.id), ['u1', 'u2', 'u5b']);
+    assert.deepStrictEqual(b.people[0], { employeeId: 'E1', id: 'u1', name: 'P u1', jobTitle: 'Tester', department: 'QA', country: 'Ireland', usageLocation: 'IE',
+      officeLocation: 'Dublin', city: 'Dublin', mail: 'u1@gagamuller.com', managerMail: 'boss@gagamuller.com', startDate: '2020-03-01', active: true });
+    assert.strictEqual(b.people[1].mail, 'upn.only@gagamuller.com');
+    assert.strictEqual(b.people[1].employeeId, 'u2');   // falls back to the object id, as live
+    assert.strictEqual(b.people[2].managerMail, 'm@gagamuller.com');
+    const c = rosterCalls[0];
+    assert.ok(c.url.includes('/groups/ff113a2c-a744-4f2e-9993-6870fe56af46/transitiveMembers/microsoft.graph.user?$select='));
+    assert.ok(c.url.includes('$expand=manager($select=id,displayName,mail,userPrincipalName)') && c.url.includes('$top=999'));
+    assert.strictEqual(c.headers.ConsistencyLevel, 'eventual');
+  });
+
+  await it('roster: $expand refused is retried without it and managerMail is empty', async () => {
+    rosterReply = async url => url.includes('$expand') ? { status: 400, body: {} } : { status: 200, body: { value: [gu('u1')] } };
+    const r = await call(roster, member());
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(parse(r).people[0].managerMail, '');
+    assert.strictEqual(rosterCalls.length, 2);
+    assert.ok(!rosterCalls[1].url.includes('$expand'));
+  });
+
+  await it('roster: follows nextLink across pages', async () => {
+    rosterReply = async url => url.includes('page2')
+      ? { status: 200, body: { value: [gu('u2')] } }
+      : { status: 200, body: { value: [gu('u1')], '@odata.nextLink': 'https://graph.microsoft.com/v1.0/page2/transitiveMembers/x' } };
+    assert.deepStrictEqual(parse(await call(roster, member())).people.map(p => p.id), ['u1', 'u2']);
+  });
+
+  await it('roster: Graph failure or empty group is 503 retryable, not kept, and a good load is cached', async () => {
+    rosterReply = async () => ({ status: 500, body: {} });
+    const r = await call(roster, member());
+    assert.strictEqual(r.status, 503); assert.strictEqual(r.headers['Retry-After'], '5');
+    assert.deepStrictEqual(parse(r), { error: 'Could not load the calendar data.', retryable: true });
+    rosterReply = async () => ({ status: 200, body: { value: [] } });
+    assert.strictEqual((await call(roster, member())).status, 503);
+    rosterReply = async () => ({ status: 200, body: { value: [gu('u1')] } });
+    rosterCalls.length = 0;
+    assert.strictEqual((await call(roster, member())).status, 200);
+    await call(roster, member());
+    assert.strictEqual(rosterCalls.length, 1);
+  });
+
+  await it('photo: id outside the roster, or missing, is 404 with no Graph photo call', async () => {
+    rosterReply = async () => ({ status: 200, body: { value: [gu('u1')] } });
+    photoReply = async () => ({ status: 200, bytes: 'x' });
+    for (const q of [{ id: 'someone-else' }, { id: '' }, {}]) {
+      const r = await callQ(photo, member(), q);
+      assert.strictEqual(r.status, 404); assert.deepStrictEqual(parse(r), { error: 'Unknown person.' });
+    }
+    assert.deepStrictEqual(photoCalls, []);
+  });
+
+  await it('photo: roster unavailable is 503 with no photo call', async () => {
+    rosterReply = async () => ({ status: 500, body: {} });
+    const r = await callQ(photo, member(), { id: 'u1' });
+    assert.strictEqual(r.status, 503); assert.strictEqual(r.headers['Retry-After'], '5');
+    assert.deepStrictEqual(photoCalls, []);
+  });
+
+  await it('photo: success returns the image with cache and nosniff headers; Graph 404 and errors are 204', async () => {
+    rosterReply = async () => ({ status: 200, body: { value: [gu('u1')] } });
+    photoReply = async () => ({ status: 200, type: 'image/png', bytes: 'PNGDATA' });
+    const r = await callQ(photo, member(), { id: 'u1' });
+    assert.strictEqual(r.status, 200);
+    assert.strictEqual(r.headers['Content-Type'], 'image/png');
+    assert.strictEqual(r.headers['Cache-Control'], 'private, max-age=3600');
+    assert.strictEqual(r.headers['X-Content-Type-Options'], 'nosniff');
+    assert.strictEqual(r.body.toString(), 'PNGDATA');
+    assert.ok(photoCalls[0].endsWith('/users/u1/photos/48x48/$value'));
+    photoReply = async () => ({ status: 404 });
+    assert.strictEqual((await callQ(photo, member(), { id: 'u1' })).status, 204);
+    photoReply = async () => ({ status: 500 });
+    assert.strictEqual((await callQ(photo, member(), { id: 'u1' })).status, 204);
   });
 
   console.log(`\n${passed} passed\n`);
