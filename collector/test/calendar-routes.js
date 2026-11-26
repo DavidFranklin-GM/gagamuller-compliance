@@ -70,14 +70,17 @@ const it = async (name, f) => { calcache._reset(); reads = []; for (const k of O
       'T-2,bob@example.test,Bob Test,07/11/1975\n' +
       'T-3,cat@example.test,Cat Test,not a date\n' +
       'T-4,dan@example.test,Dan Test,1990-13-45\n' +
-      'T-5,eve@example.test,Eve Test,\n';
+      'T-5,eve@example.test,Eve Test,\n' +
+      'T-6,f@example.test,F Test,32256\nT-7,g@example.test,G Test,1\nT-8,h@example.test,H Test,31/02/1990\n' +
+      'T-9,i@example.test,I Test,"June 5, 1990"\nT-10,j@example.test,J Test,1990/06/05\nT-11,k@example.test,K Test,29/02/1992\n';
     const r = await call(birthdays, member());
     assert.strictEqual(r.status, 200);
     assert.strictEqual(r.headers['Cache-Control'], 'private, max-age=60');
     const b = parse(r);
-    assert.deepStrictEqual(b.birthdays.map(x => [x.employeeId, x.birthday]), [['T-1', '04-23'], ['T-2', '11-07']]);
-    assert.strictEqual(b.count, 2);
-    assert.ok(!/1988|1975/.test(JSON.stringify(b)), 'a birth year leaked');
+    assert.deepStrictEqual(b.birthdays.map(x => [x.employeeId, x.birthday]), [['T-1', '04-23'], ['T-2', '11-07'], ['T-11', '02-29']]);
+    assert.strictEqual(b.count, 3);
+    assert.ok(b.birthdays.every(x => /^\d{2}-\d{2}$/.test(x.birthday)));
+    assert.ok(!/(19|20)\d{2}/.test(JSON.stringify(b)), 'a year appears in the response');
   });
 
   await it('birthdays: blob failure is 503 retryable with Retry-After', async () => {
@@ -149,6 +152,15 @@ const it = async (name, f) => { calcache._reset(); reads = []; for (const k of O
     const b = parse(r);
     assert.deepStrictEqual(b.series, []);
     assert.strictEqual(b.overrides.length, 1);
+  });
+
+  await it('wfh: a result built from a failed read is not cached', async () => {
+    blobs['work_from_home_series.csv'] = new Error('storage down');
+    blobs['work_from_home_week_override.csv'] = '';
+    const a = parse(await call(wfh, member()));
+    assert.deepStrictEqual(a.series, []);
+    blobs['work_from_home_series.csv'] = 'EmployeeId,DaysJson\nT-1,"[1]"\n';
+    assert.strictEqual(parse(await call(wfh, member())).series.length, 1);
   });
 
   await it('wfh: second call within TTL reads nothing', async () => {

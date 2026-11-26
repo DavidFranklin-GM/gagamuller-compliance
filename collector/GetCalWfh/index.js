@@ -30,9 +30,10 @@ function parseDays(v) {
 }
 
 async function load(context) {
+  let failed = false;
   const rowsOf = async name => {
     try { return parseCsv(await readCalBlob(name)); }
-    catch (e) { context.log.warn(`cal/wfh ${name}: ${e && e.message}`); return []; }
+    catch (e) { failed = true; context.log.warn(`cal/wfh ${name}: ${e && e.message}`); return []; }
   };
   const [seriesRows, overrideRows] = await Promise.all([rowsOf('work_from_home_series.csv'), rowsOf('work_from_home_week_override.csv')]);
 
@@ -53,14 +54,16 @@ async function load(context) {
     }))
     .filter(o => o.employeeId && o.weekStart);
 
-  return { series, overrides, count: series.length + overrides.length, at: new Date().toISOString() };
+  const body = { series, overrides, count: series.length + overrides.length, at: new Date().toISOString() };
+  // A body built from a failed read must not be cached, so reject with it: cached() keeps nothing and the handler still answers 200.
+  if (failed) throw Object.assign(new Error('partial wfh data'), { partialBody: body });
+  return body;
 }
 
 module.exports = async function (context, req) {
   if (!(await requireTenantMember(context, req))) return;
-  context.res = {
-    status: 200,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, max-age=60' },
-    body: await cached('wfh', TTL_MS, () => load(context))
-  };
+  let body;
+  try { body = await cached('wfh', TTL_MS, () => load(context)); }
+  catch (e) { if (!e.partialBody) throw e; body = e.partialBody; }
+  context.res = { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, max-age=60' }, body };
 };

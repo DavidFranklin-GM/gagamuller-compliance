@@ -61,21 +61,22 @@ function isoDate(v) {
   if (m) return m[1];
   m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
   if (m) return `${m[3].length === 2 ? "20" + m[3] : m[3]}-${pad(m[2])}-${pad(m[1])}`;
-  const d = new Date(s);
+  const d = new Date(s);   // as live; free-text dates parse at local midnight, so a host east of UTC can read one day early
   return isNaN(d) ? "" : d.toISOString().slice(0, 10);
 }
 
-/** Date in various shapes -> "MM-DD" so the birth year never leaves the server; "" if unparseable or out of range. */
+/** Birthday -> "MM-DD" so the birth year never leaves the server. Only explicit formats are parsed field by field (ISO yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy, bare mm-dd); anything else, or an impossible date, gives "". There is deliberately no Date() fallback: it would turn serial numbers or free text into invented birthdays. */
 function monthDay(v) {
   if (v == null || v === "") return "";
   const s = String(v).trim();
   let mm, dd, m;
-  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) { mm = m[2]; dd = m[3]; }
-  else if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/))) { mm = m[2]; dd = m[1]; }
-  else if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})$/))) { mm = m[1]; dd = m[2]; }
-  else { const d = new Date(s); if (isNaN(d)) return ""; mm = d.getUTCMonth() + 1; dd = d.getUTCDate(); }
-  mm = pad(mm); dd = pad(dd);
-  return /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(`${mm}-${dd}`) ? `${mm}-${dd}` : "";
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T ])/))) { mm = +m[2]; dd = +m[3]; }
+  else if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/))) { mm = +m[2]; dd = +m[1]; }
+  else if ((m = s.match(/^(\d{1,2})[\/\-](\d{1,2})$/))) { mm = +m[1]; dd = +m[2]; }
+  else return "";
+  const days = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];   // Feb allows 29: a leap-day birthday is real
+  if (mm < 1 || mm > 12 || dd < 1 || dd > days[mm - 1]) return "";
+  return `${pad(mm)}-${pad(dd)}`;
 }
 
 module.exports = { parseCsv, pick, isoDate, monthDay };
