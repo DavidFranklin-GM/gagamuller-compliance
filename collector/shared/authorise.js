@@ -349,7 +349,7 @@ async function requireTenantMember(context, req) {
   if (!who || who.identityProvider !== 'aad' || !who.userDetails) {
     context.res = {
       status: 401,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
       body: { error: 'Authentication required.' }
     };
     return null;
@@ -365,7 +365,7 @@ async function requireTenantMember(context, req) {
       const token = await graphToken();
       if (!token) throw new MembershipCheckError('no Graph token');
       const r = await fetch(
-        `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(key)}?$select=userType`,
+        `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(key)}?$select=userType,accountEnabled`,
         { headers: { Authorization: 'Bearer ' + token } }
       );
       if (r.status === 404) {
@@ -375,14 +375,16 @@ async function requireTenantMember(context, req) {
         context.log.error(`authorise: Graph ${r.status} - ${body.slice(0, 200)}`);
         throw new MembershipCheckError(`Graph returned ${r.status}`);
       } else {
-        isStaff = (await r.json()).userType === 'Member';
+        const u = await r.json();
+        /* A disabled account keeps userType Member, so a leaver's live session must be refused here. */
+        isStaff = u.userType === 'Member' && u.accountEnabled !== false;
       }
       memberDecisions.set(key, { isStaff, expiresAt: Date.now() + CACHE_TTL_MS });
     } catch (e) {
       context.log.error(`authorise: ${e && e.message}`);
       context.res = {
         status: 503,
-        headers: { 'Content-Type': 'application/json', 'Retry-After': '5' },
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Retry-After': '5' },
         body: {
           error: 'Could not verify your access just now.',
           detail: 'This is a temporary problem checking your account, not a decision about your permissions. Try again in a moment.',
@@ -397,7 +399,7 @@ async function requireTenantMember(context, req) {
     context.log(`authorise: tenant-member denied ${key}`);
     context.res = {
       status: 403,
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
       body: { error: 'This view is for GagaMuller staff accounts.', retryable: false }
     };
     return null;

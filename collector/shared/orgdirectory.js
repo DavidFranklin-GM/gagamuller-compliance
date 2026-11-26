@@ -63,6 +63,7 @@ function cleanDirectory(all) {
   people = people.filter(p => ceos.includes(p) || p.mgrEmail);
 
   if (HIDE_UCONIA) {
+    // The browser original detached the MD from his Entra manager before painting Uconia; if that manager were ever a lead the MD's subtree would vanish here. Accepted as very unlikely.
     const leads = new Set(UCONIA_LEADS.map(norm));
     const byEmail = new Map(people.map(p => [p.email.toLowerCase(), p]));
     // Walk up the manager chain rather than down the tree: a person is hidden if

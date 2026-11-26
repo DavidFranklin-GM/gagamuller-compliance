@@ -31,7 +31,7 @@ function graph(respond) {
   globalThis.fetch = async function (url) {
     calls++;
     const u = String(url);
-    const m = /\/users\/([^/?]+)\?\$select=userType$/.exec(u);
+    const m = /\/users\/([^/?]+)\?\$select=userType,accountEnabled$/.exec(u);
     if (!m) throw new Error('unexpected fetch to ' + u);
     const r = respond(decodeURIComponent(m[1]));
     return { ok: r.status === 200, status: r.status, text: async () => '', json: async () => r.body || {} };
@@ -75,6 +75,7 @@ function ctx() {
     assert.strictEqual(calls, before);
   });
 
+  /* Must stay before any case that warms the token cache, or the token never fails. */
   await it('503 when the Graph token cannot be acquired; not cached', async () => {
     graph(() => ({ status: 200, body: { userType: 'Member' } }));
     global.__tokenFails = true;
@@ -92,6 +93,14 @@ function ctx() {
     assert.strictEqual(c.res.status, 403);
     assert.strictEqual(c.res.body.error, 'This view is for GagaMuller staff accounts.');
     assert.strictEqual(c.res.body.retryable, false);
+  });
+
+  await it('403 for a disabled member, with no-store', async () => {
+    graph(() => ({ status: 200, body: { userType: 'Member', accountEnabled: false } }));
+    const c = ctx();
+    assert.strictEqual(await requireTenantMember(c, reqAs('leaver@gagamuller.com')), null);
+    assert.strictEqual(c.res.status, 403);
+    assert.strictEqual(c.res.headers['Cache-Control'], 'no-store');
   });
 
   await it('403 when Graph has no such user', async () => {
@@ -133,6 +142,7 @@ function ctx() {
   console.log("--- GET /api/org");
   const GetOrg = require('../GetOrg/index.js');
   const orgcache = require('../shared/orgcache');
+  let lastUsersUrl = '';
   let usersCalls = 0, usersFail = false, gate = 'Member';
   const U = (name, mail, mgr, extra) => Object.assign({ id: name, displayName: name, mail, manager: mgr ? { mail: mgr } : null }, extra);
   const USERS = [
@@ -146,12 +156,12 @@ function ctx() {
     globalThis.fetch = async function (url) {
       const u = String(url);
       if (/\/users\?\$select=id,/.test(u)) {
-        usersCalls++;
+        usersCalls++; lastUsersUrl = u;
         await new Promise(r => setTimeout(r, 5));
         if (usersFail) return { ok: false, status: 500, text: async () => '', json: async () => ({}) };
         return { ok: true, status: 200, text: async () => '', json: async () => ({ value: USERS }) };
       }
-      if (/\$select=userType$/.test(u)) return { ok: true, status: 200, text: async () => '', json: async () => ({ userType: gate }) };
+      if (/\$select=userType,accountEnabled$/.test(u)) return { ok: true, status: 200, text: async () => '', json: async () => ({ userType: gate }) };
       throw new Error('unexpected fetch to ' + u);
     };
   }
@@ -181,6 +191,12 @@ function ctx() {
     const [a, b] = await Promise.all([callOrg('m2@gagamuller.com'), callOrg('m3@gagamuller.com')]);
     assert.strictEqual(a.status, 200); assert.strictEqual(b.status, 200);
     assert.strictEqual(usersCalls, 1);
+  });
+
+  await it('the /users walk filters to enabled members', async () => {
+    orgcache._reset(); orgGraph(); usersCalls = 0;
+    await callOrg('m4@gagamuller.com');
+    assert.ok(decodeURIComponent(lastUsersUrl).includes("$filter=userType eq 'Member' and accountEnabled eq true"), lastUsersUrl);
   });
 
   await it('a second call within 5 minutes makes no /users request', async () => {
@@ -264,6 +280,5 @@ function ctx() {
     assert.strictEqual(photoCalls, 0);
   });
 
-  /* Tasks 3 and 4 append their cases above this line. */
   console.log(`\n${passed} passed`);
 })().catch(e => { console.error(e); process.exit(1); });
