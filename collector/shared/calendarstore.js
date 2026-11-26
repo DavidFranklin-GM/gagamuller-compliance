@@ -27,7 +27,8 @@ function container() {
 async function readCalendarFile(name) {
   if (!Object.prototype.hasOwnProperty.call(FILES, name)) throw new Error('Unknown calendar file.');
   const buf = await container().getBlockBlobClient(FILES[name]).downloadToBuffer();
-  return buf.toString('utf8');
+  // Excel saves CSVs with a BOM; it would glue itself to the first header name.
+  return buf.toString('utf8').replace(/^\uFEFF/, '');
 }
 
 module.exports = { readCalendarFile, FILES };

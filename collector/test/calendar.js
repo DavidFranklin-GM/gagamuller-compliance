@@ -11,6 +11,7 @@ const Module = require('module');
 let blobReads = [];
 let containerUrls = [];
 let storageFails = false;
+let bodyOverride = null;
 
 const realLoad = Module._load;
 Module._load = function (request) {
@@ -28,7 +29,7 @@ Module._load = function (request) {
         downloadToBuffer: async () => {
           blobReads.push(name);
           if (storageFails) throw new Error('storage down');
-          return Buffer.from('h1,h2\nÉamon,1\n', 'utf8');
+          return bodyOverride || Buffer.from('h1,h2\nÉamon,1\n', 'utf8');
         }
       });
     };
@@ -118,6 +119,13 @@ async function call(who, file) {
     await readCalendarFile('employees');
     assert.strictEqual(containerUrls.pop(), 'https://example.blob.core.windows.net/other');
     delete process.env.CALENDAR_CONTAINER_URL;
+  });
+
+  await it('strips a leading byte-order mark', async () => {
+    bodyOverride = Buffer.from('\uFEFFfullName,email\n', 'utf8');
+    const text = await readCalendarFile('employees');
+    bodyOverride = null;
+    assert.strictEqual(text, 'fullName,email\n');
   });
 
   await it('the store itself refuses any other name', async () => {
